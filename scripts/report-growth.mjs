@@ -13,7 +13,7 @@ if(storeUrl&&storeToken){
  const startedAt=await redis.get('site-metrics:v1:startedAt');
  if(startedAt){
  const rows=await Promise.all(Array.from({length:days+1},(_,i)=>{const day=new Date(Date.parse(start)+i*86400000).toISOString().slice(0,10);return redis.hgetall(`site-metrics:v1:${day}`).then(counts=>({day,counts:counts||{}}));}));
- report.intent_metrics={status:'partial_or_complete_since_first_record',startedAt,fullPeriodAvailable:Date.parse(start)>=Date.parse(String(startedAt).slice(0,10)),rows,meaning:'Action counts, not unique people, delivered mail, meetings or offers.'};
+ report.intent_metrics={status:'partial_or_complete_since_first_record',startedAt,fullPeriodAvailable:Date.parse(start)>=Date.parse(String(startedAt)),rows,meaning:'Action counts, not unique people, delivered mail, meetings or offers.'};
  }
  }catch{report.intent_metrics={status:'unknown',reason:'Metrics store unavailable'};}
 }
