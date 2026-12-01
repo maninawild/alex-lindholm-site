@@ -903,7 +903,7 @@ function LogoCard({ item }: { item: CredibilityLogo }) {
             loading="eager"
             unoptimized={imageSrc.endsWith(".svg")}
             sizes="(min-width: 1280px) 220px, (min-width: 640px) 40vw, 80vw"
-            className="object-contain"
+            className={isDark ? "object-contain brightness-0 opacity-80" : "object-contain"}
           />
         </div>
       )}

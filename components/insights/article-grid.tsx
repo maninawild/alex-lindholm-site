@@ -58,7 +58,7 @@ export function InsightArticleGrid({
             </div>
             <div className="mt-8 flex items-end justify-between gap-4">
               <Link
-                className="rounded-md bg-blue-50 px-3 py-1.5 text-xs text-ink transition hover:bg-electric"
+                className="rounded-md bg-blue-50 px-3 py-1.5 text-xs text-ink transition hover:bg-blue-100"
                 href={insightCategoryHref(article.category)}
               >
                 {article.category}
