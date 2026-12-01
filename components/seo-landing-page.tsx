@@ -1,6 +1,7 @@
 import { localizedSchema } from "@/lib/i18n/schema";
 import { translator, localizedHref, type Locale } from "@/lib/i18n";
 import { ArrowLink } from "@/components/arrow-link";
+import { ConsultationTestimonials } from "@/components/consultation-testimonials";
 import { SiteHeader } from "@/components/site-header";
 import {
   profileLinks,
@@ -18,9 +19,9 @@ type SeoLandingPageProps = {
 
 const primaryHrefByPage: Record<SeoPageKey, string> = {
   speaking: profileLinks.consultation,
-  humanCenteredAi: profileLinks.consultation,
-  startupMentor: profileLinks.consultation,
-  consulting: profileLinks.consultation,
+  humanCenteredAi: "/strategy-session",
+  startupMentor: "/strategy-session",
+  consulting: "/strategy-session",
   media: profileLinks.linkedin,
 };
 
@@ -67,6 +68,11 @@ export function SeoLandingPage({ pageKey, locale = "en" }: SeoLandingPageProps) 
             <ArrowLink href={primaryHrefByPage[pageKey]} label={t(page.primaryCta)} />
             <ArrowLink href={href(page.secondaryHref)} label={t(page.secondaryCta)} variant="lineDark" />
           </div>
+          {pageKey === "consulting" || pageKey === "startupMentor" || pageKey === "humanCenteredAi" ? (
+            <div className="mt-6">
+              <ConsultationTestimonials limit={2} />
+            </div>
+          ) : null}
         </div>
         <aside className="rounded-sm border border-ink/10 bg-bone p-6 shadow-quiet">
           <p className="text-sm font-semibold text-ink">{t("Relevant for")}</p>
