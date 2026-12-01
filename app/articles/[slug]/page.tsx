@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { ConsultationTestimonials } from "@/components/consultation-testimonials";
 import { MarkdownContent } from "@/components/markdown-content";
 import { SiteHeader } from "@/components/site-header";
 import {
@@ -26,7 +27,7 @@ import {
 } from "@/lib/insights";
 
 const linkedinUrl = "https://www.linkedin.com/in/axlindholm/";
-const consultationUrl = "https://zcal.co/axlindholm/1hour";
+const consultationUrl = "/strategy-session";
 
 type ArticlePageProps = {
   params: Promise<{ slug: string }>;
@@ -509,9 +510,12 @@ function CtaBlock() {
         <a className="rounded-md bg-white px-4 py-3 text-center text-sm font-medium text-ink transition hover:bg-white/90" href={linkedinUrl} target="_blank" rel="noopener noreferrer me">
           Connect on LinkedIn
         </a>
-        <a className="rounded-md border border-white/18 px-4 py-3 text-center text-sm font-medium text-white transition hover:border-white/42" href={consultationUrl} target="_blank" rel="noopener noreferrer">
-          Book a consultation
+        <a className="rounded-md border border-white/18 px-4 py-3 text-center text-sm font-medium text-white transition hover:border-white/42" href={consultationUrl}>
+          View the paid Strategy Session
         </a>
+      </div>
+      <div className="mt-4">
+        <ConsultationTestimonials dark limit={2} />
       </div>
     </section>
   );

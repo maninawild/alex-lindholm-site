@@ -9,6 +9,13 @@ export type Testimonial = {
 
 export const testimonials: Testimonial[] = [
   {
+    name: "Elizabeth Shishlakova",
+    role: "Data Analyst | Startup Founder",
+    category: "Startup Visa & Founder Advisory",
+    quote:
+      "I never regretted turning to Alex. I only regret not having done that sooner. Alex and the InspireXchange crew really know what they are doing. They understand the ecosystem, know which facilitators are realistic to work with, and helped us look for co-founders. Alex took the time to properly understand our situation and suggested options that made sense financially and matched our timeline.",
+  },
+  {
     name: "Alicja Rudawy",
     role: "Marketing Expert",
     age: 26,

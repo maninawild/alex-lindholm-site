@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 
 const links = [
   { id: "discovery", title: "15 min Discovery Call", detail: "Scouting / networking", href: "https://zcal.co/axlindholm/discovery", image: "/media/alex/alex-speaking-01.jpg" },
-  { id: "consultation", title: "Book one hour consultation", detail: "€100", href: "https://zcal.co/axlindholm/1hour", image: "/media/alex/alex-workshop-01.jpg" },
+  { id: "consultation", title: "Paid Strategy Session", detail: "60 minutes · €100", href: "/strategy-session", image: "/media/alex/alex-workshop-01.jpg" },
   { id: "website", title: "Explore my website", detail: "Work, ideas and stories", href: "/", image: "/media/alex/alex-storyteller-01.jpg" },
   { id: "materials", title: "Relocation / Acceleration Materials", detail: "Guides, presentations and resources", href: "/media", image: "/media/alex/alex-workshop-01.jpg" },
   { id: "donate", title: "Donate", detail: "Support Alex's Charity initiatives", href: "/donate", image: "/media/alex/alex-storyteller-01.jpg" },

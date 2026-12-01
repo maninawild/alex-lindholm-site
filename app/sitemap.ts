@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routes = Array.from(new Set([
     "",
     "/links",
+    "/strategy-session",
     ...publicLocaleRoutes.map(path => localizedHref(path,"ru")),
     "/donate",
     "/donate/anya-tishinskaya",
