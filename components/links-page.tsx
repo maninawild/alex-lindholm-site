@@ -59,7 +59,7 @@ export function LinksPage({ locale = "en" }: { locale?: Locale }) {
           description: t("Consultations, relocation and acceleration materials, social profiles and charity initiatives."),
           isPartOf: { "@id": "https://www.axlindholm.nl/#website" },
           mainEntity: { "@id": "https://www.axlindholm.nl/#alex-lindholm" },
-          primaryImageOfPage: { "@type": "ImageObject", url: "https://www.axlindholm.nl/links/opengraph-image", width: 1200, height: 630 },
+          primaryImageOfPage: { "@type": "ImageObject", url: `https://www.axlindholm.nl${localizedHref("/links", locale)}/opengraph-image`, width: 1200, height: 630 },
           inLanguage: locale,
         }) }} />
       <div className="mx-auto max-w-xl">
