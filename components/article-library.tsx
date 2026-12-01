@@ -117,7 +117,7 @@ export function ArticleLibrary({ articles, locale = "en" }: ArticleLibraryProps)
                   onClick={() => setTag(item === t("All topics") ? t("All") : item)}
                   className={`relative z-10 shrink-0 rounded-md border px-3 py-2 text-xs transition ${
                     (item === t("All topics") ? tag === t("All") : tag === item)
-                      ? "border-ink bg-ink text-white"
+                      ? "border-electric bg-electric text-white"
                       : "border-ink/10 bg-white text-graphite/70 hover:border-ink/30"
                   }`}
                 >
@@ -135,7 +135,7 @@ export function ArticleLibrary({ articles, locale = "en" }: ArticleLibraryProps)
                 onClick={() => setTag(item)}
                 className={`relative z-10 shrink-0 rounded-md border px-3 py-2 text-xs transition ${
                   tag === item
-                    ? "border-ink bg-ink text-white"
+                    ? "border-electric bg-electric text-white"
                     : "border-ink/10 bg-white text-graphite/70 hover:border-ink/30"
                 }`}
               >
@@ -206,7 +206,7 @@ function ArticleCard({ article, locale }: { article: ArticleSummary; locale: Loc
 
         <div className="mt-8">
           <div className="flex flex-wrap gap-2">
-            <span className="rounded-md bg-ink px-3 py-1.5 text-xs text-white">{t(article.category)}</span>
+            <span className="rounded-md bg-blue-50 px-3 py-1.5 text-xs text-ink">{t(article.category)}</span>
             {article.tags.slice(0, 2).map((tag) => (
               <span key={t(tag)} className="rounded-md border border-ink/10 px-3 py-1.5 text-xs text-graphite/68">
                 {t(tag)}

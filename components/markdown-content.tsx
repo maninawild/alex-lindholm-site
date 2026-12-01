@@ -63,7 +63,7 @@ function renderBlock(block: string, key: number) {
           <thead>
             <tr>
               {header.map((cell, index) => (
-                <th className="border border-ink/10 bg-ink px-4 py-3 font-medium text-white" key={`${cell}-${index}`}>
+                <th className="border border-ink/10 bg-blue-50 px-4 py-3 font-medium text-ink" key={`${cell}-${index}`}>
                   {renderInline(cell)}
                 </th>
               ))}

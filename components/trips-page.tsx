@@ -155,7 +155,7 @@ export function TripsPage({ locale }: TripsPageProps) {
                 ))}
               </div>
               <p className="mt-4 text-xs text-graphite/55">{t.languageNote}</p>
-              <Link href="/ru/trips/hoge-veluwe" className="mt-7 inline-flex min-h-12 items-center justify-center rounded-md bg-ink px-5 text-sm font-semibold text-white transition hover:bg-graphite">{t.interest}<span className="ml-2" aria-hidden="true">→</span></Link>
+              <Link href="/ru/trips/hoge-veluwe" className="mt-7 inline-flex min-h-12 items-center justify-center rounded-md bg-blue-50 px-5 text-sm font-semibold text-graphite transition hover:bg-blue-100">{t.interest}<span className="ml-2" aria-hidden="true">→</span></Link>
             </div>
           </article>
         </div>
@@ -205,10 +205,10 @@ export function TripsPage({ locale }: TripsPageProps) {
       <TestimonialsSection locale={locale} />
       <TripPartnershipNote locale={locale} />
 
-      <section id="formats" className="scroll-mt-24 bg-ink py-16 text-white sm:py-24">
+      <section id="formats" className="scroll-mt-24 bg-blue-50 py-16 text-graphite sm:py-24">
         <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-2">
-          <div><p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/58">{t.formatsEyebrow}</p><h2 className="mt-4 max-w-xl text-3xl font-medium leading-tight tracking-[-0.025em] text-balance sm:text-4xl">{t.formatsTitle}</h2><div className="mt-8 border-t border-white/16">{t.formats.map((format, index) => <div key={format} className="grid grid-cols-[2rem_1fr] gap-3 border-b border-white/16 py-3 text-sm leading-6 text-white/82"><span className="text-white/40">0{index + 1}</span><span>{format}</span></div>)}</div></div>
-          <div className="border-l border-white/16 pl-6 sm:pl-8"><h2 className="text-2xl font-medium tracking-[-0.02em]">{t.backgroundTitle}</h2><div className="mt-5 max-w-xl space-y-5 text-base leading-8 text-white/72 sm:text-lg">{t.backgroundText.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div></div>
+          <div><p className="text-xs font-semibold uppercase tracking-[0.18em] text-graphite/58">{t.formatsEyebrow}</p><h2 className="mt-4 max-w-xl text-3xl font-medium leading-tight tracking-[-0.025em] text-balance sm:text-4xl">{t.formatsTitle}</h2><div className="mt-8 border-t border-ink/16">{t.formats.map((format, index) => <div key={format} className="grid grid-cols-[2rem_1fr] gap-3 border-b border-ink/16 py-3 text-sm leading-6 text-graphite/82"><span className="text-graphite/40">0{index + 1}</span><span>{format}</span></div>)}</div></div>
+          <div className="border-l border-ink/16 pl-6 sm:pl-8"><h2 className="text-2xl font-medium tracking-[-0.02em]">{t.backgroundTitle}</h2><div className="mt-5 max-w-xl space-y-5 text-base leading-8 text-graphite/72 sm:text-lg">{t.backgroundText.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div></div>
         </div>
       </section>
 

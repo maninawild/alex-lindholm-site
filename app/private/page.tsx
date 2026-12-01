@@ -25,7 +25,7 @@ export default async function PrivateLandingPage({searchParams}:{searchParams:Pr
             <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="flex min-h-14 items-center justify-between rounded-md border border-ink/12 bg-white px-5 text-base font-semibold text-ink transition hover:border-copper hover:text-copper">
               {locale === "ru" ? "Поездки и экскурсии" : "Travel & Excursions"} <span aria-hidden="true">↗</span>
             </a>
-            <a href={locale === "ru" ? "/private/jewish?lang=ru" : "/private/jewish"} className="flex min-h-14 items-center justify-between rounded-md bg-ink px-5 text-base font-semibold text-white transition hover:bg-graphite">
+            <a href={locale === "ru" ? "/private/jewish?lang=ru" : "/private/jewish"} className="flex min-h-14 items-center justify-between rounded-md bg-electric px-5 text-base font-semibold text-white transition hover:bg-blue-700">
               {locale === "ru" ? "Еврейский опыт и проекты" : "Jewish Experience & Projects"} <span aria-hidden="true">→</span>
             </a>
           </nav>
@@ -33,7 +33,7 @@ export default async function PrivateLandingPage({searchParams}:{searchParams:Pr
 
         <section
           id="development-ideas"
-          className="relative mt-16 overflow-hidden rounded-sm bg-[#10131a] px-5 py-8 text-white shadow-[0_24px_70px_rgba(16,19,26,0.18)] sm:px-8 sm:py-10"
+          className="relative mt-16 overflow-hidden rounded-sm bg-blue-50 px-5 py-8 text-graphite shadow-[0_24px_70px_rgba(16,19,26,0.18)] sm:px-8 sm:py-10"
           aria-labelledby="development-ideas-title"
         >
           <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-electric/25 blur-3xl" />
@@ -52,9 +52,9 @@ export default async function PrivateLandingPage({searchParams}:{searchParams:Pr
                 <a
                   key={idea.slug}
                   href={`/private/ideas/${idea.slug}`}
-                  className="group flex min-h-44 flex-col justify-between rounded-sm border border-white/14 bg-white/[0.065] p-5 transition hover:-translate-y-0.5 hover:border-electric/65 hover:bg-white/[0.1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric"
+                  className="group flex min-h-44 flex-col justify-between rounded-sm border border-ink/14 bg-white/[0.065] p-5 transition hover:-translate-y-0.5 hover:border-electric/65 hover:bg-white/[0.1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric"
                 >
-                  <span className="flex items-center justify-between gap-3 text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-white/42">
+                  <span className="flex items-center justify-between gap-3 text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-graphite/42">
                     <span>{locale === "ru" ? "Материалы на английском" : idea.status}</span>
                     <span aria-hidden="true">0{index + 1}</span>
                   </span>

@@ -117,27 +117,27 @@ const articles = [
   return (
     <PrivatePageShell locale={locale}>
       <main lang={locale}>
-        <section className="relative overflow-hidden bg-[#10131a] text-white">
+        <section className="relative overflow-hidden bg-blue-50 text-graphite">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_90%,rgba(37,99,235,0.18),transparent_32%)]" />
           <div className="relative mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[1.08fr_0.72fr] lg:items-end lg:py-28">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/55">{t("Selected record · 2011–present", "Избранный опыт · с 2011 года")}</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-graphite/55">{t("Selected record · 2011–present", "Избранный опыт · с 2011 года")}</p>
               <h1 className="mt-5 max-w-4xl font-serif text-5xl font-medium leading-[0.98] tracking-[-0.045em] text-balance sm:text-7xl">
                 {t("Jewish Experience & Projects", "Еврейский опыт и проекты")}
               </h1>
-              <p className="mt-6 max-w-2xl text-lg leading-8 text-white/66 sm:text-xl">
+              <p className="mt-6 max-w-2xl text-lg leading-8 text-graphite/66 sm:text-xl">
                 {t("Selected community, educational and cultural experience", "Опыт работы в общинах, образовании и культуре")}
               </p>
-              <div className="mt-9 max-w-2xl border-l border-white/20 pl-5 text-sm leading-6 text-white/58">
+              <div className="mt-9 max-w-2xl border-l border-ink/20 pl-5 text-sm leading-6 text-graphite/58">
                 {t("Shared personally with you. Please do not copy, forward or redistribute this content without permission.", "Эти материалы переданы вам лично. Пожалуйста, не копируйте и не распространяйте их без разрешения.")}</div>
               <nav aria-label={t("Private section navigation", "Навигация закрытого раздела")} className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold">
-                <a href={locale === "ru" ? "/private?lang=ru" : "/private"} className="text-white/68 transition hover:text-white">
+                <a href={locale === "ru" ? "/private?lang=ru" : "/private"} className="text-graphite/68 transition hover:text-graphite">
                   {t("← Private overview", "← Обзор закрытого раздела")}</a>
-                <a href="/private#development-ideas" className="text-white/68 transition hover:text-white">
+                <a href="/private#development-ideas" className="text-graphite/68 transition hover:text-graphite">
                   {t("Explore New Development Ideas →", "Новые идеи проектов (EN) →")}</a>
               </nav>
             </div>
-            <div className="relative min-h-[300px] overflow-hidden rounded-sm border border-white/10 bg-white/5 shadow-[0_28px_80px_rgba(0,0,0,0.28)] sm:min-h-[390px]">
+            <div className="relative min-h-[300px] overflow-hidden rounded-sm border border-ink/10 bg-white/5 shadow-[0_28px_80px_rgba(0,0,0,0.28)] sm:min-h-[390px]">
               <Image
                 src="/media/alex/alex-speaking-01.jpg"
                 alt={t("Alex Lindholm speaking during a community session", "Алекс Линдхольм ведёт занятие в общине")}
@@ -258,7 +258,7 @@ const articles = [
 
         <section
           id="development-ideas"
-          className="relative overflow-hidden bg-[#10131a] px-5 py-16 text-white sm:px-8 sm:py-24"
+          className="relative overflow-hidden bg-blue-50 px-5 py-16 text-graphite sm:px-8 sm:py-24"
           aria-labelledby="development-ideas-title"
         >
           <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-electric/25 blur-3xl" />
@@ -271,9 +271,9 @@ const articles = [
                 <a
                   key={idea.slug}
                   href={`/private/ideas/${idea.slug}`}
-                  className="group flex min-h-44 flex-col justify-between rounded-sm border border-white/14 bg-white/[0.065] p-5 transition hover:-translate-y-0.5 hover:border-electric/65 hover:bg-white/[0.1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric"
+                  className="group flex min-h-44 flex-col justify-between rounded-sm border border-ink/14 bg-white/[0.065] p-5 transition hover:-translate-y-0.5 hover:border-electric/65 hover:bg-white/[0.1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric"
                 >
-                  <span className="flex items-center justify-between gap-3 text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-white/42">
+                  <span className="flex items-center justify-between gap-3 text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-graphite/42">
                     <span>{t(idea.status, idea.status === "Private Funding Proposal" ? "Закрытая заявка на финансирование · EN" : "Закрытая концепция проекта · EN")}</span>
                     <span aria-hidden="true">0{index + 1}</span>
                   </span>
@@ -301,18 +301,18 @@ const articles = [
           </div>
         </section>
 
-        <section className="bg-[#151922] py-16 text-white sm:py-24">
+        <section className="bg-blue-50 py-16 text-graphite sm:py-24">
           <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.7fr_1fr]">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/45">{t("Learning & networks", "Образование и профессиональные связи")}</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-graphite/45">{t("Learning & networks", "Образование и профессиональные связи")}</p>
               <h2 className="mt-4 font-serif text-4xl font-medium tracking-[-0.035em] sm:text-5xl">{t("International formation", "Международное образование")}</h2>
-              <p className="mt-5 max-w-lg text-base leading-7 text-white/58">{t("Study and educator programs connecting Jewish civilization, Holocaust education, leadership, museum practice and community development.", "Учебные программы и подготовка педагогов: еврейская цивилизация, преподавание истории Холокоста, лидерство, музейная практика и развитие общин.")}</p>
+              <p className="mt-5 max-w-lg text-base leading-7 text-graphite/58">{t("Study and educator programs connecting Jewish civilization, Holocaust education, leadership, museum practice and community development.", "Учебные программы и подготовка педагогов: еврейская цивилизация, преподавание истории Холокоста, лидерство, музейная практика и развитие общин.")}</p>
             </div>
             <div className="grid gap-px overflow-hidden rounded-sm bg-white/10 sm:grid-cols-2">
               {credentials.map(([name, detail]) => (
-                <div key={name} className="bg-[#151922] p-6 sm:p-7">
+                <div key={name} className="bg-blue-50 p-6 sm:p-7">
                   <p className="text-lg font-semibold">{name}</p>
-                  <p className="mt-2 text-sm leading-6 text-white/52">{detail}</p>
+                  <p className="mt-2 text-sm leading-6 text-graphite/52">{detail}</p>
                 </div>
               ))}
             </div>

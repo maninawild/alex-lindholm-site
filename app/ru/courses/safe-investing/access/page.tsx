@@ -71,15 +71,15 @@ export default async function SafeInvestingAccessPage() {
   return (
     <main className="min-h-screen bg-white text-ink">
       <SiteHeader />
-      <section className="bg-ink pb-14 pt-32 text-white sm:pb-18 sm:pt-40">
+      <section className="bg-blue-50 pb-14 pt-32 text-graphite sm:pb-18 sm:pt-40">
         <div className="mx-auto max-w-5xl px-5 sm:px-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/55">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-graphite/55">
             Оплата подтверждена
           </p>
           <h1 className="mt-4 text-4xl font-medium tracking-[-0.04em] sm:text-6xl">
             Безопасные инвестиции
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-7 text-white/70">
+          <p className="mt-5 max-w-2xl text-base leading-7 text-graphite/70">
             Все три урока доступны на этой странице.
           </p>
         </div>

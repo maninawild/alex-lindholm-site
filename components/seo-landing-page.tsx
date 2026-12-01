@@ -65,12 +65,12 @@ export function SeoLandingPage({ pageKey, locale = "en" }: SeoLandingPageProps) 
             {t(page.description)}
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <ArrowLink href={primaryHrefByPage[pageKey]} label={t(page.primaryCta)} />
+            <ArrowLink href={href(primaryHrefByPage[pageKey])} label={t(page.primaryCta)} />
             <ArrowLink href={href(page.secondaryHref)} label={t(page.secondaryCta)} variant="lineDark" />
           </div>
           {pageKey === "consulting" || pageKey === "startupMentor" || pageKey === "humanCenteredAi" ? (
             <div className="mt-6">
-              <ConsultationTestimonials limit={2} />
+              <ConsultationTestimonials locale={locale} limit={2} />
             </div>
           ) : null}
         </div>

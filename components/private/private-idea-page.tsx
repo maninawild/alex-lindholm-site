@@ -41,11 +41,11 @@ export function PrivateIdeaPage({ title }: { title: string }) {
   return (
     <PrivatePageShell>
       <main className="bg-paper">
-        <section className="border-b border-white/10 bg-[#10131a] text-white">
+        <section className="border-b border-ink/10 bg-blue-50 text-graphite">
           <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20">
             <Link
               href="/private#development-ideas"
-              className="text-xs font-semibold uppercase tracking-[0.16em] text-white/52 transition hover:text-white"
+              className="text-xs font-semibold uppercase tracking-[0.16em] text-graphite/52 transition hover:text-graphite"
             >
               ← New Development Ideas
             </Link>
@@ -55,8 +55,8 @@ export function PrivateIdeaPage({ title }: { title: string }) {
             <h1 className="mt-4 max-w-4xl font-serif text-5xl font-medium leading-[0.98] tracking-[-0.045em] text-balance sm:text-7xl">
               {title}
             </h1>
-            <div className="mt-8 max-w-3xl border-l border-electric/45 pl-5 text-sm leading-6 text-white/66">
-              <p className="font-semibold text-white/88">Private concept by Alex Lindholm</p>
+            <div className="mt-8 max-w-3xl border-l border-electric/45 pl-5 text-sm leading-6 text-graphite/66">
+              <p className="font-semibold text-graphite/88">Private concept by Alex Lindholm</p>
               <p className="mt-2">
                 This material contains private development concepts and intellectual property shared for individual review only. Copying, forwarding, redistribution or reuse without permission is prohibited.
               </p>
