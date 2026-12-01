@@ -32,7 +32,7 @@ status: "published"
 Original article body in the original language.
 ```
 
-Do not translate articles during import. Keep English articles in English and Russian articles in Russian.
+Import the original unchanged as a draft. Before publication, add the complete counterpart in the other site language with a shared translationKey, translatedFrom and originalSlug. Preserve originals, source links, dates and attachment language. Both languages must pass npm run validate:publication in the same release.
 
 ## Import Helpers
 

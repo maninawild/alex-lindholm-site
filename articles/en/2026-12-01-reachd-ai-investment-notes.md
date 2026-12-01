@@ -5,6 +5,8 @@ date: "2026-12-01T09:30:00.000Z"
 tags: ["Startup Investment Notes", "Go-to-Market", "Startups", "AI Search"]
 category: "Venture Building"
 language: "en"
+translationKey: "reachd-ai-investment-notes"
+status: "published"
 contentSource: "original_en"
 source: "Alex Lindholm — LinkedIn"
 sourceUrl: "https://www.linkedin.com/posts/axlindholm_startup-investment-notes-reachdai-i-thought-share-7533462340323721216-yXFt/"

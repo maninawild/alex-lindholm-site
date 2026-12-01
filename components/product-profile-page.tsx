@@ -225,7 +225,7 @@ const profileJsonLd = {
         </div>
       </section>
 
-      <section className="bg-ink px-5 py-16 text-bone sm:px-8">
+      <section className="bg-blue-50 px-5 py-16 text-ink sm:px-8">
         <div className="mx-auto flex max-w-7xl flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-copper">{t("Recruitment & Collaboration")}</p>
@@ -234,7 +234,7 @@ const profileJsonLd = {
           </div>
           <a
             href="mailto:alex@inspirexchange.nl?subject=Role%20or%20project%20for%20Alex"
-            className="inline-flex min-h-12 items-center justify-center rounded-md border border-white/20 bg-white px-6 text-sm font-medium text-ink transition hover:bg-bone"
+            className="inline-flex min-h-12 items-center justify-center rounded-md border border-ink/20 bg-white px-6 text-sm font-medium text-ink transition hover:bg-bone"
           >
             {t("Email Alex")}</a>
         </div>

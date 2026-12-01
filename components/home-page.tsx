@@ -154,7 +154,7 @@ function HeroLinkedInCard() {
         target="_blank"
         rel="noopener noreferrer me"
         aria-label={t("Connect with Alex Lindholm on LinkedIn")}
-        className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-md border border-ink bg-ink px-5 text-sm font-medium text-bone transition duration-300 hover:bg-graphite"
+        className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-md border border-electric bg-electric px-5 text-sm font-medium text-white transition duration-300 hover:bg-blue-700"
       >
         <SocialMark type="linkedin" />
         <span>{t("Connect on LinkedIn")}</span>
@@ -881,7 +881,7 @@ function LogoCard({ item }: { item: CredibilityLogo }) {
 
   const cardClassName = `group relative flex min-h-[136px] items-center justify-center overflow-hidden rounded-md border px-5 py-5 shadow-quiet transition duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric focus-visible:ring-offset-2 focus-visible:ring-offset-bone ${
     isDark
-      ? "border-ink/12 bg-ink text-bone"
+      ? "border-blue-200 bg-blue-50 text-ink"
       : "border-ink/8 bg-white text-ink"
   }`;
 

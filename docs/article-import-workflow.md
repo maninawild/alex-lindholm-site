@@ -16,7 +16,7 @@ The importer:
 6. preserves the original URL and source;
 7. leaves `status: draft` so incomplete imports cannot publish accidentally.
 
-Before publishing, review the generated file, correct the text and metadata, add category/tags, and change:
+Before publishing, prepare complete English and Russian versions, review text and metadata, translate image alt/captions, preserve source links and attachment language, add category/tags, and give both versions the same `translationKey`. The translated file must identify `translatedFrom` and `originalSlug`. Run `npm run validate:publication` before changing both files to:
 
 ```yaml
 status: published

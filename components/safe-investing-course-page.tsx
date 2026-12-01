@@ -33,31 +33,31 @@ export function SafeInvestingCoursePage() {
     <main className="bg-white text-ink">
       <SiteHeader />
 
-      <section className="relative overflow-hidden bg-ink pb-16 pt-32 text-white sm:pb-24 sm:pt-40">
+      <section className="relative overflow-hidden bg-blue-50 pb-16 pt-32 text-graphite sm:pb-24 sm:pt-40">
         <div className="absolute inset-0 opacity-35 [background-image:radial-gradient(circle_at_80%_20%,#2563EB_0,transparent_32%),radial-gradient(circle_at_15%_90%,#8F3F4D_0,transparent_28%)]" />
         <div className="relative mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/62">Базовый видеокурс · 3 урока</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-graphite/62">Базовый видеокурс · 3 урока</p>
             <h1 className="mt-5 max-w-4xl text-4xl font-medium leading-[1.04] tracking-[-0.04em] text-balance sm:text-6xl">
               Безопасные инвестиции для начинающих
             </h1>
-            <p className="mt-6 max-w-2xl text-base leading-7 text-white/76 sm:text-lg">
+            <p className="mt-6 max-w-2xl text-base leading-7 text-graphite/76 sm:text-lg">
               Короткий старт без обещаний лёгких денег: как устроен рынок, на чём зарабатывают и где новички чаще всего теряют деньги.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#lesson-1" className="inline-flex min-h-12 items-center justify-center rounded-md bg-white px-5 text-sm font-semibold text-ink transition hover:bg-white/90">
                 Смотреть первый урок
               </a>
-              <a href="#access" className="inline-flex min-h-12 items-center justify-center rounded-md border border-white/28 px-5 text-sm font-semibold text-white transition hover:bg-white/10">
+              <a href="#access" className="inline-flex min-h-12 items-center justify-center rounded-md border border-ink/28 px-5 text-sm font-semibold text-graphite transition hover:bg-white/10">
                 Все 3 урока · €19
               </a>
             </div>
           </div>
-          <div className="grid grid-cols-3 gap-px overflow-hidden rounded-sm border border-white/14 bg-white/14">
+          <div className="grid grid-cols-3 gap-px overflow-hidden rounded-sm border border-ink/14 bg-white/14">
             {[["3", "урока"], ["56", "минут"], ["2021", "год записи"]].map(([value, label]) => (
               <div key={label} className="bg-white/5 px-4 py-6 backdrop-blur-sm">
                 <p className="text-2xl font-semibold sm:text-3xl">{value}</p>
-                <p className="mt-2 text-xs leading-5 text-white/58">{label}</p>
+                <p className="mt-2 text-xs leading-5 text-graphite/58">{label}</p>
               </div>
             ))}
           </div>
@@ -99,13 +99,13 @@ export function SafeInvestingCoursePage() {
         </div>
       </section>
 
-      <section id="lesson-1" className="scroll-mt-24 bg-ink py-16 text-white sm:py-24">
+      <section id="lesson-1" className="scroll-mt-24 bg-blue-50 py-16 text-graphite sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="mb-8 max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/52">Урок 1 · бесплатно</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-graphite/52">Урок 1 · бесплатно</p>
             <h2 className="mt-4 text-3xl font-medium tracking-[-0.025em] sm:text-4xl">Введение в инвестиции простыми словами</h2>
           </div>
-          <div className="aspect-video overflow-hidden rounded-sm border border-white/12 bg-black shadow-2xl">
+          <div className="aspect-video overflow-hidden rounded-sm border border-ink/12 bg-black shadow-2xl">
             <iframe
               className="h-full w-full"
               src={`https://www.youtube-nocookie.com/embed/${freeLessonId}?rel=0`}
@@ -116,8 +116,8 @@ export function SafeInvestingCoursePage() {
               allowFullScreen
             />
           </div>
-          <div className="mt-6 rounded-sm border border-white/14 bg-white/5 p-5 text-sm leading-6 text-white/72 sm:p-6">
-            <strong className="text-white">Исправление к уроку:</strong> в объяснении опционов допущена оговорка. Call даёт право купить актив, Put даёт право продать актив.
+          <div className="mt-6 rounded-sm border border-ink/14 bg-white/5 p-5 text-sm leading-6 text-graphite/72 sm:p-6">
+            <strong className="text-graphite">Исправление к уроку:</strong> в объяснении опционов допущена оговорка. Call даёт право купить актив, Put даёт право продать актив.
           </div>
         </div>
       </section>

@@ -461,9 +461,9 @@ function SwipeIsDeadHighlight() {
               ))}
             </div>
 
-            <figure className="rounded-sm border border-ink/10 bg-ink p-6 text-white shadow-premium">
+            <figure className="rounded-sm border border-ink/10 bg-blue-50 p-6 text-graphite shadow-premium">
               <div>
-                <p className="text-[0.72rem] font-medium uppercase tracking-[0.18em] text-white/52">
+                <p className="text-[0.72rem] font-medium uppercase tracking-[0.18em] text-graphite/52">
                   {t("Participant feedback")}</p>
                 <blockquote className="mt-4 text-2xl font-medium leading-snug tracking-[-0.02em] text-balance">
                   {t("“loooove the way and concept @alexplindholm shared his experience and business models in LoveTech”")}</blockquote>
@@ -612,15 +612,15 @@ function InviteCta() {
 function WhatsAppCta() {
   return (
     <section className="mx-auto max-w-7xl px-5 pb-20 sm:px-8">
-      <div className="rounded-sm border border-ink/10 bg-ink p-6 text-white shadow-premium sm:p-8 lg:p-10">
+      <div className="rounded-sm border border-ink/10 bg-blue-50 p-6 text-graphite shadow-premium sm:p-8 lg:p-10">
         <div className="grid gap-7 lg:grid-cols-[1fr_0.56fr] lg:items-center">
           <div>
-            <p className="text-[0.72rem] font-medium uppercase tracking-[0.18em] text-white/56">
+            <p className="text-[0.72rem] font-medium uppercase tracking-[0.18em] text-graphite/56">
               {t("Direct Message")}</p>
             <h2 className="mt-4 text-3xl font-medium leading-tight tracking-[-0.02em] text-balance sm:text-4xl">
               {t("Let's continue the conversation.")}
             </h2>
-            <p className="mt-4 max-w-2xl text-base leading-7 text-white/72">
+            <p className="mt-4 max-w-2xl text-base leading-7 text-graphite/72">
               {t("Questions about a lecture, workshop, private salon, university session, or custom topic? Send me a message directly.")}</p>
           </div>
           <div className="flex flex-col gap-3">
@@ -628,7 +628,7 @@ function WhatsAppCta() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-14 items-center justify-center gap-3 rounded-md border border-white bg-white px-6 text-base font-semibold text-ink transition duration-300 hover:bg-white/90"
+              className="inline-flex min-h-14 items-center justify-center gap-3 rounded-md border border-ink bg-white px-6 text-base font-semibold text-ink transition duration-300 hover:bg-white/90"
               aria-label={t("Message Alex Lindholm on WhatsApp")}
             >
               <span aria-hidden="true">WhatsApp</span>
@@ -639,7 +639,7 @@ function WhatsAppCta() {
               href={consultationUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-12 items-center justify-center gap-3 rounded-md border border-white/24 px-6 text-sm font-medium text-white transition duration-300 hover:border-white/55 hover:bg-white/8"
+              className="inline-flex min-h-12 items-center justify-center gap-3 rounded-md border border-ink/24 px-6 text-sm font-medium text-graphite transition duration-300 hover:border-ink/55 hover:bg-white/8"
             >
               <span>{t("Book a strategic call")}</span>
               <span aria-hidden="true">→</span>

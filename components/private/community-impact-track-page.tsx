@@ -18,14 +18,14 @@ export function CommunityImpactTrackPage() {
   return (
     <PrivatePageShell>
       <main className="bg-paper">
-        <section className="border-b border-white/10 bg-[#10131a] text-white">
+        <section className="border-b border-ink/10 bg-blue-50 text-graphite">
           <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20">
-            <Link href="/private#development-ideas" className="text-xs font-semibold uppercase tracking-[0.16em] text-white/52 transition hover:text-white">← New Development Ideas</Link>
-            <p className="mt-8 inline-flex border border-white/20 px-3 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-white/72">Private space · All rights reserved</p>
+            <Link href="/private#development-ideas" className="text-xs font-semibold uppercase tracking-[0.16em] text-graphite/52 transition hover:text-graphite">← New Development Ideas</Link>
+            <p className="mt-8 inline-flex border border-ink/20 px-3 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-graphite/72">Private space · All rights reserved</p>
             <a href={inspireXchangeUrl} target="_blank" rel="noopener noreferrer" className="mt-8 inline-block" aria-label="Visit InspireXchange"><Image src="/logos/inspirexchange-wordmark-dark.svg" alt="InspireXchange" width={232} height={29} priority className="h-auto w-[232px]" /></a>
             <p className="mt-8 text-xs font-semibold uppercase tracking-[0.2em] text-electric">Private Funding Proposal</p>
             <h1 className="mt-4 max-w-5xl font-serif text-5xl font-medium leading-[0.98] tracking-[-0.045em] text-balance sm:text-7xl">Community Impact Track 2027 Proposal</h1>
-            <p className="mt-6 max-w-3xl text-xl leading-8 text-white/72">A funding proposal from <BrandLink dark>InspireXchange</BrandLink> to a partner organisation (FOUNDATION X)</p>
+            <p className="mt-6 max-w-3xl text-xl leading-8 text-graphite/72">A funding proposal from <BrandLink dark>InspireXchange</BrandLink> to a partner organisation (FOUNDATION X)</p>
           </div>
         </section>
 
@@ -83,14 +83,14 @@ export function CommunityImpactTrackPage() {
           </div>
         </section>
 
-        <section className="bg-[#171921] py-14 text-white sm:py-20">
+        <section className="bg-blue-50 py-14 text-graphite sm:py-20">
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <a href={inspireXchangeUrl} target="_blank" rel="noopener noreferrer" className="inline-block" aria-label="Visit InspireXchange"><Image src="/logos/inspirexchange-wordmark-dark.svg" alt="InspireXchange" width={232} height={29} className="h-auto w-[232px]" /></a>
             <div className="mt-8 max-w-3xl border-l-2 border-[#FF6F61] pl-5 sm:pl-7">
               <p className="text-4xl font-medium leading-none text-[#FF6F61]" aria-hidden="true">!</p>
               <h2 className="mt-3 text-2xl font-medium tracking-[-0.02em]">Additional bonuses for participants.</h2>
-              <p className="mt-4 text-lg leading-8 text-white/74">Each hackathon participant will receive 1-hour free consultation from the <BrandLink dark>InspireXchange</BrandLink> team (worth €150) and the chance to win €5 000 educational grant (covers 6 months of acceleration program).</p>
-              <a href={inspireXchangeUrl} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex text-sm font-semibold text-white underline decoration-[#FF6F61] decoration-2 underline-offset-4">InspireXchange.nl ↗</a>
+              <p className="mt-4 text-lg leading-8 text-graphite/74">Each hackathon participant will receive 1-hour free consultation from the <BrandLink dark>InspireXchange</BrandLink> team (worth €150) and the chance to win €5 000 educational grant (covers 6 months of acceleration program).</p>
+              <a href={inspireXchangeUrl} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex text-sm font-semibold text-graphite underline decoration-[#FF6F61] decoration-2 underline-offset-4">InspireXchange.nl ↗</a>
             </div>
           </div>
         </section>

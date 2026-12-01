@@ -74,7 +74,7 @@ export default function HogeVeluweTripPage() {
                   </div>
                   <p className="whitespace-nowrap text-sm font-semibold">{item.places} места</p>
                 </div>
-                <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center rounded-md bg-ink px-5 text-sm font-semibold text-white transition hover:bg-electric">Я еду!</a>
+                <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center rounded-md bg-blue-50 px-5 text-sm font-semibold text-graphite transition hover:bg-electric">Я еду!</a>
               </article>
             ))}
           </div>
@@ -100,7 +100,7 @@ export default function HogeVeluweTripPage() {
         </div>
       </section>
 
-      <section className="bg-ink py-14 text-white sm:py-20">
+      <section className="bg-blue-50 py-14 text-graphite sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <h2 className="text-2xl font-medium tracking-[-0.02em] sm:text-3xl">Фотографии предыдущих поездок</h2>
           <div className="mt-7 columns-2 gap-3 lg:columns-4">

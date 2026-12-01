@@ -1,11 +1,11 @@
 # Alex Lindholm — design canon
 
-Updated 13 November 2026. This is the working canon for incremental changes, not a mandate to redesign every existing page. Preserve approved content and established identity. Article rules below implement Alex’s request to make reading the primary activity.
+Updated 1 December 2026. This is the working canon for incremental changes, not a mandate to redesign every existing page. Preserve approved content and established identity. Article rules below implement Alex’s request to make reading the primary activity.
 
 ## Identity and hierarchy
 
 - Inter for body text and navigation; Newsreader for editorial titles and quotations. Use existing font loading.
-- Ink `#10131A`, graphite, white/paper backgrounds and blue `#2563EB`; retain existing copper accents. Do not introduce another palette, type family or component library for a small change.
+- Ink `#10131A` and graphite are text colors, never large content backgrounds. Use white/paper and soft blue `#EFF6FF` surfaces, subtle blue/ink borders and blue `#2563EB` actions. No black or near-black editorial, testimonial, contact, donation or sales panels. Preserve actual photographs and functional photographic overlays; never recolor an image to satisfy the surface rule.
 - Each page has one primary purpose and one visible H1. Its useful content comes before taxonomies, institutional descriptions, source administration and sales cards.
 - Use whitespace to separate ideas, not to manufacture a full-screen introduction. Avoid duplicate headings, descriptions and navigation. Every framed card must justify its visual weight.
 - Keep direct, concrete language. Preserve the author’s complexity through the actual work, not long lists of roles or generic claims.
@@ -42,3 +42,10 @@ Shared route: `app/articles/[slug]/page.tsx`. Typography: scoped `.article-readi
 ## Photography and captions — approved, 20 November 2026
 
 Approved by Alex on 20 November 2026; applied to the six affected photographs on the Speaking page. Use intrinsic image dimensions for full-frame editorial photographs, without fixed-height dark letterboxing. Put functional captions on a separate solid white surface with dark text. Keep photographic overlays only where their contrast is explicitly checked against the actual image and their computed gradient exists. Apply through scoped photo components rather than a global object-fit change. Preserve existing photo files and prior per-image approval rules.
+
+## Publication and localization — required, 1 December 2026
+
+- Site languages are English and Russian. Publish each new or materially updated public material with full EN/RU versions in the same release: body, headings, excerpt, metadata, image alt/captions, labels, testimonials and contact actions. Keep original URLs, names, figures, dates, source attribution and attachments. A translated page does not mean an external source PDF has been translated; disclose the attachment’s actual language.
+- Preserve the original and publish an actual translation with shared `translationKey`, unique slug, `translatedFrom` and `originalSlug`. Link both directions through the registry; canonical points to each page itself and hreflang advertises real counterparts only. Do not silently substitute English content on a Russian page.
+- Imports remain drafts until both complete versions and localized assets/captions pass checks. The build publication gate must reject new unpaired public articles and registered pages without reciprocal routes. Existing untranslated archive is tracked explicitly; no invented translations or retrospective changes to original publication dates.
+- Review translations against the source for meaning, numbers, links and author voice. Verify raw HTML language, canonical, reciprocal alternates and both language-switch destinations. Check desktop/mobile legibility and light surfaces before calling a release complete.

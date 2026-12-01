@@ -35,11 +35,11 @@ export function MediaPageContent({locale="en"}:{locale?:Locale}) {
       </section>
 
       <section className="mx-auto max-w-7xl px-5 pb-10 sm:px-8 sm:pb-12">
-        <div className="flex flex-col gap-6 rounded-sm border border-ink/10 bg-ink px-6 py-7 text-white sm:px-8 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-6 rounded-sm border border-ink/10 bg-blue-50 px-6 py-7 text-graphite sm:px-8 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/52">{locale === "ru" ? "Курс на русском" : "Russian-language course"}</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-graphite/52">{locale === "ru" ? "Курс на русском" : "Russian-language course"}</p>
             <h2 className="mt-3 text-2xl font-medium tracking-[-0.025em] sm:text-3xl">{locale === "ru" ? "Безопасные инвестиции для начинающих" : "Safer Investing for Beginners"}</h2>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-white/68">{locale === "ru" ? "Три базовых урока о рынках, инструментах и рисках. Первый урок доступен бесплатно." : "Three introductory lessons on markets, instruments and risks. The first lesson is free."}</p>
+            <p className="mt-3 max-w-2xl text-sm leading-6 text-graphite/68">{locale === "ru" ? "Три базовых урока о рынках, инструментах и рисках. Первый урок доступен бесплатно." : "Three introductory lessons on markets, instruments and risks. The first lesson is free."}</p>
           </div>
           <Link href="/ru/courses/safe-investing" className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-md bg-white px-5 text-sm font-semibold text-ink transition hover:bg-white/90">
             {locale === "ru" ? "Смотреть курс" : "View course (RU)"} <span className="ml-2" aria-hidden="true">→</span>
