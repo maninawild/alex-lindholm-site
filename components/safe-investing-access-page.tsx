@@ -1,3 +1,4 @@
+import { linkBrandMentions } from "@/lib/brand-links";
 import { translator, localizedHref, type Locale } from "@/lib/i18n";
 import { localizeTree } from "@/lib/i18n/tree";
 import type { Metadata } from "next";
@@ -40,7 +41,7 @@ export async function SafeInvestingAccessPage({locale = "ru"}: {locale?:Locale})
   const hasAccess = verifyCourseAccessToken(token);
 
   if (!hasAccess) {
-    return localizeTree((
+    return linkBrandMentions(localizeTree((
       <main lang={locale} className="min-h-screen bg-[#F4F6F8] text-ink">
         <SiteHeader contentLanguage={locale} transparentAtTop={false} languageSwitch={{href:locale==="ru"?"/courses/safe-investing/access":"/ru/courses/safe-investing/access",label:locale==="ru"?"EN":"RU",ariaLabel:locale==="ru"?"Read in English":"Читать по-русски"}} />
         <section className="mx-auto flex min-h-[80vh] max-w-xl items-center px-5 py-32 sm:px-8">
@@ -63,7 +64,7 @@ export async function SafeInvestingAccessPage({locale = "ru"}: {locale?:Locale})
           </div>
         </section>
       </main>
-    ), t);
+    ), t));
   }
 
   const resolvedLessons = lessons.map((lesson) => ({
@@ -71,7 +72,7 @@ export async function SafeInvestingAccessPage({locale = "ru"}: {locale?:Locale})
     videoId: "id" in lesson ? lesson.id : process.env[lesson.env],
   }));
 
-  return localizeTree((
+  return linkBrandMentions(localizeTree((
     <main lang={locale} className="min-h-screen bg-white text-ink">
       <SiteHeader contentLanguage={locale} transparentAtTop={false} languageSwitch={{href:locale==="ru"?"/courses/safe-investing/access":"/ru/courses/safe-investing/access",label:locale==="ru"?"EN":"RU",ariaLabel:locale==="ru"?"Read in English":"Читать по-русски"}} />
       <section className="bg-blue-50 pb-14 pt-32 text-graphite sm:pb-18 sm:pt-40">
@@ -120,5 +121,5 @@ export async function SafeInvestingAccessPage({locale = "ru"}: {locale?:Locale})
         </div>
       </section>
     </main>
-  ), t);
+  ), t));
 }

@@ -1,3 +1,4 @@
+import { linkBrandMentions } from "@/lib/brand-links";
 import { translator, type Locale } from "@/lib/i18n";
 import { localizeMetadata } from "@/lib/i18n/metadata";
 import type { Metadata } from "next";
@@ -21,7 +22,7 @@ export function ArticlesContent({locale="en"}:{locale?:Locale}) {
   const categories = getInsightCategories().map(c=>({...c,articleCount:articles.filter(a=>a.language===locale&&a.category===c.name).length}));
   const topics = getInsightTopics().map(topic=>({...topic,articleCount:getArticlesForTopic(topic.slug,articles).filter(a=>a.language===locale).length}));
 
-  return (
+  return linkBrandMentions((
     <main lang={locale} className="bg-bone pt-20 text-ink sm:pt-24">
       <script
         dangerouslySetInnerHTML={{
@@ -46,5 +47,5 @@ export function ArticlesContent({locale="en"}:{locale?:Locale}) {
       <InsightsDirectory categories={categories} topics={topics} locale={locale} />
       <ArticleLibrary articles={articles} locale={locale} />
     </main>
-  );
+  ));
 }

@@ -1,3 +1,4 @@
+import { linkBrandMentions } from "@/lib/brand-links";
 import { translator, localizedHref, type Locale } from "@/lib/i18n";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -59,7 +60,7 @@ export async function CategoryPage({ params, locale = "en" }: CategoryPageProps 
     { name: category.name, href: `/articles/categories/${category.slug}` },
   ];
 
-  return (
+  return linkBrandMentions((
     <main lang={locale} className="bg-bone pt-20 text-ink sm:pt-24">
       <script
         dangerouslySetInnerHTML={{
@@ -102,5 +103,5 @@ export async function CategoryPage({ params, locale = "en" }: CategoryPageProps 
         <InsightArticleGrid articles={articles} locale={locale} />
       </section>
     </main>
-  );
+  ));
 }

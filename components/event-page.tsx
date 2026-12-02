@@ -1,3 +1,4 @@
+import { linkBrandMentions } from "@/lib/brand-links";
 import { translator, type Locale } from "@/lib/i18n";
 import { localizeTree } from "@/lib/i18n/tree";
 import { localizedSchema } from "@/lib/i18n/schema";
@@ -77,7 +78,7 @@ export async function EventPage({ params, locale="en" }: EventPageProps & {local
   const jsonLd = localizedSchema(eventStructuredData(event),locale);
 
   if (event.status === "upcoming") {
-    return localizeTree((
+    return linkBrandMentions(localizeTree((
       <main lang={locale} className="bg-bone text-ink">
         <script
           type="application/ld+json"
@@ -170,10 +171,10 @@ export async function EventPage({ params, locale="en" }: EventPageProps & {local
           </div>
         </section>
       </main>
-    ), t);
+    ), t));
   }
 
-  return localizeTree((
+  return linkBrandMentions(localizeTree((
     <main lang={locale} className="bg-bone text-ink">
       <script
         type="application/ld+json"
@@ -360,7 +361,7 @@ export async function EventPage({ params, locale="en" }: EventPageProps & {local
         </div>
       </section>
     </main>
-  ), t);
+  ), t));
 }
 
 function EventFact({ label, value }: { label: string; value: string }) {

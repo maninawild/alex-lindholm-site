@@ -1,3 +1,4 @@
+import { linkBrandMentions } from "@/lib/brand-links";
 import { siteStoreCredentials } from "@/lib/site-store";
 import { translator, localizedHref, type Locale } from "@/lib/i18n";
 import { ContactNoteForm } from "@/components/contact-note-form";
@@ -46,7 +47,7 @@ function FeaturedVideos() {
 
   if (featuredVideos.length === 0) return null;
 
-  return (
+  return linkBrandMentions((
     <section className="section bg-bone text-ink" aria-labelledby="featured-videos-heading">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="mb-8 flex flex-col gap-4 border-b border-ink/10 pb-7 sm:flex-row sm:items-end sm:justify-between">
@@ -66,11 +67,11 @@ function FeaturedVideos() {
         </div>
       </div>
     </section>
-  );
+  ));
 }
 
 function Hero() {
-  return (
+  return linkBrandMentions((
     <section className="relative min-h-screen overflow-hidden bg-ink text-bone">
       <Image
         src="/media/alex/alex-hero-01.jpg"
@@ -108,11 +109,11 @@ function Hero() {
         </div>
       </div>
     </section>
-  );
+  ));
 }
 
 function HeroLinkedInCard() {
-  return (
+  return linkBrandMentions((
     <aside
       className="rounded-sm border border-bone/34 bg-ink/36 p-5 text-bone shadow-premium backdrop-blur-xl sm:p-6"
       aria-label={t("Alex Lindholm LinkedIn profile summary")}
@@ -161,11 +162,11 @@ function HeroLinkedInCard() {
         <span aria-hidden="true">→</span>
       </a>
     </aside>
-  );
+  ));
 }
 
 function WhoIAm() {
-  return (
+  return linkBrandMentions((
     <section className="section bg-bone text-ink">
       <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-8 lg:grid-cols-[0.78fr_1.22fr] lg:items-start">
         <div className="lg:sticky lg:top-24">
@@ -195,7 +196,7 @@ function WhoIAm() {
         </div>
       </div>
     </section>
-  );
+  ));
 }
 
 function ProfessionalFit() {
@@ -222,7 +223,7 @@ function ProfessionalFit() {
     },
   ];
 
-  return (
+  return linkBrandMentions((
     <section id="experience" className="scroll-mt-24 bg-bone pb-16 text-ink" aria-labelledby="professional-fit-heading">
       <div className="mx-auto grid max-w-7xl gap-8 border-y border-ink/10 px-5 py-10 sm:px-8 lg:grid-cols-[0.78fr_1.22fr] lg:items-start">
         <div>
@@ -293,11 +294,11 @@ function ProfessionalFit() {
         </div>
       </div>
     </section>
-  );
+  ));
 }
 
 function FieldNotes() {
-  return (
+  return linkBrandMentions((
     <section className="bg-bone pb-16 text-ink">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid gap-4 md:grid-cols-3">
@@ -330,11 +331,11 @@ function FieldNotes() {
         </div>
       </div>
     </section>
-  );
+  ));
 }
 
 function OperatingPhilosophy() {
-  return (
+  return linkBrandMentions((
     <section id="operating-philosophy" className="section bg-bone text-ink">
       <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-8 lg:min-h-[calc(100vh+6rem)] lg:grid-cols-[0.78fr_1.22fr] lg:items-start">
         <div className="lg:sticky lg:top-24">
@@ -356,11 +357,11 @@ function OperatingPhilosophy() {
         </div>
       </div>
     </section>
-  );
+  ));
 }
 
 function ExploreGrid() {
-  return (
+  return linkBrandMentions((
     <section id="work" className="bg-bone pb-8 pt-16 text-ink sm:pb-10 sm:pt-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeader
@@ -393,11 +394,11 @@ function ExploreGrid() {
         </div>
       </div>
     </section>
-  );
+  ));
 }
 
 function SelectedInitiatives() {
-  return (
+  return linkBrandMentions((
     <section className="bg-bone pb-16 pt-8 text-ink sm:pb-20 sm:pt-10">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeader
@@ -449,11 +450,11 @@ function SelectedInitiatives() {
         </div>
       </div>
     </section>
-  );
+  ));
 }
 
 function Experience() {
-  return (
+  return linkBrandMentions((
     <section className="section bg-bone text-ink">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeader
@@ -475,11 +476,11 @@ function Experience() {
         </div>
       </div>
     </section>
-  );
+  ));
 }
 
 function EducationAndSpeaking() {
-  return (
+  return linkBrandMentions((
     <section id="beyond-venture-work" className="bg-bone pb-16 text-ink">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid gap-8 border-y border-ink/10 py-8 lg:grid-cols-[0.78fr_1.22fr] lg:items-start">
@@ -527,7 +528,7 @@ function EducationAndSpeaking() {
         </div>
       </div>
     </section>
-  );
+  ));
 }
 
 function EventsWithAlex() {
@@ -535,7 +536,7 @@ function EventsWithAlex() {
     return null;
   }
 
-  return (
+  return linkBrandMentions((
     <section id="events" className="bg-bone pb-16 text-ink sm:pb-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:items-start">
@@ -596,11 +597,11 @@ function EventsWithAlex() {
         </div>
       </div>
     </section>
-  );
+  ));
 }
 
 function FeaturedEventCard({ event }: { event: EventItem }) {
-  return (
+  return linkBrandMentions((
     <article className="overflow-hidden rounded-sm border border-ink/8 bg-bone shadow-quiet">
       <a
         href={`/events/${event.slug}`}
@@ -643,7 +644,7 @@ function FeaturedEventCard({ event }: { event: EventItem }) {
         </div>
       </a>
     </article>
-  );
+  ));
 }
 
 function eventCity(event: EventItem) {
@@ -678,7 +679,7 @@ function eventPartners(event: EventItem) {
 }
 
 function InviteEventStrip() {
-  return (
+  return linkBrandMentions((
     <article className="flex flex-col gap-4 rounded-sm border border-ink/10 bg-paper px-5 py-4 shadow-quiet sm:flex-row sm:items-center sm:justify-between">
       <div>
         <h4 className="text-lg font-semibold tracking-[-0.015em]">
@@ -694,7 +695,7 @@ function InviteEventStrip() {
         <span aria-hidden="true">→</span>
       </a>
     </article>
-  );
+  ));
 }
 
 function PastEventCard({ event }: { event: EventItem }) {
@@ -705,7 +706,7 @@ function PastEventCard({ event }: { event: EventItem }) {
   const isExternal = href.startsWith("http");
   const ctaLabel = event.status === "upcoming" ? t("View event") : `${t("View recap")}${locale === "ru" ? " (EN)" : ""}`;
 
-  return (
+  return linkBrandMentions((
     <article className="group flex h-full overflow-hidden rounded-sm border border-ink/8 bg-paper shadow-quiet transition duration-300 hover:-translate-y-0.5 hover:border-electric/30">
       <a
         href={href}
@@ -747,7 +748,7 @@ function PastEventCard({ event }: { event: EventItem }) {
         </div>
       </a>
     </article>
-  );
+  ));
 }
 
 const credibilityCategories = [
@@ -816,7 +817,7 @@ const credibilityLogoGroups: { title: string; items: CredibilityLogo[] }[] = [
 ];
 
 function CredibilitySection() {
-  return (
+  return linkBrandMentions((
     <section id="credibility" className="bg-bone pb-16 text-ink">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid gap-10 border-y border-ink/10 py-10 lg:grid-cols-[0.72fr_1.28fr] lg:items-start">
@@ -860,7 +861,7 @@ function CredibilitySection() {
         </div>
       </div>
     </section>
-  );
+  ));
 }
 
 function LogoCard({ item }: { item: CredibilityLogo }) {
@@ -921,7 +922,7 @@ function LogoCard({ item }: { item: CredibilityLogo }) {
   );
 
   if (item.href) {
-    return (
+    return linkBrandMentions((
       <a
         href={officialHref}
         target="_blank"
@@ -931,18 +932,18 @@ function LogoCard({ item }: { item: CredibilityLogo }) {
       >
         {content}
       </a>
-    );
+    ));
   }
 
-  return (
+  return linkBrandMentions((
     <article className={cardClassName}>
       {content}
     </article>
-  );
+  ));
 }
 
 function Thinking() {
-  return (
+  return linkBrandMentions((
     <section id="thinking" className="section bg-bone text-ink">
       <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-8 lg:grid-cols-[0.78fr_1.22fr] lg:items-start">
         <div className="lg:sticky lg:top-24">
@@ -978,11 +979,11 @@ function Thinking() {
         </div>
       </div>
     </section>
-  );
+  ));
 }
 
 function Collaborations() {
-  return (
+  return linkBrandMentions((
     <section id="collaborate" className="section bg-bone text-ink">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid gap-8 lg:grid-cols-[0.78fr_1.22fr] lg:items-start">
@@ -1024,11 +1025,11 @@ function Collaborations() {
         </div>
       </div>
     </section>
-  );
+  ));
 }
 
 function HumanSide() {
-  return (
+  return linkBrandMentions((
     <section id="human-side" className="section bg-bone text-ink">
       <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-8 lg:grid-cols-[0.78fr_1.22fr] lg:items-start">
         <div className="lg:sticky lg:top-24">
@@ -1058,11 +1059,11 @@ function HumanSide() {
         </div>
       </div>
     </section>
-  );
+  ));
 }
 
 function Contact() {
-  return (
+  return linkBrandMentions((
     <section id="contact" className="bg-bone pb-14 pt-8 text-ink sm:pb-16 sm:pt-10">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.85fr_1fr] lg:items-start">
         <div>
@@ -1096,7 +1097,7 @@ function Contact() {
         <ContactNoteForm metricsEnabled={process.env.SITE_METRICS_ENABLED === "true"} locale={locale} directSend={process.env.CONTACT_PROVIDER === "resend" && Boolean(process.env.RESEND_API_KEY && process.env.CONTACT_FROM && process.env.CONTACT_RATE_SECRET && siteStoreCredentials().url && siteStoreCredentials().token)} />
       </div>
     </section>
-  );
+  ));
 }
 
 const instagramFieldNotes = [
@@ -1123,7 +1124,7 @@ const instagramFieldNotes = [
 ];
 
 function InstagramFieldNotes() {
-  return (
+  return linkBrandMentions((
     <section className="section bg-bone text-ink" aria-labelledby="instagram-heading">
       <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-8 lg:grid-cols-[0.58fr_1fr] lg:items-start">
         <div>
@@ -1171,7 +1172,7 @@ function InstagramFieldNotes() {
         </div>
       </div>
     </section>
-  );
+  ));
 }
 
 function StrategicSession() {
@@ -1183,7 +1184,7 @@ function StrategicSession() {
     t("personal strategic sparring"),
   ];
 
-  return (
+  return linkBrandMentions((
     <section className="bg-bone py-10 text-ink sm:py-12" id="strategic-session">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid gap-8 rounded-sm border border-ink/10 bg-bone p-6 shadow-quiet sm:p-8 lg:grid-cols-[0.86fr_1.14fr] lg:items-center">
@@ -1219,7 +1220,7 @@ function StrategicSession() {
         </div>
       </div>
     </section>
-  );
+  ));
 }
 
 function SocialContactLinks() {
@@ -1244,7 +1245,7 @@ function SocialContactLinks() {
     },
   ];
 
-  return (
+  return linkBrandMentions((
     <div className="mt-6 flex flex-wrap gap-x-5 gap-y-3">
       {links.map((link) => (
         <a
@@ -1265,7 +1266,7 @@ function SocialContactLinks() {
         </a>
       ))}
     </div>
-  );
+  ));
 }
 
 function SocialMark({
@@ -1280,7 +1281,7 @@ function SocialMark({
   const common = "h-4 w-4";
 
   if (type === "telegram") {
-    return (
+    return linkBrandMentions((
       <svg viewBox="0 0 24 24" className={common} fill="none" aria-hidden="true">
         <path
           d="M20.4 4.8 3.7 11.3c-.8.3-.8 1.4.1 1.6l4.1 1.2 1.6 4.8c.3.8 1.3.9 1.8.2l2.2-3 4.3 3.1c.7.5 1.6.1 1.8-.7l2.4-12.3c.2-.9-.7-1.7-1.6-1.4Z"
@@ -1296,11 +1297,11 @@ function SocialMark({
           strokeLinejoin="round"
         />
       </svg>
-    );
+    ));
   }
 
   if (type === "whatsapp") {
-    return (
+    return linkBrandMentions((
       <svg viewBox="0 0 24 24" className={common} fill="none" aria-hidden="true">
         <path
           d="M5.5 19.1 6.4 16A7.5 7.5 0 1 1 9 18.4l-3.5.7Z"
@@ -1313,10 +1314,10 @@ function SocialMark({
           fill="currentColor"
         />
       </svg>
-    );
+    ));
   }
 
-  return (
+  return linkBrandMentions((
     <svg viewBox="0 0 24 24" className={common} fill="none" aria-hidden="true">
       <rect
         x="5"
@@ -1330,11 +1331,11 @@ function SocialMark({
       <circle cx="12" cy="12" r="3.2" stroke="currentColor" strokeWidth="1.7" />
       <circle cx="16.4" cy="7.7" r="1" fill="currentColor" />
     </svg>
-  );
+  ));
 }
 
 function Footer() {
-  return (
+  return linkBrandMentions((
     <footer className="bg-bone px-5 py-8 text-ink sm:px-8">
       <div className="mx-auto flex max-w-7xl flex-col gap-5 border-t border-ink/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
         <div>
@@ -1396,10 +1397,10 @@ function Footer() {
         </div>
       </div>
     </footer>
-  );
+  ));
 }
 
-  return (
+  return linkBrandMentions((
     <main lang={locale}>
       <Hero />
       <WhoIAm />
@@ -1422,5 +1423,5 @@ function Footer() {
       <Contact />
       <Footer />
     </main>
-  );
+  ));
 }

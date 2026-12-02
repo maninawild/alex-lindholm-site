@@ -1,3 +1,4 @@
+import { linkBrandMentions } from "@/lib/brand-links";
 import Image from "next/image";
 import { translator, localizedHref, type Locale } from "@/lib/i18n";
 import Link from "next/link";
@@ -131,7 +132,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   const isTranslation = originalLanguage !== article.language;
   const counterpart = translations[0];
 
-  return (
+  return linkBrandMentions((
     <main className="bg-bone pt-20 text-ink sm:pt-24">
       <script
         type="application/ld+json"
@@ -271,7 +272,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         </section>
       ) : null}
     </main>
-  );
+  ));
 }
 
 function removeLeadingTitleHeading(content: string, title: string) {
@@ -282,7 +283,7 @@ function removeLeadingTitleHeading(content: string, title: string) {
 function ArticleUpdateHistory({ article }: { article: ArticleSummary }) {
   if (!article.lastReviewed && article.updateHistory.length === 0) return null;
 
-  return (
+  return linkBrandMentions((
     <section className="mt-14 border-t border-ink/10 pt-8">
       <p className="text-xs font-medium uppercase tracking-[0.16em] text-copper">
         {article.language === "ru" ? "История статьи" : "Article history"}
@@ -312,7 +313,7 @@ function ArticleUpdateHistory({ article }: { article: ArticleSummary }) {
         </ol>
       ) : null}
     </section>
-  );
+  ));
 }
 
 function formatReviewDate(
@@ -366,7 +367,7 @@ function RelatedImageSection({ images, locale }: { images: ArticleImage[]; local
 
   const isGallery = images.length > 1;
 
-  return (
+  return linkBrandMentions((
     <section className="mt-14 border-t border-ink/10 pt-8">
       <p className="text-xs font-medium uppercase tracking-[0.16em] text-copper">
         {locale === "ru" ? (isGallery ? "Иллюстрации" : "Иллюстрация") : (isGallery ? "Related images" : "Related image")}
@@ -389,12 +390,12 @@ function RelatedImageSection({ images, locale }: { images: ArticleImage[]; local
         ))}
       </div>
     </section>
-  );
+  ));
 }
 
 function LanguageSwitcher({ currentArticle, translations }: { currentArticle: ArticleSummary; translations: ArticleSummary[] }) {
   if (translations.length === 0) return null;
-  return (
+  return linkBrandMentions((
     <nav aria-label={currentArticle.language === "ru" ? "Другие языки" : "Other languages"} className="flex flex-wrap gap-3">
       {translations.map((translation) => (
         <Link key={translation.slug} href={translation.href} hrefLang={translation.language} lang={translation.language}
@@ -403,12 +404,12 @@ function LanguageSwitcher({ currentArticle, translations }: { currentArticle: Ar
         </Link>
       ))}
     </nav>
-  );
+  ));
 }
 
 function ContentSourceNotice({ article, translationNote }: { article: ArticleSummary; translationNote?: string }) {
   const ru = article.language === "ru";
-  return (
+  return linkBrandMentions((
     <section className="article-source text-sm leading-6 text-graphite/70" aria-label={ru ? "Источник и перевод" : "Source and translation"}>
       {translationNote ? <MarkdownContent content={translationNote.replace(/^>\s?/gm, "")} /> : null}
       <p className={translationNote ? "mt-3" : ""}>
@@ -418,7 +419,7 @@ function ContentSourceNotice({ article, translationNote }: { article: ArticleSum
         ) : article.source}
       </p>
     </section>
-  );
+  ));
 }
 
 // Relocate only explicit editorial translation disclosures, never a quoted argument.
@@ -441,7 +442,7 @@ function ArticleNavigation({
 }) {
   if (!previousArticle && !nextArticle) return null;
 
-  return (
+  return linkBrandMentions((
     <section className="border-t border-ink/10 bg-bone py-12">
       <div className="mx-auto grid max-w-6xl gap-4 px-5 sm:px-8 md:grid-cols-2">
         {previousArticle ? (
@@ -463,7 +464,7 @@ function ArticleNavigation({
         ) : null}
       </div>
     </section>
-  );
+  ));
 }
 
 function ShareBlock({ title, href, locale }: { title: string; href: string; locale: Locale }) {
@@ -471,7 +472,7 @@ function ShareBlock({ title, href, locale }: { title: string; href: string; loca
   const linkedInShare = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(articleUrl)}`;
   const telegramShare = `https://t.me/share/url?url=${encodeURIComponent(articleUrl)}&text=${encodeURIComponent(title)}`;
 
-  return (
+  return linkBrandMentions((
     <section className="rounded-md border border-ink/10 bg-white p-5">
       <p className="text-xs uppercase tracking-[0.16em] text-graphite/52">{locale === "ru" ? "Поделиться" : "Share"}</p>
       <div className="mt-4 grid gap-2">
@@ -483,12 +484,12 @@ function ShareBlock({ title, href, locale }: { title: string; href: string; loca
         </a>
       </div>
     </section>
-  );
+  ));
 }
 
 function AuthorBlock({ locale }: { locale: Locale }) {
   const t = translator(locale);
-  return (
+  return linkBrandMentions((
     <section className="rounded-md border border-ink/10 bg-white p-5">
       <p className="text-xs uppercase tracking-[0.16em] text-graphite/52">{locale === "ru" ? "Автор" : "Author"}</p>
       <h2 className="mt-3 text-xl font-semibold">
@@ -504,11 +505,11 @@ function AuthorBlock({ locale }: { locale: Locale }) {
         {locale === "ru" ? "Экспертиза и статьи" : "View expertise and articles"}
       </Link>
     </section>
-  );
+  ));
 }
 
 function CtaBlock({ locale }: { locale: Locale }) {
-  return (
+  return linkBrandMentions((
     <section className="rounded-md border border-blue-100 bg-blue-50 p-5 text-ink">
       <p className="text-xs uppercase tracking-[0.16em] text-graphite/52">{locale === "ru" ? "Продолжим разговор" : "Continue the conversation"}</p>
       <div className="mt-4 grid gap-2">
@@ -523,5 +524,5 @@ function CtaBlock({ locale }: { locale: Locale }) {
         <ConsultationTestimonials locale={locale} limit={2} stacked />
       </div>
     </section>
-  );
+  ));
 }

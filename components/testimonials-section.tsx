@@ -1,4 +1,6 @@
 "use client";
+import { linkBrandMentions } from "@/lib/brand-links";
+
 
 import { translator, type Locale } from "@/lib/i18n";
 import { useRef, useState, type KeyboardEvent } from "react";
@@ -33,7 +35,7 @@ function TestimonialCard({
   locale?: Locale;
 }) {
   const t = translator(locale);
-  return (
+  return linkBrandMentions((
     <article
       aria-label={locale === "ru" ? `Отзыв: ${testimonial.name}` : `${testimonial.name} testimonial`}
       aria-roledescription={locale === "ru" ? "слайд" : "slide"}
@@ -72,7 +74,7 @@ function TestimonialCard({
         </div>
       </footer>
     </article>
-  );
+  ));
 }
 
 export function TestimonialsSection({ locale = "en" }: { locale?: "en" | "ru" }) {
@@ -137,7 +139,7 @@ export function TestimonialsSection({ locale = "en" }: { locale?: "en" | "ru" })
     }
   };
 
-  return (
+  return linkBrandMentions((
     <section
       className="overflow-x-clip bg-bone py-20 text-ink sm:py-24 lg:py-28"
       aria-labelledby="testimonials-heading"
@@ -223,5 +225,5 @@ export function TestimonialsSection({ locale = "en" }: { locale?: "en" | "ru" })
         </div>
       </div>
     </section>
-  );
+  ));
 }

@@ -1,4 +1,6 @@
 "use client";
+import { linkBrandMentions } from "@/lib/brand-links";
+
 
 import { usePathname } from "next/navigation";
 import { LatestArticleWidget } from "@/components/latest-article-widget";
@@ -8,10 +10,10 @@ export function PublicOnlyEnhancements() {
   const pathname = usePathname();
   if (pathname.startsWith("/private")) return null;
 
-  return (
+  return linkBrandMentions((
     <>
       <LatestArticleWidget />
       <ArticlePresentationCleanup />
     </>
-  );
+  ));
 }

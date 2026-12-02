@@ -1,3 +1,4 @@
+import { linkBrandMentions } from "@/lib/brand-links";
 type SectionHeaderProps = {
   eyebrow: string;
   title: string;
@@ -11,7 +12,7 @@ export function SectionHeader({
   intro,
   inverted = false,
 }: SectionHeaderProps) {
-  return (
+  return linkBrandMentions((
     <header>
       <p
         className={`text-[0.72rem] font-medium uppercase tracking-[0.18em] ${
@@ -37,5 +38,5 @@ export function SectionHeader({
         </p>
       ) : null}
     </header>
-  );
+  ));
 }

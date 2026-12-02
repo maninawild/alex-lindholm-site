@@ -1,4 +1,6 @@
 "use client";
+import { linkBrandMentions } from "@/lib/brand-links";
+
 
 import { translator, type Locale } from "@/lib/i18n";
 import { useMemo, useState } from "react";
@@ -73,7 +75,7 @@ export function ArticleLibrary({ articles, locale = "en" }: ArticleLibraryProps)
       ? t("The Telegram import structure is prepared, but no Russian posts have been imported yet.")
       : t("Try All languages, clear the search, or choose another topic tag.");
 
-  return (
+  return linkBrandMentions((
     <section className="bg-bone pb-20 text-ink">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="relative z-10 border-y border-ink/10 bg-white py-5">
@@ -161,14 +163,14 @@ export function ArticleLibrary({ articles, locale = "en" }: ArticleLibraryProps)
         )}
       </div>
     </section>
-  );
+  ));
 }
 
 function ArticleCard({ article, locale }: { article: ArticleSummary; locale: Locale }) {
  const t=translator(locale);
   const languageLabel = articleLanguages[article.language as ArticleLanguage];
 
-  return (
+  return linkBrandMentions((
     <article lang={article.language} className="group flex min-h-[420px] flex-col overflow-hidden rounded-md border border-ink/10 bg-white transition duration-300 hover:-translate-y-1 hover:border-electric/40 hover:shadow-quiet">
       <a href={article.href} className="flex aspect-[16/10] items-center justify-center overflow-hidden border-b border-ink/8 bg-bone">
           <Image
@@ -218,7 +220,7 @@ function ArticleCard({ article, locale }: { article: ArticleSummary; locale: Loc
         </div>
       </div>
     </article>
-  );
+  ));
 }
 
 function formatCardDate(date: string | undefined, language: ArticleLanguage) {

@@ -1,3 +1,4 @@
+import { linkBrandMentions } from "@/lib/brand-links";
 import React from "react";
 
 type MarkdownContentProps = {
@@ -12,7 +13,7 @@ export function MarkdownContent({ content, afterLead }: MarkdownContentProps) {
   let leadIndex = Math.min(1, blocks.length - 1);
   while (leadIndex < blocks.length - 1 && (/[:：]$/.test(blocks[leadIndex].trim()) || /^#{1,3} /.test(blocks[leadIndex]))) leadIndex += 1;
 
-  return (
+  return linkBrandMentions((
     <div className="article-prose">
       {blocks.map((block, index) => (
         <React.Fragment key={index}>
@@ -21,18 +22,18 @@ export function MarkdownContent({ content, afterLead }: MarkdownContentProps) {
         </React.Fragment>
       ))}
     </div>
-  );
+  ));
 }
 
 function renderBlock(block: string, key: number) {
   const image = block.match(/^!\[([^\]]*)]\(([^)]+)\)$/);
   if (image) {
     const [, alt, src] = image;
-    return (
+    return linkBrandMentions((
       <figure key={key}>
         <img src={src} alt={alt} loading="lazy" />
       </figure>
-    );
+    ));
   }
 
   if (block.startsWith("### ")) {
@@ -57,7 +58,7 @@ function renderBlock(block: string, key: number) {
 
   if (isMarkdownTable(block)) {
     const [header, , ...rows] = block.split(/\n/).map(parseTableRow);
-    return (
+    return linkBrandMentions((
       <div className="overflow-x-auto" key={key}>
         <table className="w-full min-w-[560px] border-collapse text-left text-sm">
           <thead>
@@ -82,27 +83,27 @@ function renderBlock(block: string, key: number) {
           </tbody>
         </table>
       </div>
-    );
+    ));
   }
 
   if (/^[-*]\s+/m.test(block)) {
-    return (
+    return linkBrandMentions((
       <ul key={key}>
         {block.split(/\n/).map((line) => (
           <li key={line}>{renderInline(line.replace(/^[-*]\s+/, ""))}</li>
         ))}
       </ul>
-    );
+    ));
   }
 
   if (/^\d+\.\s+/m.test(block)) {
-    return (
+    return linkBrandMentions((
       <ol key={key}>
         {block.split(/\n/).map((line) => (
           <li key={line}>{renderInline(line.replace(/^\d+\.\s+/, ""))}</li>
         ))}
       </ol>
-    );
+    ));
   }
 
   return <p key={key}>{renderInlineWithBreaks(block)}</p>;

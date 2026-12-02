@@ -33,4 +33,4 @@ Curious – are you still asking AI… or working with it?
 #AI #founders #product
 
 
-                  * Видео https://www.linkedin.com/posts/linasbeliunas_this-is-anthropics-applied-ai-team-in-just-activity-7454895436185862146-qIDW?utm_source=share&utm_medium=member_desktop&rcm=ACoAAC-L3ewBt34n5znf3mdkGQQSroZZUGD5ZzE
+                  * Video https://www.linkedin.com/posts/linasbeliunas_this-is-anthropics-applied-ai-team-in-just-activity-7454895436185862146-qIDW?utm_source=share&utm_medium=member_desktop&rcm=ACoAAC-L3ewBt34n5znf3mdkGQQSroZZUGD5ZzE

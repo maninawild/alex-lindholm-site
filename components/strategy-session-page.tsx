@@ -1,3 +1,4 @@
+import { linkBrandMentions } from "@/lib/brand-links";
 import { translator, localizedHref, type Locale } from "@/lib/i18n";
 import type { Metadata } from "next";
 import { ArrowLink } from "@/components/arrow-link";
@@ -56,7 +57,7 @@ export function StrategySessionPage({ locale = "en" }: { locale?: Locale }) {
     offers: { "@type": "Offer", price: "100", priceCurrency: "EUR", url: profileLinks.consultation },
   };
 
-  return (
+  return linkBrandMentions((
     <main lang={locale} className="bg-bone pt-20 text-ink sm:pt-24">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <SiteHeader transparentAtTop={false} contentLanguage={locale} />
@@ -132,5 +133,5 @@ export function StrategySessionPage({ locale = "en" }: { locale?: Locale }) {
         </div>
       </section>
     </main>
-  );
+  ));
 }

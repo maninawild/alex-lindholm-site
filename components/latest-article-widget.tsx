@@ -1,4 +1,5 @@
 "use client";
+import {linkBrandMentions} from "@/lib/brand-links";
 
 import { usePathname } from "next/navigation";
 import { translator, localizedHref } from "@/lib/i18n";
@@ -45,7 +46,7 @@ export function LatestArticleWidget() {
     : null;
 
   return createPortal(
-    <section className="bg-bone py-10 text-ink sm:py-14" aria-labelledby="latest-writing-heading">
+    linkBrandMentions(<section className="bg-bone py-10 text-ink sm:py-14" aria-labelledby="latest-writing-heading">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid overflow-hidden rounded-sm border border-ink/10 bg-paper shadow-quiet lg:grid-cols-[0.82fr_1.18fr]">
           <div className="relative min-h-[260px] overflow-hidden bg-bone lg:min-h-full">
@@ -90,7 +91,7 @@ export function LatestArticleWidget() {
           </div>
         </div>
       </div>
-    </section>,
+    </section>),
     target,
   );
 }

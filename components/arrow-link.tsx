@@ -1,3 +1,4 @@
+import { linkBrandMentions } from "@/lib/brand-links";
 type ArrowLinkProps = {
   href: string;
   label: string;
@@ -17,7 +18,7 @@ export function ArrowLink({
     lineDark: "border-ink/15 text-ink hover:border-electric hover:bg-electric/5",
   };
 
-  return (
+  return linkBrandMentions((
     <a
       href={href}
       target={isExternal ? "_blank" : undefined}
@@ -27,5 +28,5 @@ export function ArrowLink({
       <span>{label}</span>
       <span aria-hidden="true">→</span>
     </a>
-  );
+  ));
 }

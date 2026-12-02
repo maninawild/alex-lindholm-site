@@ -1,3 +1,4 @@
+import { linkBrandMentions } from "@/lib/brand-links";
 import type { Locale } from "@/lib/i18n";
 import type { ReactNode } from "react";
 import { Breadcrumbs, type BreadcrumbItem } from "@/components/insights/breadcrumbs";
@@ -17,7 +18,7 @@ export function InsightsLandingHeader({
   meta?: ReactNode;
   locale?: Locale;
 }) {
-  return (
+  return linkBrandMentions((
     <header className="mx-auto max-w-7xl px-5 pb-12 pt-8 sm:px-8 lg:pb-16 lg:pt-12">
       <Breadcrumbs items={breadcrumbs} locale={locale} />
       <p className="mt-8 text-[0.72rem] font-medium uppercase tracking-[0.18em] text-copper">
@@ -33,5 +34,5 @@ export function InsightsLandingHeader({
         </div>
       </div>
     </header>
-  );
+  ));
 }

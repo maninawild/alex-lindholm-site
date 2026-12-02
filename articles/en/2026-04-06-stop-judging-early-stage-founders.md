@@ -159,4 +159,4 @@ https://zcal.co/axlindholm/1hour
 #Startups #Ecosystem #TheHague
 
 
-Вкладка 2
+Tab 2

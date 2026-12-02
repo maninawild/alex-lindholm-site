@@ -1,3 +1,4 @@
+import { linkBrandMentions } from "@/lib/brand-links";
 import { translator, type Locale } from "@/lib/i18n";
 import { testimonials, type Testimonial } from "@/data/testimonials";
 
@@ -25,7 +26,7 @@ export function ConsultationTestimonials({
   limit?: 2 | 3;
 }) {
   const t = translator(locale);
-  return (
+  return linkBrandMentions((
     <div className={`grid gap-3 ${dark || stacked ? "" : limit === 3 ? "lg:grid-cols-3" : "sm:grid-cols-2"}`}>
       {consultationTestimonials.slice(0, limit).map((testimonial: Testimonial) => (
         <figure
@@ -51,5 +52,5 @@ export function ConsultationTestimonials({
         </figure>
       ))}
     </div>
-  );
+  ));
 }
