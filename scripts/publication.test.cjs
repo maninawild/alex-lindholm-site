@@ -5,7 +5,7 @@ const original = { slug:'source', language:'en', content:'Source body',title:'Ti
 const translated = { ...original, slug:'source-ru',language:'ru',content:'Полный русский перевод исходного материала для читателей',translatedFrom:'en',originalSlug:'source' };
 test('new original cannot publish without a real translated body',()=>{
  assert.match(publicationErrors([original],()=>[]).join(),/EN\/RU/);
- assert.equal(publicationErrors([original],()=>[],{source:true}).length,0);
+ assert.ok(publicationErrors([original],()=>[],{source:true}).length > 0);
  const same={...translated,content:original.content};
  assert.match(publicationErrors([original,same],a=>a.language==='en'?[same]:[original]).join(),/identical/);
 });

@@ -1,3 +1,5 @@
+import { privateLocale, privateTranslator } from "@/components/private/localized-view";
+import { PrivateLocalizedView } from "@/components/private/localized-view";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PrivateIdeaPage } from "@/components/private/private-idea-page";
@@ -6,7 +8,7 @@ import { CommunityImpactTrackPage } from "@/components/private/community-impact-
 import { YouthExchangeIdeasHub } from "@/components/private/youth-exchange-ideas-hub";
 import { getPrivateIdea } from "@/data/private-ideas";
 
-export const metadata: Metadata = {
+const originalMetadata: Metadata = {
   title: "Private Area",
   description: "Unlisted private development concept.",
   robots: {
@@ -28,16 +30,18 @@ export default async function PrivateIdeaRoute({
   if (!idea) notFound();
 
   if (slug === "youth-exchange") {
-    return <YouthExchangeIdeasHub />;
+    return <PrivateLocalizedView>{<YouthExchangeIdeasHub />}</PrivateLocalizedView>;
   }
 
   if (slug === "build-what-hate-cant") {
-    return <BuildWhatHateCantPage />;
+    return <PrivateLocalizedView>{<BuildWhatHateCantPage />}</PrivateLocalizedView>;
   }
 
   if (slug === "community-impact-track-2027") {
-    return <CommunityImpactTrackPage />;
+    return <PrivateLocalizedView>{<CommunityImpactTrackPage />}</PrivateLocalizedView>;
   }
 
-  return <PrivateIdeaPage title={idea.title} />;
+  return <PrivateLocalizedView>{<PrivateIdeaPage title={idea.title} />}</PrivateLocalizedView>;
 }
+
+export async function generateMetadata():Promise<Metadata>{const locale=await privateLocale();const t=privateTranslator(locale);return {...originalMetadata,title:typeof originalMetadata.title==="string"?t(originalMetadata.title):originalMetadata.title,description:originalMetadata.description?t(originalMetadata.description):undefined,alternates:{canonical:null,languages:{}}};}

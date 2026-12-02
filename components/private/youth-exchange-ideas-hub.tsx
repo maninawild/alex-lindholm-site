@@ -1,3 +1,4 @@
+import { PrivateLocalizedView } from "@/components/private/localized-view";
 import Link from "next/link";
 import { PrivatePageShell } from "./private-page-shell";
 
@@ -9,7 +10,7 @@ const concepts = [
 ] as const;
 
 export function YouthExchangeIdeasHub() {
-  return (
+  return <PrivateLocalizedView>{(
     <PrivatePageShell>
       <main className="bg-paper">
         <section className="border-b border-ink/10 bg-blue-50 text-graphite">
@@ -25,5 +26,5 @@ export function YouthExchangeIdeasHub() {
         </div></div></section>
       </main>
     </PrivatePageShell>
-  );
+  )}</PrivateLocalizedView>;
 }

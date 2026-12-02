@@ -26,11 +26,13 @@ export function LatestArticleWidget() {
 
   useEffect(() => {
     setTarget(document.querySelector("#strategic-session")?.parentElement ?? null);
-    fetch("/api/articles/latest")
+    const controller = new AbortController();
+    fetch(`/api/articles/latest?lang=${locale}`, {signal:controller.signal})
       .then((response) => (response.ok ? response.json() : null))
       .then((data) => setArticle(data?.article ?? null))
-      .catch(() => setArticle(null));
-  }, []);
+      .catch(error => {if(error.name!=="AbortError")setArticle(null);});
+    return () => controller.abort();
+  }, [locale]);
 
   if (!target || !article) return null;
 

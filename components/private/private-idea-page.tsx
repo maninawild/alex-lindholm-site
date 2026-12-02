@@ -1,3 +1,4 @@
+import { PrivateLocalizedView } from "@/components/private/localized-view";
 import Link from "next/link";
 import { PrivatePageShell } from "./private-page-shell";
 
@@ -38,7 +39,7 @@ const naomieFramework = [
 ] as const;
 
 export function PrivateIdeaPage({ title }: { title: string }) {
-  return (
+  return <PrivateLocalizedView>{(
     <PrivatePageShell>
       <main className="bg-paper">
         <section className="border-b border-ink/10 bg-blue-50 text-graphite">
@@ -116,5 +117,5 @@ export function PrivateIdeaPage({ title }: { title: string }) {
         </section>
       </main>
     </PrivatePageShell>
-  );
+  )}</PrivateLocalizedView>;
 }

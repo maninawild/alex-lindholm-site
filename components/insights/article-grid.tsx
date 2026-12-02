@@ -1,3 +1,4 @@
+import { translator, localizedHref, type Locale } from "@/lib/i18n";
 import Link from "next/link";
 import Image from "next/image";
 import { articleLanguages } from "@/data/article-taxonomy";
@@ -6,15 +7,18 @@ import { insightCategoryHref } from "@/lib/insights";
 
 export function InsightArticleGrid({
   articles,
+  locale = "en",
   emptyMessage = "No published articles are available in this section yet.",
 }: {
   articles: ArticleSummary[];
+  locale?: Locale;
   emptyMessage?: string;
 }) {
+  const t = translator(locale);
   if (articles.length === 0) {
     return (
       <div className="rounded-md border border-ink/10 bg-white p-6 text-sm leading-6 text-graphite/70">
-        {emptyMessage}
+        {t(emptyMessage)}
       </div>
     );
   }
@@ -59,12 +63,12 @@ export function InsightArticleGrid({
             <div className="mt-8 flex items-end justify-between gap-4">
               <Link
                 className="rounded-md bg-blue-50 px-3 py-1.5 text-xs text-ink transition hover:bg-blue-100"
-                href={insightCategoryHref(article.category)}
+                href={localizedHref(insightCategoryHref(article.category), locale)}
               >
-                {article.category}
+                {t(article.category)}
               </Link>
               <Link className="text-sm font-medium text-electric" href={article.href}>
-                Read article
+                {t("Read article")}
               </Link>
             </div>
           </div>

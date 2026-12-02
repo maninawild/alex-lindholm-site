@@ -1,7 +1,9 @@
+import {headers} from "next/headers";
 import type { ReactNode } from "react";
 import { CopyDeterrence } from "./copy-deterrence";
 
-export function PrivatePageShell({ children, locale = "en" }: { children: ReactNode; locale?: "en" | "ru" }) {
+export async function PrivatePageShell({ children, locale: suppliedLocale }: { children: ReactNode; locale?: "en" | "ru" }) {
+  const locale = suppliedLocale ?? ((await headers()).get("x-private-locale") === "ru" ? "ru" : "en");
   return (
     <CopyDeterrence>
       <div className="relative min-h-screen overflow-hidden bg-paper text-ink">

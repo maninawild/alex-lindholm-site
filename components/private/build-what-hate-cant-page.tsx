@@ -1,3 +1,4 @@
+import { PrivateLocalizedView } from "@/components/private/localized-view";
 import Image from "next/image";
 import Link from "next/link";
 import { PrivatePageShell } from "./private-page-shell";
@@ -11,7 +12,7 @@ const session = [["20 min", "Guest & relevant case"], ["40 min", "Practical work
 const wrap = "mx-auto max-w-6xl px-6 sm:px-12 lg:px-16";
 
 export function BuildWhatHateCantPage() {
-  return <PrivatePageShell>
+  return <PrivateLocalizedView>{<PrivatePageShell>
     <main className="bg-blue-50 font-sans text-graphite">
       <section className={`${wrap} pb-16 pt-8 sm:pb-20`}>
         <div className="flex flex-wrap items-center justify-between gap-5 border-b border-ink/15 pb-6 text-sm text-graphite">
@@ -94,5 +95,5 @@ export function BuildWhatHateCantPage() {
         <footer className="mt-12 space-y-5 border-t border-ink/15 pt-7 text-sm leading-6 text-graphite"><p>© InspireXchange. All programme ideas and materials are protected by copyright.</p><p>Private & Confidential. Access is personal and non-transferable; no copying, forwarding, publication or redistribution without prior written permission.</p></footer>
       </div></section>
     </main>
-  </PrivatePageShell>;
+  </PrivatePageShell>}</PrivateLocalizedView>;
 }

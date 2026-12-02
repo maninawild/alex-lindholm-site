@@ -53,7 +53,7 @@ export function SiteHeader({
   const labels: Record<string, string> = { "For hiring teams": "Для работодателей", Experience: "Опыт", Work: "Проекты", Speaking: "Лекции", Trips: "Поездки", Articles: "Статьи", Media: "Медиа", Collaborate: "Сотрудничество", Private: "Закрытый раздел", Giving: "Поддержать", LinkedIn: "LinkedIn" };
   const localizedNavItems = navItems.map(item => ({ ...item, label: ru ? labels[item.label] : item.label, href: localizedHref(item.href, currentLanguage) }));
   const basePath = pathname.replace(/^\/ru(?=\/|$)/, "") || "/";
-  const languageSwitch = suppliedLanguageSwitch ?? ((publicLocaleRoutes as readonly string[]).includes(basePath) ? {href: ru ? basePath : localizedHref(basePath,"ru"), label:ru?"EN":"RU", ariaLabel:ru?"Read this page in English":"Читать эту страницу по-русски"}:undefined);
+  const languageSwitch = suppliedLanguageSwitch ?? (localizedHref(basePath,"ru") !== basePath ? {href: ru ? basePath : localizedHref(basePath,"ru"), label:ru?"EN":"RU", ariaLabel:ru?"Read this page in English":"Читать эту страницу по-русски"}:undefined);
 
   const isSolid = !transparentAtTop || isScrolled || isMenuOpen;
 

@@ -160,13 +160,13 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               {ru ? "← Все статьи" : "← Articles"}
             </Link>
             <span aria-hidden="true">/</span>
-            <Link className="inline-flex min-h-11 items-center transition hover:text-electric" href={categoryHref}>{t(article.category)}{ru ? " (EN)" : ""}</Link>
+            <Link className="inline-flex min-h-11 items-center transition hover:text-electric" href={localizedHref(categoryHref, article.language)}>{t(article.category)}</Link>
           </nav>
           <h1 className="mt-3 font-serif text-[2rem] font-medium leading-[1.08] tracking-[-0.02em] text-balance sm:text-[2.75rem] lg:text-[3.25rem]">
             {article.title}
           </h1>
           <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm leading-6 text-graphite/70">
-            <Link className="font-medium text-ink hover:text-electric" href={insightAuthorHref()}>Alex Lindholm</Link>
+            <Link className="font-medium text-ink hover:text-electric" href={localizedHref(insightAuthorHref(), article.language)}>Alex Lindholm</Link>
             <span aria-hidden="true">·</span>
             <time dateTime={article.originalDate || article.date}>{formatArticleDate(article.originalDate || article.date, article.language)}</time>
             <span aria-hidden="true">·</span>
@@ -200,9 +200,9 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             <div className="text-sm leading-7 text-graphite/70">
               <p>
                 <span className="font-medium text-ink">{ru ? "По теме: " : "Explore: "}</span>
-                <Link className="text-electric underline underline-offset-4" href={pillar.href}>{t(pillar.name)}{ru ? " (EN)" : ""}</Link>
+                <Link className="text-electric underline underline-offset-4" href={localizedHref(pillar.href, article.language)}>{t(pillar.name)}</Link>
                 {topics.slice(1).map((topic) => (
-                  <span key={topic.slug}> · <Link className="text-electric underline underline-offset-4" href={insightTopicHref(topic)}>{t(topic.name)}{ru ? " (EN)" : ""}</Link></span>
+                  <span key={topic.slug}> · <Link className="text-electric underline underline-offset-4" href={localizedHref(insightTopicHref(topic), article.language)}>{t(topic.name)}</Link></span>
                 ))}
               </p>
               <p className="mt-2">{article.tags.map(t).join(" · ")}</p>
@@ -492,7 +492,7 @@ function AuthorBlock({ locale }: { locale: Locale }) {
     <section className="rounded-md border border-ink/10 bg-white p-5">
       <p className="text-xs uppercase tracking-[0.16em] text-graphite/52">{locale === "ru" ? "Автор" : "Author"}</p>
       <h2 className="mt-3 text-xl font-semibold">
-        <Link className="transition hover:text-electric" href={insightAuthorHref()}>
+        <Link className="transition hover:text-electric" href={localizedHref(insightAuthorHref(), locale)}>
           Alex Lindholm
         </Link>
       </h2>
@@ -500,8 +500,8 @@ function AuthorBlock({ locale }: { locale: Locale }) {
         {t(insightAuthor.role)}. {locale === "ru" ? "Экспертиза: " : "Expertise in "}
         {insightAuthor.expertise.slice(0, 3).map(t).join(", ")}.
       </p>
-      <Link className="mt-4 block text-sm font-medium text-electric" href={insightAuthorHref()}>
-        {locale === "ru" ? "Экспертиза и статьи (EN)" : "View expertise and articles"}
+      <Link className="mt-4 block text-sm font-medium text-electric" href={localizedHref(insightAuthorHref(), locale)}>
+        {locale === "ru" ? "Экспертиза и статьи" : "View expertise and articles"}
       </Link>
     </section>
   );

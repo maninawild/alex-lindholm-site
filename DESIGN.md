@@ -1,6 +1,6 @@
 # Alex Lindholm — design canon
 
-Updated 1 December 2026. This is the working canon for incremental changes, not a mandate to redesign every existing page. Preserve approved content and established identity. Article rules below implement Alex’s request to make reading the primary activity.
+Updated 2 December 2026. This is the working canon for incremental changes, not a mandate to redesign every existing page. Preserve approved content and established identity. Article rules below implement Alex’s request to make reading the primary activity.
 
 ## Identity and hierarchy
 
@@ -47,5 +47,5 @@ Approved by Alex on 20 November 2026; applied to the six affected photographs on
 
 - Site languages are English and Russian. Publish each new or materially updated public material with full EN/RU versions in the same release: body, headings, excerpt, metadata, image alt/captions, labels, testimonials and contact actions. Keep original URLs, names, figures, dates, source attribution and attachments. A translated page does not mean an external source PDF has been translated; disclose the attachment’s actual language.
 - Preserve the original and publish an actual translation with shared `translationKey`, unique slug, `translatedFrom` and `originalSlug`. Link both directions through the registry; canonical points to each page itself and hreflang advertises real counterparts only. Do not silently substitute English content on a Russian page.
-- Imports remain drafts until both complete versions and localized assets/captions pass checks. The build publication gate must reject new unpaired public articles and registered pages without reciprocal routes. Existing untranslated archive is tracked explicitly; no invented translations or retrospective changes to original publication dates.
+- Imports remain drafts until both complete versions and localized assets/captions pass checks. The build publication gate must reject new unpaired public articles and registered pages without reciprocal routes. The historical article archive now also requires real EN/RU counterparts: no grandfathered exemptions. Preserve original publication dates and source-language provenance.
 - Review translations against the source for meaning, numbers, links and author voice. Verify raw HTML language, canonical, reciprocal alternates and both language-switch destinations. Check desktop/mobile legibility and light surfaces before calling a release complete.
