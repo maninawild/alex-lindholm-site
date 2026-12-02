@@ -84,6 +84,7 @@ const eventData: EventItem[] = [
     partners: [
       {
         name: "TAG",
+        url: "https://tag.space/",
       },
       {
         name: "Amsterdam Tech Week",
@@ -107,7 +108,7 @@ const eventData: EventItem[] = [
       },
       {
         name: "Cognition",
-        url: "https://cognition.ai/",
+        url: "https://cognition.com/",
       },
       {
         name: "Peak",
@@ -164,6 +165,7 @@ const eventData: EventItem[] = [
       },
       {
         name: "Consent Studio CMP",
+        url: "https://consent.studio/",
       },
       {
         name: "Lovable",
@@ -171,6 +173,7 @@ const eventData: EventItem[] = [
       },
       {
         name: "PHAM. Creative",
+        url: "https://phamcreative.nl/",
       },
     ],
     shortDescription:
@@ -295,15 +298,19 @@ const eventData: EventItem[] = [
     partners: [
       {
         name: "Locali Hub",
+        url: "https://localie.co/",
       },
       {
         name: "InspireXchange",
+        url: "https://www.inspirexchange.nl/",
       },
       {
         name: "GUIDE",
+        url: "https://www.guide-dating.com/en",
       },
       {
         name: "svaha",
+        url: "https://svaha.ltd/",
       },
     ],
     shortDescription:

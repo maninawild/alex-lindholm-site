@@ -168,7 +168,8 @@ export const companyLinks: ReadonlyArray<{ names: readonly string[]; url: string
   },
   {
     "names": [
-      "OpenAI"
+      "OpenAI",
+      "GPT-3"
     ],
     "url": "https://openai.com/"
   },
@@ -207,7 +208,8 @@ export const companyLinks: ReadonlyArray<{ names: readonly string[]; url: string
       "Google",
       "Гугл",
       "Гугла",
-      "Гуглу"
+      "Гуглу",
+      "Google Search"
     ],
     "url": "https://www.google.com/"
   },
@@ -419,13 +421,15 @@ export const companyLinks: ReadonlyArray<{ names: readonly string[]; url: string
   },
   {
     "names": [
-      "Figure AI"
+      "Figure AI",
+      "Figure"
     ],
     "url": "https://www.figure.ai/"
   },
   {
     "names": [
-      "Fireworks AI"
+      "Fireworks AI",
+      "Fireworks"
     ],
     "url": "https://fireworks.ai/"
   },
@@ -867,13 +871,16 @@ export const companyLinks: ReadonlyArray<{ names: readonly string[]; url: string
   },
   {
     "names": [
-      "Netflix"
+      "Netflix",
+      "Нетфликс",
+      "Нэтфликс"
     ],
     "url": "https://www.netflix.com/"
   },
   {
     "names": [
-      "Spotify"
+      "Spotify",
+      "Спотифай"
     ],
     "url": "https://open.spotify.com/"
   },
@@ -1117,7 +1124,8 @@ export const companyLinks: ReadonlyArray<{ names: readonly string[]; url: string
   {
     "names": [
       "VKontakte",
-      "VK"
+      "VK",
+      "ВКонтакте"
     ],
     "url": "https://vk.com/"
   },
@@ -1137,7 +1145,8 @@ export const companyLinks: ReadonlyArray<{ names: readonly string[]; url: string
   },
   {
     "names": [
-      "Mediazona"
+      "Mediazona",
+      "Медиазона"
     ],
     "url": "https://zona.media/"
   },
@@ -1795,7 +1804,8 @@ export const companyLinks: ReadonlyArray<{ names: readonly string[]; url: string
   },
   {
     "names": [
-      "Peak Capital"
+      "Peak Capital",
+      "Peak"
     ],
     "url": "https://peak.capital/"
   },
@@ -1923,7 +1933,8 @@ export const companyLinks: ReadonlyArray<{ names: readonly string[]; url: string
   },
   {
     "names": [
-      "Codex"
+      "Codex",
+      "OpenAI Codex"
     ],
     "url": "https://openai.com/codex/"
   },
@@ -2343,6 +2354,31 @@ export const companyLinks: ReadonlyArray<{ names: readonly string[]; url: string
       "S&P 500"
     ],
     "url": "https://www.spglobal.com/spdji/en/indices/equity/sp-500/"
+  },
+  {
+    "names": [
+      "Amsterdam Tech Week"
+    ],
+    "url": "https://amstechweek.com/"
+  },
+  {
+    "names": [
+      "WeExpert"
+    ],
+    "url": "https://weexpert.io/"
+  },
+  {
+    "names": [
+      "Fotando Global",
+      "Fotando"
+    ],
+    "url": "https://www.fotando.global/"
+  },
+  {
+    "names": [
+      "Zubr Capital"
+    ],
+    "url": "https://zubrcapital.com/"
   }
 ];
 
@@ -2352,7 +2388,7 @@ const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const pattern = `(?<![\\p{L}\\p{N}_])(?:${aliases.map(({ name }) => escape(name)).join("|")})(?![\\p{L}\\p{N}_])`;
 const exactNames = new Set(aliases.map(({name})=>name));
 const companyPattern = new RegExp(pattern,"giu");
-const ordinaryNames = new Set(["wise","notion","meta","slack","with","peak","base","linear","figure","clay","recall","arc","ghost","mail","zoom","tag","guide","parallel","clear","warp","cursor","make","launch","visible","foundr","fathom","affinity","stitch","surge","world","trud","riot"]);
+const ordinaryNames = new Set(["wise","notion","meta","slack","with","peak","base","linear","figure","clay","recall","arc","ghost","mail","zoom","tag","guide","parallel","clear","warp","cursor","make","launch","visible","foundr","fathom","affinity","stitch","surge","world","trud","riot","fireworks","ramp","apollo","instantly","gamma"]);
 const caseOnly = new Set(["meta","notion","slack","cursor","zoom","clay","linear","fathom","affinity","stitch","trud","riot","guide","tag","launch"]);
 const destinations = new Map(aliases.map(({ name, url }) => [name.toLowerCase(), url]));
 const acronyms = new Set(aliases.filter(({name})=>/^[A-Z]{2,3}$/.test(name)).map(({name})=>name.toLowerCase()));
