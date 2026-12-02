@@ -874,7 +874,6 @@ export function splitCompanyMentions(text: string): Array<{ text: string; url?: 
   const result: Array<{ text: string; url?: string }> = [];
   let cursor = 0;
   for (const match of text.matchAll(companyPattern)) {
-    if (match.index > cursor) result.push({ text: text.slice(cursor, match.index) });
     const word = match[0], lower = word.toLowerCase(), exactCase = exactNames.has(word);
     const after = text.slice(match.index+word.length);
     const around = text.slice(Math.max(0,match.index-65),match.index+word.length+65);
@@ -885,7 +884,9 @@ export function splitCompanyMentions(text: string): Array<{ text: string; url?: 
     const ordinaryVerb = lower === "make" && /^\s+(?:your|a|an|the|sure|it|this|that|them|things|money|something|sense|room|better)\b/i.test(after);
     const figureLabel = lower === "figure" && /^\s+(?:out|\d)\b/i.test(after);
     const realMention = !metaTerm && !ordinaryVerb && !figureLabel && (!acronyms.has(lower) || exactCase) && (!ordinaryNames.has(lower) || (exactCase && (caseOnly.has(lower) || standalone || listed || companyContext)));
-    result.push({ text: word, url: realMention ? destinations.get(lower) : undefined });
+    if (!realMention) continue;
+    if (match.index > cursor) result.push({ text: text.slice(cursor, match.index) });
+    result.push({ text: word, url: destinations.get(lower) });
     cursor = match.index + word.length;
   }
   if (cursor < text.length) result.push({ text: text.slice(cursor) });
