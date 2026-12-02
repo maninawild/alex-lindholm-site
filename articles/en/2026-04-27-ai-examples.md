@@ -156,4 +156,4 @@ Here the check-list. Book a call with us if you feel you are ready to receive �
 https://calendly.com/inspirexchange/30min-crashtest
 
 
-Вкладка 3
+Tab 3

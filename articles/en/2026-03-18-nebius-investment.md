@@ -27,7 +27,7 @@ Add Microsoft (~$17B) and NVIDIA ($2B), and you get a company moving very quickl
 Impressive? Yes.
 Simple? Not really.
 Its not like regular big business growth.
-It’s an attempt to reposition a previously токсичный (toxic) asset into global infrastructure.
+It’s an attempt to reposition a previously toxic asset into global infrastructure.
 And that’s where questions start.
 Building AI infra at this scale means:
 → you don’t just sell compute

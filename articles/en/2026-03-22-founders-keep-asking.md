@@ -37,7 +37,7 @@ What would you add? 💭
 #StartupLearning #FounderJourney #BuildInPublic
 
 
-Для комента:
+For a comment:
 
 Accelerators & Ecosystem
  → YC Blog
