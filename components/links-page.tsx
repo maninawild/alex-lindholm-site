@@ -1,3 +1,4 @@
+import { linkBrandMentions } from "@/lib/brand-links";
 import { translator, localizedHref, type Locale } from "@/lib/i18n";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -48,7 +49,7 @@ const socialProfiles: { id: string; label: string; href: string; color: string; 
 
 export function LinksPage({ locale = "en" }: { locale?: Locale }) {
   const t = translator(locale);
-  return (
+  return linkBrandMentions((
     <main lang={locale} className="min-h-screen bg-paper px-5 pb-16 pt-7 text-ink sm:pt-10">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
           "@context": "https://schema.org",
@@ -99,5 +100,5 @@ export function LinksPage({ locale = "en" }: { locale?: Locale }) {
         <footer className="pt-12 text-center text-xs text-bluegray">{t("©")}{new Date().getFullYear()} {t("Alex Lindholm ·")}<Link href={localizedHref("/", locale)} className="underline underline-offset-4">{t("axlindholm.nl")}</Link></footer>
       </div>
     </main>
-  );
+  ));
 }

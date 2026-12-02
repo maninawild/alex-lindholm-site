@@ -1,3 +1,4 @@
+import { linkBrandMentions } from "@/lib/brand-links";
 import { localizedSchema } from "@/lib/i18n/schema";
 import { translator, localizedHref, type Locale } from "@/lib/i18n";
 import { ArrowLink } from "@/components/arrow-link";
@@ -44,7 +45,7 @@ export function SeoLandingPage({ pageKey, locale = "en" }: SeoLandingPageProps) 
     webPageSchema(pageKey),
   ];
 
-  return (
+  return linkBrandMentions((
     <main lang={locale} className="bg-bone pt-20 text-ink sm:pt-24">
       <script
         type="application/ld+json"
@@ -175,5 +176,5 @@ export function SeoLandingPage({ pageKey, locale = "en" }: SeoLandingPageProps) 
         </div>
       </section>
     </main>
-  );
+  ));
 }

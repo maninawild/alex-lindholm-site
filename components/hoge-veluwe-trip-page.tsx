@@ -1,3 +1,4 @@
+import { linkBrandMentions } from "@/lib/brand-links";
 import { translator, localizedHref, type Locale } from "@/lib/i18n";
 import { localizeTree } from "@/lib/i18n/tree";
 import type { Metadata } from "next";
@@ -43,7 +44,7 @@ export function HogeVeluweTripPage({locale = "ru"}: {locale?:Locale}) {
   const t = translator(locale);
   const today = new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Amsterdam",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
   const archived = dates.every(item => item.iso < today);
-  return localizeTree((
+  return linkBrandMentions(localizeTree((
     <main lang={locale} className="bg-white text-ink">
       <SiteHeader contentLanguage={locale} />
 
@@ -121,5 +122,5 @@ export function HogeVeluweTripPage({locale = "ru"}: {locale?:Locale}) {
       <TestimonialsSection locale={locale} />
       <TripPartnershipNote locale={locale} />
     </main>
-  ), t);
+  ), t));
 }

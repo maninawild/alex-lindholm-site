@@ -1,3 +1,4 @@
+import { linkBrandMentions } from "@/lib/brand-links";
 import { translator, localizedHref, type Locale } from "@/lib/i18n";
 import Image, { type StaticImageData } from "next/image";
 import liveRoomPhoto from "@/public/media/speaking/ZaSkobkamy2.jpg";
@@ -203,7 +204,7 @@ function Day42Highlight() {
     { src: conversationPhoto, alt: "Alex Lindholm and a DAY42 host on stage at Mollie" },
   ];
 
-  return (
+  return linkBrandMentions((
     <section
       id="day42-build-night"
       aria-labelledby="day42-heading"
@@ -274,11 +275,11 @@ function Day42Highlight() {
         </div>
       </div>
     </section>
-  );
+  ));
 }
 
 function CredibilityStrip() {
-  return (
+  return linkBrandMentions((
     <section className="mx-auto max-w-7xl px-5 pb-14 sm:px-8">
       <div className="grid gap-x-8 gap-y-5 border-y border-ink/10 py-7 sm:grid-cols-2 lg:grid-cols-5">
         {credibility.map((item) => (
@@ -291,11 +292,11 @@ function CredibilityStrip() {
         ))}
       </div>
     </section>
-  );
+  ));
 }
 
 function BackgroundPrograms() {
-  return (
+  return linkBrandMentions((
     <section className="bg-bone pb-14 text-ink">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid gap-7 border-b border-ink/10 pb-10 lg:grid-cols-[0.72fr_1.28fr]">
@@ -320,11 +321,11 @@ function BackgroundPrograms() {
         </div>
       </div>
     </section>
-  );
+  ));
 }
 
 function HowSessionsWork() {
-  return (
+  return linkBrandMentions((
     <section className="section bg-bone">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeader
@@ -352,7 +353,7 @@ function HowSessionsWork() {
         </div>
       </div>
     </section>
-  );
+  ));
 }
 
 function SwipeIsDeadHighlight() {
@@ -390,7 +391,7 @@ function SwipeIsDeadHighlight() {
     },
   ];
 
-  return (
+  return linkBrandMentions((
     <section className="section bg-bone">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:items-start">
@@ -473,11 +474,11 @@ function SwipeIsDeadHighlight() {
         </div>
       </div>
     </section>
-  );
+  ));
 }
 
 function TopicClusters() {
-  return (
+  return linkBrandMentions((
     <section className="section bg-bone">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeader
@@ -522,11 +523,11 @@ function TopicClusters() {
         </div>
       </div>
     </section>
-  );
+  ));
 }
 
 function FeaturedSessions() {
-  return (
+  return linkBrandMentions((
     <section className="section bg-bone">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid gap-8 lg:grid-cols-[0.68fr_1.32fr]">
@@ -583,11 +584,11 @@ function FeaturedSessions() {
         </div>
       </div>
     </section>
-  );
+  ));
 }
 
 function InviteCta() {
-  return (
+  return linkBrandMentions((
     <section className="mx-auto max-w-7xl px-5 pb-10 sm:px-8">
       <div className="grid gap-8 rounded-sm border border-ink/10 bg-bone p-6 shadow-quiet sm:p-8 lg:grid-cols-[1fr_0.72fr] lg:items-center">
         <div>
@@ -606,11 +607,11 @@ function InviteCta() {
         </div>
       </div>
     </section>
-  );
+  ));
 }
 
 function WhatsAppCta() {
-  return (
+  return linkBrandMentions((
     <section className="mx-auto max-w-7xl px-5 pb-20 sm:px-8">
       <div className="rounded-sm border border-ink/10 bg-blue-50 p-6 text-graphite shadow-premium sm:p-8 lg:p-10">
         <div className="grid gap-7 lg:grid-cols-[1fr_0.56fr] lg:items-center">
@@ -648,7 +649,7 @@ function WhatsAppCta() {
         </div>
       </div>
     </section>
-  );
+  ));
 }
 
 // Photo and caption have separate surfaces; natural dimensions preserve the full frame.
@@ -659,17 +660,17 @@ function SpeakingPhoto({ src, alt, sizes, priority = false, caption }: {
   priority?: boolean;
   caption?: ReactNode;
 }) {
-  return (
+  return linkBrandMentions((
     <figure className="self-start overflow-hidden rounded-sm border border-ink/10 bg-white">
       <Image src={src} alt={alt} sizes={sizes} priority={priority} className="block h-auto w-full" />
       {caption ? <figcaption className="border-t border-ink/10 bg-white p-5 sm:p-6">{caption}</figcaption> : null}
     </figure>
-  );
+  ));
 }
 
 
 
-  return (
+  return linkBrandMentions((
     <main lang={locale} className="bg-bone pt-20 text-ink sm:pt-24">
       <SiteHeader transparentAtTop={false} contentLanguage={locale} languageSwitch={{href: locale === "ru" ? "/lectures-and-speaking" : "/ru/lectures-and-speaking",label:locale === "ru" ? "EN" : "RU",ariaLabel:locale === "ru" ? "Read in English" : "Читать по-русски"}} />
 
@@ -721,6 +722,6 @@ function SpeakingPhoto({ src, alt, sizes, priority = false, caption }: {
       <InviteCta />
       <WhatsAppCta />
     </main>
-  );
+  ));
 
 }

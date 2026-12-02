@@ -1,3 +1,4 @@
+import { linkBrandMentions } from "@/lib/brand-links";
 import Image from "next/image";
 import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
@@ -113,7 +114,7 @@ type TripsPageProps = { locale: keyof typeof copy };
 export function TripsPage({ locale }: TripsPageProps) {
   const t = copy[locale];
 
-  return (
+  return linkBrandMentions((
     <main lang={locale} className="bg-white text-ink">
       <SiteHeader contentLanguage={locale} languageSwitch={{ href: t.switchHref, label: t.switchLabel, ariaLabel: t.switchAria }} />
 
@@ -223,5 +224,5 @@ export function TripsPage({ locale }: TripsPageProps) {
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 sm:px-8"><p>© {new Date().getFullYear()} Alex Lindholm</p><Link href="/" className="font-medium text-ink hover:text-electric">{t.home}</Link></div>
       </footer>
     </main>
-  );
+  ));
 }

@@ -1,4 +1,6 @@
 "use client";
+import { linkBrandMentions } from "@/lib/brand-links";
+
 
 import { translator, type Locale } from "@/lib/i18n";
 import { videoEnglish } from "@/lib/i18n/videos";
@@ -29,7 +31,7 @@ export function YouTubeVideoCard({ video, variant = "media", locale = "en" }: Yo
   const thumbnail = isHomepage ? video.homepageThumbnail : undefined;
   const description = ru ? video.description : videoEnglish[video.youtubeId]?.description ?? video.homepageDescription ?? video.description;
 
-  return (
+  return linkBrandMentions((
     <article className="overflow-hidden rounded-sm border border-ink/10 bg-bone shadow-quiet lg:grid lg:grid-cols-[minmax(0,1.28fr)_minmax(20rem,0.72fr)]">
       <div className="relative aspect-video overflow-hidden bg-ink">
         {thumbnail && !isPlaying ? (
@@ -100,5 +102,5 @@ export function YouTubeVideoCard({ video, variant = "media", locale = "en" }: Yo
         </a>
       </div>
     </article>
-  );
+  ));
 }

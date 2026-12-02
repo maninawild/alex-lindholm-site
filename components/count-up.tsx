@@ -1,4 +1,6 @@
 "use client";
+import { linkBrandMentions } from "@/lib/brand-links";
+
 
 import { useEffect, useRef } from "react";
 
@@ -55,11 +57,11 @@ export function CountUp({ value }: { value: string }) {
     };
   }, [value]);
 
-  return (
+  return linkBrandMentions((
     <span ref={container} className="relative inline-block tabular-nums">
       <span className="sr-only">{value}</span>
       <span aria-hidden="true" className="invisible">{value}</span>
       <span aria-hidden="true" ref={display} className="absolute inset-0">{value}</span>
     </span>
-  );
+  ));
 }

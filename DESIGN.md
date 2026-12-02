@@ -49,3 +49,10 @@ Approved by Alex on 20 November 2026; applied to the six affected photographs on
 - Preserve the original and publish an actual translation with shared `translationKey`, unique slug, `translatedFrom` and `originalSlug`. Link both directions through the registry; canonical points to each page itself and hreflang advertises real counterparts only. Do not silently substitute English content on a Russian page.
 - Imports remain drafts until both complete versions and localized assets/captions pass checks. The build publication gate must reject new unpaired public articles and registered pages without reciprocal routes. The historical article archive now also requires real EN/RU counterparts: no grandfathered exemptions. Preserve original publication dates and source-language provenance.
 - Review translations against the source for meaning, numbers, links and author voice. Verify raw HTML language, canonical, reciprocal alternates and both language-switch destinations. Check desktop/mobile legibility and light surfaces before calling a release complete.
+
+## Brand references — required, 2 December 2026
+
+- Link textual company, partner, fund, product and organization mentions to their verified official destination in both languages, through the shared company registry and prose renderer. Check headings, captions, testimonials, event partners and article bodies.
+- Preserve explicit editorial citations and existing navigation, article cards, profiles, share actions, buttons and forms. Never create nested anchors or alter code, attributes, metadata or source URLs automatically.
+- Verify identity against primary sources before registering a name. Similar names, closed companies, historical brands and fictional/conceptual products require editorial clarification; do not guess a domain or silently substitute a successor.
+- Before publication, review new brand names against the registry and unresolved-identity list, test EN/RU rendered links, and check official destinations. An external site's bot restriction is not proof of a broken link; record the limitation honestly.

@@ -1,3 +1,4 @@
+import { linkBrandMentions } from "@/lib/brand-links";
 import { translator, localizedHref, type Locale } from "@/lib/i18n";
 import Link from "next/link";
 import Image from "next/image";
@@ -16,14 +17,14 @@ export function InsightArticleGrid({
 }) {
   const t = translator(locale);
   if (articles.length === 0) {
-    return (
+    return linkBrandMentions((
       <div className="rounded-md border border-ink/10 bg-white p-6 text-sm leading-6 text-graphite/70">
         {t(emptyMessage)}
       </div>
-    );
+    ));
   }
 
-  return (
+  return linkBrandMentions((
     <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
       {articles.map((article) => (
         <article
@@ -75,5 +76,5 @@ export function InsightArticleGrid({
         </article>
       ))}
     </div>
-  );
+  ));
 }

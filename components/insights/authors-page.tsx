@@ -1,3 +1,4 @@
+import { linkBrandMentions } from "@/lib/brand-links";
 import { translator, localizedHref, type Locale } from "@/lib/i18n";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -54,7 +55,7 @@ export async function AuthorPage({ params, locale = "en" }: AuthorPageProps & {l
     { name: insightAuthor.name, href: `/articles/authors/${insightAuthor.slug}` },
   ];
 
-  return (
+  return linkBrandMentions((
     <main lang={locale} className="bg-bone pt-20 text-ink sm:pt-24">
       <script
         dangerouslySetInnerHTML={{
@@ -118,5 +119,5 @@ export async function AuthorPage({ params, locale = "en" }: AuthorPageProps & {l
         <InsightArticleGrid articles={articles} locale={locale} />
       </section>
     </main>
-  );
+  ));
 }

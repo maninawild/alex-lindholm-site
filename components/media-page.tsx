@@ -1,3 +1,4 @@
+import { linkBrandMentions } from "@/lib/brand-links";
 import { translator, localizedHref, type Locale } from "@/lib/i18n";
 import { videoEnglish } from "@/lib/i18n/videos";
 import Link from "next/link";
@@ -14,7 +15,7 @@ export function MediaPageContent({locale="en"}:{locale?:Locale}) {
     ...videos.map(video => { const schema=videoObjectSchema(video); return schema && locale === "en" ? {...schema,name:videoEnglish[video.youtubeId]?.title ?? schema.name,description:videoEnglish[video.youtubeId]?.description ?? schema.description} : schema; }).filter(Boolean),
   ];
 
-  return (
+  return linkBrandMentions((
     <main lang={locale} className="min-h-screen bg-bone pt-20 text-ink sm:pt-24">
       <script
         type="application/ld+json"
@@ -60,5 +61,5 @@ export function MediaPageContent({locale="en"}:{locale?:Locale}) {
         </p>
       </section>
     </main>
-  );
+  ));
 }

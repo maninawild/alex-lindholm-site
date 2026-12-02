@@ -1,3 +1,4 @@
+import { linkBrandMentions } from "@/lib/brand-links";
 import { localizedSchema } from "@/lib/i18n/schema";
 import { translator, localizedHref, type Locale } from "@/lib/i18n";
 import { CountUp } from "@/components/count-up";
@@ -114,7 +115,7 @@ const profileJsonLd = {
 
 
 
-  return (
+  return linkBrandMentions((
     <main lang={locale} className="min-h-screen bg-bone pt-20 text-ink sm:pt-24">
       <script
         type="application/ld+json"
@@ -240,6 +241,6 @@ const profileJsonLd = {
         </div>
       </section>
     </main>
-  );
+  ));
 
 }

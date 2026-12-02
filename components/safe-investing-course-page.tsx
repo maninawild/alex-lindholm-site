@@ -1,3 +1,4 @@
+import { linkBrandMentions } from "@/lib/brand-links";
 import { translator, localizedHref, type Locale } from "@/lib/i18n";
 import { localizeTree } from "@/lib/i18n/tree";
 import Link from "next/link";
@@ -32,7 +33,7 @@ const lessons = [
 
 export function SafeInvestingCoursePage({locale = "ru"}: {locale?: Locale}) {
   const t = translator(locale);
-  return localizeTree((
+  return linkBrandMentions(localizeTree((
     <main lang={locale} className="bg-white text-ink">
       <SiteHeader contentLanguage={locale} transparentAtTop={false} />
 
@@ -166,5 +167,5 @@ export function SafeInvestingCoursePage({locale = "ru"}: {locale?: Locale}) {
         </div>
       </footer>
     </main>
-  ), t);
+  ), t));
 }

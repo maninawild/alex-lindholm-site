@@ -1,4 +1,6 @@
 "use client";
+import { linkBrandMentions } from "@/lib/brand-links";
+
 
 import { localizedHref, publicLocaleRoutes } from "@/lib/i18n";
 import Link from "next/link";
@@ -57,7 +59,7 @@ export function SiteHeader({
 
   const isSolid = !transparentAtTop || isScrolled || isMenuOpen;
 
-  return (
+  return linkBrandMentions((
     <header
       lang={currentLanguage}
       className={`pointer-events-none fixed inset-x-0 z-[100] w-full transition-[background-color,border-color,color,box-shadow] duration-300 ${
@@ -167,5 +169,5 @@ export function SiteHeader({
         </div>
       ) : null}
     </header>
-  );
+  ));
 }

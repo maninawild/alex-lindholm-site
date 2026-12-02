@@ -1,3 +1,4 @@
+import { linkBrandMentions } from "@/lib/brand-links";
 import { translator, localizedHref, type Locale } from "@/lib/i18n";
 import Link from "next/link";
 import type { InsightCategory, InsightTopic } from "@/lib/insights";
@@ -12,7 +13,7 @@ export function InsightsDirectory({
   locale?: Locale;
 }) {
   const t = translator(locale);
-  return (
+  return linkBrandMentions((
     <section className="border-y border-ink/10 bg-white py-14">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-2">
         <div id="topics">
@@ -52,5 +53,5 @@ export function InsightsDirectory({
         </div>
       </div>
     </section>
-  );
+  ));
 }

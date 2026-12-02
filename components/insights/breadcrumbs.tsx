@@ -1,3 +1,4 @@
+import { linkBrandMentions } from "@/lib/brand-links";
 import type { Locale } from "@/lib/i18n";
 import Link from "next/link";
 
@@ -7,7 +8,7 @@ export type BreadcrumbItem = {
 };
 
 export function Breadcrumbs({ items, locale = "en" }: { items: BreadcrumbItem[]; locale?: Locale }) {
-  return (
+  return linkBrandMentions((
     <nav aria-label={locale === "ru" ? "Навигационная цепочка" : "Breadcrumb"} className="text-sm text-graphite/62">
       <ol className="flex flex-wrap items-center gap-2">
         {items.map((item, index) => (
@@ -26,5 +27,5 @@ export function Breadcrumbs({ items, locale = "en" }: { items: BreadcrumbItem[];
         ))}
       </ol>
     </nav>
-  );
+  ));
 }

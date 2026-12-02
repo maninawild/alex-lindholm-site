@@ -1,9 +1,10 @@
+import { linkBrandMentions } from "@/lib/brand-links";
 const localieUrl = "https://localie.co/profile/alexlindholm";
 
 export function TripPartnershipNote({ locale = "ru" }: { locale?: "ru" | "en" }) {
   const ru = locale === "ru";
 
-  return (
+  return linkBrandMentions((
     <aside className="border-t border-ink/10 bg-white py-7">
       <p className="mx-auto max-w-7xl px-5 text-xs leading-5 text-graphite/58 sm:px-8">
         {ru
@@ -14,5 +15,5 @@ export function TripPartnershipNote({ locale = "ru" }: { locale?: "ru" | "en" })
         </a>
       </p>
     </aside>
-  );
+  ));
 }
