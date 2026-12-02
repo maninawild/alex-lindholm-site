@@ -1,5 +1,7 @@
 // English counterparts for public materials originally authored in Russian.
 export const enCopy: Record<string, string> = {
+"Базовый курс Алекса Линдхольма: как устроен финансовый рынок, на чём зарабатывают инвесторы и как новичку снизить риск потери денег.":"An introductory course by Alex Lindholm: how financial markets work, where investment returns come from, and how beginners can reduce the risk of losing money.",
+"Первый бесплатный урок курса о безопасных инвестициях для начинающих.":"The first free lesson of the Safer Investing for Beginners course.",
 "Архив поездки":"Trip archive", "Даты поездки уже прошли":"These trip dates have passed", "Дата прошла":"Date has passed", "Спросить о следующей поездке":"Ask about the next trip",
 "Введение в инвестиции простыми словами":"An introduction to investing in plain language",
 "18 минут":"18 minutes", "20 минут":"20 minutes",

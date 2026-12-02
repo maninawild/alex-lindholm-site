@@ -23,7 +23,9 @@ export function generateStaticParams() {
 
 export async function generateMetadata({
   params,
-}: EventPageProps): Promise<Metadata> {
+  locale = "en",
+}: EventPageProps & {locale?:Locale}): Promise<Metadata> {
+  const t = translator(locale);
   const { slug } = await params;
   const event = getEventBySlug(slug);
 
@@ -34,14 +36,14 @@ export async function generateMetadata({
   const path = `/events/${event.slug}`;
 
   return {
-    title: event.seo.title,
-    description: event.seo.description,
+    title: t(event.seo.title),
+    description: t(event.seo.description),
     alternates: {
       canonical: path,
     },
     openGraph: {
-      title: `${event.seo.title} | Alex Lindholm`,
-      description: event.seo.description,
+      title: `${t(event.seo.title)} | Alex Lindholm`,
+      description: t(event.seo.description),
       url: path,
       siteName: "Alex Lindholm",
       type: "article",
@@ -50,14 +52,14 @@ export async function generateMetadata({
           url: event.coverImage,
           width: 1200,
           height: 630,
-          alt: `${event.title} with Alex Lindholm`,
+          alt: locale === "ru" ? `${t(event.title)} — Алекс Линдхольм` : `${event.title} with Alex Lindholm`,
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title: event.seo.title,
-      description: event.seo.description,
+      title: t(event.seo.title),
+      description: t(event.seo.description),
       images: [event.coverImage],
     },
   };
