@@ -1,3 +1,4 @@
+import { PrivateLocalizedView } from "@/components/private/localized-view";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -15,7 +16,7 @@ const deliveries = [
 ] as const;
 
 export function CommunityImpactTrackPage() {
-  return (
+  return <PrivateLocalizedView>{(
     <PrivatePageShell>
       <main className="bg-paper">
         <section className="border-b border-ink/10 bg-blue-50 text-graphite">
@@ -96,18 +97,18 @@ export function CommunityImpactTrackPage() {
         </section>
       </main>
     </PrivatePageShell>
-  );
+  )}</PrivateLocalizedView>;
 }
 
 function BrandLink({ children, dark = false }: { children: ReactNode; dark?: boolean }) {
-  return <a href={inspireXchangeUrl} target="_blank" rel="noopener noreferrer" className={dark ? "font-semibold text-white underline decoration-[#FF6F61] underline-offset-4" : "font-semibold text-electric hover:underline"}>{children}</a>;
+  return <PrivateLocalizedView>{<a href={inspireXchangeUrl} target="_blank" rel="noopener noreferrer" className={dark ? "font-semibold text-white underline decoration-[#FF6F61] underline-offset-4" : "font-semibold text-electric hover:underline"}>{children}</a>}</PrivateLocalizedView>;
 }
 
 function ProposalSection({ title, children }: { title: string; children: ReactNode }) {
-  return (
+  return <PrivateLocalizedView>{(
     <section>
       <p className="text-xs font-semibold uppercase tracking-[0.18em] text-electric">{title}</p>
       <div className="mt-4">{children}</div>
     </section>
-  );
+  )}</PrivateLocalizedView>;
 }

@@ -36,7 +36,7 @@ export default async function PrivateLayout({ children }: { children: React.Reac
           </a>
         </div>
       </div>
-      <SiteHeader transparentAtTop={false} privateZone contentLanguage={locale} languageSwitch={jewish || landing ? { href: landing ? (ru ? "/private" : "/private?lang=ru") : (ru ? "/private/jewish" : "/private/jewish?lang=ru"), label: ru ? "EN" : "RU", ariaLabel: ru ? "Read this page in English" : "Читать эту страницу на русском" } : undefined} />
+      <SiteHeader transparentAtTop={false} privateZone contentLanguage={locale} languageSwitch={{ href: (h.get("x-private-pathname") || "/private") + (ru ? "" : "?lang=ru"), label:ru?"EN":"RU",ariaLabel:ru?"Read this page in English":"Читать по-русски"}} />
         <div className="pt-[6.7rem] sm:pt-[7.15rem]">{children}</div>
         <footer className="border-t border-ink/10 bg-blue-50 px-5 py-6 text-graphite sm:px-8">
           <div className="mx-auto flex max-w-7xl flex-col gap-2 text-[0.68rem] leading-5 text-graphite/52 sm:flex-row sm:items-center sm:justify-between">

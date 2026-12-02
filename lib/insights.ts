@@ -95,10 +95,10 @@ export function getTopicsForCategory(categoryName: string) {
   );
 }
 
-export function getArticlesForTopic(slug: string) {
+export function getArticlesForTopic(slug: string, candidates: ArticleSummary[] = getArticleSummaries()) {
   const topic = insightClusters.find((cluster) => cluster.slug === slug);
   if (!topic) return [];
-  return getArticleSummaries()
+  return candidates
     .filter((article) => articleMatchesCluster(article, topic))
     .sort((left, right) => {
       const scoreDifference = clusterScore(right, topic) - clusterScore(left, topic);
@@ -188,7 +188,7 @@ export function getFurtherReading(
   const primaryTopic = getPrimaryTopic(article);
 
   return getArticleSummaries()
-    .filter((candidate) => !excluded.has(candidate.slug))
+    .filter((candidate) => !excluded.has(candidate.slug) && candidate.language === article.language)
     .map((candidate) => ({
       article: candidate,
       score:

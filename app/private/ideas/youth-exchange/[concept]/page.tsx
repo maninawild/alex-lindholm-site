@@ -1,9 +1,11 @@
+import { privateLocale, privateTranslator } from "@/components/private/localized-view";
+import { PrivateLocalizedView } from "@/components/private/localized-view";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PrivatePageShell } from "@/components/private/private-page-shell";
 
-export const metadata: Metadata = {
+const originalMetadata: Metadata = {
   title: "Private Area",
   description: "Unlisted youth exchange development concept.",
   robots: { index: false, follow: false, noarchive: true, nosnippet: true, noimageindex: true },
@@ -12,11 +14,11 @@ export const metadata: Metadata = {
 const reservedConcepts = new Set(["concept-03", "concept-04"]);
 
 function ExternalLink({ href, children }: { href: string; children: React.ReactNode }) {
-  return <a href={href} target="_blank" rel="noopener noreferrer" className="font-medium text-electric underline decoration-electric/30 underline-offset-4 hover:decoration-electric">{children}</a>;
+  return <PrivateLocalizedView>{<a href={href} target="_blank" rel="noopener noreferrer" className="font-medium text-electric underline decoration-electric/30 underline-offset-4 hover:decoration-electric">{children}</a>}</PrivateLocalizedView>;
 }
 
 function Section({ number, title, children }: { number: string; title: string; children: React.ReactNode }) {
-  return (
+  return <PrivateLocalizedView>{(
     <section className="border-t border-ink/10 py-10 sm:py-12">
       <div className="grid gap-6 lg:grid-cols-[11rem_1fr]">
         <div>
@@ -26,11 +28,11 @@ function Section({ number, title, children }: { number: string; title: string; c
         <div className="max-w-3xl space-y-5 text-base leading-8 text-graphite/76">{children}</div>
       </div>
     </section>
-  );
+  )}</PrivateLocalizedView>;
 }
 
 function ProjectShell({ number, title, subtitle, children }: { number: string; title: string; subtitle: string; children: React.ReactNode }) {
-  return (
+  return <PrivateLocalizedView>{(
     <PrivatePageShell>
       <main className="bg-paper">
         <section className="border-b border-ink/10 bg-blue-50 text-graphite">
@@ -44,12 +46,12 @@ function ProjectShell({ number, title, subtitle, children }: { number: string; t
         <div className="mx-auto max-w-7xl px-5 sm:px-8">{children}</div>
       </main>
     </PrivatePageShell>
-  );
+  )}</PrivateLocalizedView>;
 }
 
 function ReservedConcept({ concept }: { concept: string }) {
   const number = concept.slice(-2);
-  return (
+  return <PrivateLocalizedView>{(
     <PrivatePageShell>
       <main className="bg-paper">
         <section className="bg-blue-50 text-graphite">
@@ -62,11 +64,11 @@ function ReservedConcept({ concept }: { concept: string }) {
         </section>
       </main>
     </PrivatePageShell>
-  );
+  )}</PrivateLocalizedView>;
 }
 
 function RootsProject() {
-  return (
+  return <PrivateLocalizedView>{(
     <ProjectShell number="01" title="ROOTS: WHAT WE CARRY" subtitle="From Inherited Memory to Shared Action Against Hate">
       <Section number="1" title="Project concept">
         <p>ROOTS: WHAT WE CARRY is a seven-day Erasmus+ Youth Exchange bringing together Jewish and non-Jewish young people to explore how family history, migration, collective memory and personal identity influence their encounters with antisemitism, prejudice and social polarisation.</p>
@@ -117,11 +119,11 @@ function RootsProject() {
         <p>Because participants will discuss identity, family history, Israel, antisemitism and other forms of hate, the project requires trained facilitators, a safeguarding protocol, confidential reporting, rules against identity-based attacks and a clear distinction between criticism of governments and blaming people for government actions.</p>
       </Section>
     </ProjectShell>
-  );
+  )}</PrivateLocalizedView>;
 }
 
 function BuildWithoutBarriersProject() {
-  return (
+  return <PrivateLocalizedView>{(
     <ProjectShell number="02" title="BUILD WITHOUT BARRIERS" subtitle="The Vibe Coding Youth Exchange">
       <Section number="1" title="Project concept">
         <p>BUILD WITHOUT BARRIERS is a seven-day Erasmus+ Youth Exchange where young people without a technical background learn to transform ideas into working digital prototypes using AI-assisted development, no-code tools and “vibe coding”.</p>
@@ -174,13 +176,15 @@ function BuildWithoutBarriersProject() {
         <p>The project will use accessible tools that require no prior coding experience. Participants will receive guidance on data protection, copyright, AI-generated content, bias, harmful outputs and secure use of digital platforms. No participant will be required to publish personal data or commercialise a prototype.</p>
       </Section>
     </ProjectShell>
-  );
+  )}</PrivateLocalizedView>;
 }
 
 export default async function YouthExchangeConceptPage({ params }: { params: Promise<{ concept: string }> }) {
   const { concept } = await params;
-  if (concept === "roots-what-we-carry") return <RootsProject />;
-  if (concept === "build-without-barriers") return <BuildWithoutBarriersProject />;
-  if (reservedConcepts.has(concept)) return <ReservedConcept concept={concept} />;
+  if (concept === "roots-what-we-carry") return <PrivateLocalizedView>{<RootsProject />}</PrivateLocalizedView>;
+  if (concept === "build-without-barriers") return <PrivateLocalizedView>{<BuildWithoutBarriersProject />}</PrivateLocalizedView>;
+  if (reservedConcepts.has(concept)) return <PrivateLocalizedView>{<ReservedConcept concept={concept} />}</PrivateLocalizedView>;
   notFound();
 }
+
+export async function generateMetadata():Promise<Metadata>{const locale=await privateLocale();const t=privateTranslator(locale);return {...originalMetadata,title:typeof originalMetadata.title==="string"?t(originalMetadata.title):originalMetadata.title,description:originalMetadata.description?t(originalMetadata.description):undefined,alternates:{canonical:null,languages:{}}};}

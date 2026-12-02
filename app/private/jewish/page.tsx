@@ -1,3 +1,4 @@
+import { PrivateLocalizedView } from "@/components/private/localized-view";
 import Image from "next/image";
 import { connection } from "next/server";
 import { PrivatePageShell } from "@/components/private/private-page-shell";
@@ -114,7 +115,7 @@ const articles = [
   await connection();
 
 
-  return (
+  return <PrivateLocalizedView>{(
     <PrivatePageShell locale={locale}>
       <main lang={locale}>
         <section className="relative overflow-hidden bg-blue-50 text-graphite">
@@ -134,7 +135,7 @@ const articles = [
                 <a href={locale === "ru" ? "/private?lang=ru" : "/private"} className="text-graphite/68 transition hover:text-graphite">
                   {t("← Private overview", "← Обзор закрытого раздела")}</a>
                 <a href="/private#development-ideas" className="text-graphite/68 transition hover:text-graphite">
-                  {t("Explore New Development Ideas →", "Новые идеи проектов (EN) →")}</a>
+                  {t("Explore New Development Ideas →", "Новые идеи проектов →")}</a>
               </nav>
             </div>
             <div className="relative min-h-[300px] overflow-hidden rounded-sm border border-ink/10 bg-white/5 shadow-[0_28px_80px_rgba(0,0,0,0.28)] sm:min-h-[390px]">
@@ -219,7 +220,7 @@ const articles = [
                 <h2 className="mt-4 font-serif text-4xl font-medium tracking-[-0.035em] sm:text-5xl">{t("Erasmus+ Exchange Projects", "Проекты молодёжных обменов Erasmus+")}</h2>
                 <p className="mt-5 max-w-md text-base leading-7 text-graphite/66">{t("A four-project sequence spanning Germany, Russia, Ukraine and Israel, with history and intercultural cooperation as shared foundations.", "Четыре проекта с участниками из Германии, России, Украины и Израиля. Общие темы — история и межкультурное сотрудничество.")}</p>
                 <a href="/private/ideas/youth-exchange" className="mt-6 inline-flex font-semibold text-electric hover:underline">
-                  {t("Explore Youth Exchange Ideas →", "Идеи молодёжных обменов (EN) →")}</a>
+                  {t("Explore Youth Exchange Ideas →", "Идеи молодёжных обменов →")}</a>
               </div>
               <div className="border-b border-ink/12">
                 {erasmusProjects.map((project) => (
@@ -274,7 +275,7 @@ const articles = [
                   className="group flex min-h-44 flex-col justify-between rounded-sm border border-ink/14 bg-white/[0.065] p-5 transition hover:-translate-y-0.5 hover:border-electric/65 hover:bg-white/[0.1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric"
                 >
                   <span className="flex items-center justify-between gap-3 text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-graphite/42">
-                    <span>{t(idea.status, idea.status === "Private Funding Proposal" ? "Закрытая заявка на финансирование · EN" : "Закрытая концепция проекта · EN")}</span>
+                    <span>{t(idea.status, idea.status === "Private Funding Proposal" ? "Закрытая заявка на финансирование" : "Закрытая концепция проекта")}</span>
                     <span aria-hidden="true">0{index + 1}</span>
                   </span>
                   <span className="flex items-end justify-between gap-4">
@@ -389,5 +390,5 @@ const articles = [
       </main>
 
     </PrivatePageShell>
-  );
+  )}</PrivateLocalizedView>;
 }

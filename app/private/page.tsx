@@ -1,3 +1,4 @@
+import { PrivateLocalizedView } from "@/components/private/localized-view";
 import { translator } from "@/lib/i18n";
 import type { Metadata } from "next";
 import { privateIdeas } from "@/data/private-ideas";
@@ -11,7 +12,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
 
 export default async function PrivateLandingPage({searchParams}:{searchParams:Promise<{lang?:string}>}) {
  const locale=(await searchParams).lang === "ru" ? "ru" : "en"; const t=translator(locale);
-  return (
+  return <PrivateLocalizedView>{(
     <main lang={locale} className="bg-paper px-5 py-16 sm:px-8 sm:py-20">
       <div className="mx-auto w-full max-w-5xl">
         <section className="max-w-xl">
@@ -39,7 +40,7 @@ export default async function PrivateLandingPage({searchParams}:{searchParams:Pr
           <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-electric/25 blur-3xl" />
           <div className="relative">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-electric">
-              {locale === "ru" ? "Закрытые концепции · EN" : "Private concepts"}
+              {locale === "ru" ? "Закрытые концепции" : "Private concepts"}
             </p>
             <h2
               id="development-ideas-title"
@@ -55,7 +56,7 @@ export default async function PrivateLandingPage({searchParams}:{searchParams:Pr
                   className="group flex min-h-44 flex-col justify-between rounded-sm border border-ink/14 bg-white/[0.065] p-5 transition hover:-translate-y-0.5 hover:border-electric/65 hover:bg-white/[0.1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric"
                 >
                   <span className="flex items-center justify-between gap-3 text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-graphite/42">
-                    <span>{locale === "ru" ? "Материалы на английском" : idea.status}</span>
+                    <span>{locale === "ru" ? "Материалы" : idea.status}</span>
                     <span aria-hidden="true">0{index + 1}</span>
                   </span>
                   <span className="flex items-end justify-between gap-4">
@@ -73,5 +74,5 @@ export default async function PrivateLandingPage({searchParams}:{searchParams:Pr
         </section>
       </div>
     </main>
-  );
+  )}</PrivateLocalizedView>;
 }

@@ -1,4 +1,4 @@
-import { translator, type Locale } from "@/lib/i18n";
+import { translator, localizedHref, type Locale } from "@/lib/i18n";
 import Link from "next/link";
 import type { InsightCategory, InsightTopic } from "@/lib/insights";
 
@@ -23,10 +23,10 @@ export function InsightsDirectory({
             {topics.map((topic) => (
               <Link
                 className="rounded-md border border-ink/10 p-4 transition hover:border-electric/45 hover:shadow-quiet"
-                href={`/articles/topics/${topic.slug}`}
+                href={localizedHref(`/articles/topics/${topic.slug}`,locale)}
                 key={topic.slug}
               >
-                <span className="font-medium">{t(topic.name)}{locale === "ru" ? " (EN)" : ""}</span>
+                <span className="font-medium">{t(topic.name)}</span>
                 <span className="mt-2 block text-xs text-graphite/58">
                   {topic.articleCount} {locale === "ru" ? ({zero: "статей", two: "статьи", one: "статья", few: "статьи", many: "статей", other: "статьи"}[new Intl.PluralRules("ru").select(topic.articleCount)] ?? "статей") : topic.articleCount === 1 ? "article" : "articles"}
                 </span>
@@ -42,10 +42,10 @@ export function InsightsDirectory({
             {categories.filter((category) => category.articleCount > 0).map((category) => (
               <Link
                 className="rounded-md border border-ink/10 px-3 py-2 text-sm text-graphite/72 transition hover:border-electric hover:text-electric"
-                href={`/articles/categories/${category.slug}`}
+                href={localizedHref(`/articles/categories/${category.slug}`,locale)}
                 key={category.slug}
               >
-                {t(category.name)}{locale === "ru" ? " (EN)" : ""} <span className="text-graphite/45">({category.articleCount})</span>
+                {t(category.name)} <span className="text-graphite/45">({category.articleCount})</span>
               </Link>
             ))}
           </div>

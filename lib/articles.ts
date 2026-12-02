@@ -131,12 +131,11 @@ export function getRelatedArticles(article: Article, limit = 3): ArticleSummary[
   return [...explicit, ...inferred].slice(0, limit);
 }
 
-export function getArticleTranslations(article: Article): ArticleSummary[] {
+export function getArticleTranslations(article: Pick<Article, "slug" | "language" | "translationKey" | "originalSlug">, candidates: ArticleSummary[] = getArticleSummaries()): ArticleSummary[] {
   const key = article.translationKey || article.originalSlug || article.slug;
-  return getArticleSummaries().filter((item) => {
+  return candidates.filter((item) => {
     if (item.slug === article.slug) return false;
     if (item.language === article.language) return false;
-    if (!item.translationKey && !item.originalSlug) return false;
     return item.translationKey === key || item.originalSlug === article.slug || article.originalSlug === item.slug;
   });
 }

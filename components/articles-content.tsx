@@ -9,6 +9,7 @@ import { getArticleSummaries } from "@/lib/articles";
 import {
   getInsightCategories,
   getInsightTopics,
+  getArticlesForTopic,
   insightBreadcrumbJsonLd,
   validateInsightsAuthorityGraph,
 } from "@/lib/insights";
@@ -17,8 +18,8 @@ export function ArticlesContent({locale="en"}:{locale?:Locale}) {
  const t=translator(locale);
   validateInsightsAuthorityGraph();
   const articles = getArticleSummaries();
-  const categories = getInsightCategories();
-  const topics = getInsightTopics();
+  const categories = getInsightCategories().map(c=>({...c,articleCount:articles.filter(a=>a.language===locale&&a.category===c.name).length}));
+  const topics = getInsightTopics().map(topic=>({...topic,articleCount:getArticlesForTopic(topic.slug,articles).filter(a=>a.language===locale).length}));
 
   return (
     <main lang={locale} className="bg-bone pt-20 text-ink sm:pt-24">

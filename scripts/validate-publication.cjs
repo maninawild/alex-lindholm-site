@@ -23,7 +23,7 @@ function loadSource(file, cache = new Map()) {
   return module.exports;
 }
 function digest(raw) { return crypto.createHash('sha256').update(raw).digest('hex'); }
-function publicationErrors(articles, translations, legacy = {}) {
+function publicationErrors(articles, translations) {
   const errors = [];
   const seen = new Set();
   for (const article of articles) {
@@ -32,7 +32,7 @@ function publicationErrors(articles, translations, legacy = {}) {
     const counterparts = translations(article);
     const languages = new Set([article.language, ...counterparts.map(item => item.language)]);
     if (languages.size !== 2 || counterparts.length !== 1) {
-      if (!legacy[article.slug]) errors.push(`${article.slug}: publish exactly one complete EN/RU pair`);
+      errors.push(`${article.slug}: publish exactly one complete EN/RU pair`);
       continue;
     }
     const other = counterparts[0];
@@ -48,12 +48,8 @@ function main() {
   const { getAllArticles, getArticleTranslations } = loadSource('lib/articles.ts');
   const { publicLocaleRoutes, localizedHref, localeAlternates } = loadSource('lib/i18n/index.ts');
   const articles = getAllArticles();
-  const legacy = JSON.parse(fs.readFileSync('docs/localization/archive-baseline.json', 'utf8'));
-  const unchanged = {};
-  for (const [slug, entry] of Object.entries(legacy)) {
-    if (fs.existsSync(entry.path) && digest(fs.readFileSync(entry.path, 'utf8')) === entry.sha256) unchanged[slug] = true;
-  }
-  const errors = publicationErrors(articles, getArticleTranslations, unchanged);
+  const translations = article => getArticleTranslations(article, articles);
+  const errors = publicationErrors(articles, translations);
   for (const route of publicLocaleRoutes) {
     const ru = localizedHref(route, 'ru');
     for (const url of [route, ru]) {
@@ -62,9 +58,9 @@ function main() {
     if (localeAlternates(ru).languages.en !== route) errors.push(`Missing reciprocal page alternate: ${route}`);
   }
   if (errors.length) { console.error(errors.join('\n')); process.exitCode = 1; return; }
-  const unpaired = articles.filter(article => getArticleTranslations(article).length === 0);
+  const unpaired = articles.filter(article => translations(article).length === 0);
   console.log(`Publication gate passed: ${articles.length} articles; ${publicLocaleRoutes.length} EN/RU page pairs.`);
-  console.log(`Historical archive still awaiting translation: ${unpaired.length} unchanged originals. This is NOT a complete archive localization.`);
+  console.log(`Unpaired published articles: ${unpaired.length}. No archive exemptions are allowed.`);
 }
 module.exports = { publicationErrors, loadSource, digest };
 if (require.main === module) main();

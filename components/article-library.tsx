@@ -31,7 +31,7 @@ const featuredTopics = [
 export function ArticleLibrary({ articles, locale = "en" }: ArticleLibraryProps) {
   const t=translator(locale);
   const [query, setQuery] = useState("");
-  const [language, setLanguage] = useState<(typeof languageOptions)[number]["value"]>("all");
+  const [language, setLanguage] = useState<(typeof languageOptions)[number]["value"]>(locale);
   const [tag, setTag] = useState(t("All"));
 
   const topicTags = useMemo(() => {

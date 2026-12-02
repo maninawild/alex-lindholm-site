@@ -7,7 +7,7 @@ export function localizedSchema(value: unknown, locale: Locale): unknown {
  if(obj['@type']==='Person') return obj;
  const result=Object.fromEntries(Object.entries(obj).map(([key,v])=>{
  if(typeof v==='string' && ['name','description','serviceType','headline'].includes(key))return [key,t(v)];
- if(typeof v==='string' && ['url','@id'].includes(key) && v.startsWith('https://www.axlindholm.nl/'))return [key,'https://www.axlindholm.nl'+localizedHref(v.slice('https://www.axlindholm.nl'.length),locale)];
+ if(typeof v==='string' && ['url','@id'].includes(key) && v.startsWith('https://www.axlindholm.nl/')){ const href=v.slice('https://www.axlindholm.nl'.length); const base=href.replace(/^\/ru(?=\/|$)/,'') || '/'; return [key,'https://www.axlindholm.nl'+(locale==='en' && localizedHref(base,'ru')!==base ? base : localizedHref(href,locale))]; }
  return [key,localizedSchema(v,locale)];
  }));
  return ['WebPage','ProfilePage'].includes(String(obj['@type'])) ? {...result,inLanguage:locale}:result;

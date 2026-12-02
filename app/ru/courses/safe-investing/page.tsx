@@ -1,3 +1,5 @@
+import {courseSchema, freeVideoSchema} from "@/lib/safe-investing-content";
+import { localeAlternates } from "@/lib/i18n";
 import type { Metadata } from "next";
 import { SafeInvestingCoursePage } from "@/components/safe-investing-course-page";
 import { siteUrl } from "@/lib/site";
@@ -9,7 +11,7 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: `${siteUrl}/ru/courses/safe-investing` },
+  alternates: localeAlternates("/ru/courses/safe-investing"),
   openGraph: {
     title,
     description,
@@ -17,44 +19,6 @@ export const metadata: Metadata = {
     type: "website",
     locale: "ru_RU",
   },
-};
-
-const courseSchema = {
-  "@context": "https://schema.org",
-  "@type": "Course",
-  name: title,
-  description,
-  inLanguage: "ru",
-  provider: {
-    "@type": "Person",
-    name: "Alex Lindholm",
-    url: siteUrl,
-  },
-  hasCourseInstance: {
-    "@type": "CourseInstance",
-    courseMode: "online",
-    courseWorkload: "PT56M",
-  },
-  offers: {
-    "@type": "Offer",
-    price: "19",
-    priceCurrency: "EUR",
-    availability: "https://schema.org/PreOrder",
-    url: `${siteUrl}/ru/courses/safe-investing#access`,
-  },
-};
-
-const freeVideoSchema = {
-  "@context": "https://schema.org",
-  "@type": "VideoObject",
-  name: "Введение в инвестиции простыми словами",
-  description: "Первый бесплатный урок курса о безопасных инвестициях для начинающих.",
-  thumbnailUrl: ["https://i.ytimg.com/vi/B4JWAl1TTDo/hqdefault.jpg"],
-  uploadDate: "2026-09-07",
-  duration: "PT18M6S",
-  inLanguage: "ru",
-  embedUrl: "https://www.youtube-nocookie.com/embed/B4JWAl1TTDo",
-  contentUrl: "https://www.youtube.com/watch?v=B4JWAl1TTDo",
 };
 
 export default function SafeInvestingCourse() {

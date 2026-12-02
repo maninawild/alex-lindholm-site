@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
 import { getArticleSummaries } from "@/lib/articles";
 
-export const dynamic = "force-static";
+export const dynamic = "force-dynamic";
 
-export function GET() {
-  const article = getArticleSummaries()[0];
+export function GET(request: Request) {
+  const locale = new URL(request.url).searchParams.get("lang") === "ru" ? "ru" : "en";
+  const article = getArticleSummaries().find(article => article.language === locale);
 
   if (!article) {
     return NextResponse.json({ article: null }, { status: 200 });

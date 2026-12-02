@@ -1,3 +1,5 @@
+import { translator, localizedHref, type Locale } from "@/lib/i18n";
+import { localizeTree } from "@/lib/i18n/tree";
 import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 
@@ -28,10 +30,11 @@ const lessons = [
   },
 ] as const;
 
-export function SafeInvestingCoursePage() {
-  return (
-    <main className="bg-white text-ink">
-      <SiteHeader />
+export function SafeInvestingCoursePage({locale = "ru"}: {locale?: Locale}) {
+  const t = translator(locale);
+  return localizeTree((
+    <main lang={locale} className="bg-white text-ink">
+      <SiteHeader contentLanguage={locale} transparentAtTop={false} />
 
       <section className="relative overflow-hidden bg-blue-50 pb-16 pt-32 text-graphite sm:pb-24 sm:pt-40">
         <div className="absolute inset-0 opacity-35 [background-image:radial-gradient(circle_at_80%_20%,#2563EB_0,transparent_32%),radial-gradient(circle_at_15%_90%,#8F3F4D_0,transparent_28%)]" />
@@ -64,6 +67,7 @@ export function SafeInvestingCoursePage() {
         </div>
       </section>
 
+      <p className="mx-auto max-w-7xl px-5 pt-4 text-sm text-graphite/75 sm:px-8">{locale === "en" ? "The videos are in Russian. This page is available in English." : "Видеоуроки записаны на русском языке."}</p>
       <section className="border-b border-ink/10 bg-[#F4F6F8] py-5">
         <div className="mx-auto max-w-7xl px-5 text-sm leading-6 text-graphite/72 sm:px-8">
           Курс записан в 2021 году. Проверяйте актуальные правила, налоги, условия брокеров и характеристики инструментов. Материал носит образовательный характер и не является индивидуальной инвестиционной рекомендацией.
@@ -158,9 +162,9 @@ export function SafeInvestingCoursePage() {
       <footer className="border-t border-ink/10 bg-white py-7 text-sm text-graphite/62">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
           <p>© {new Date().getFullYear()} Alex Lindholm</p>
-          <Link href="/" className="font-medium text-ink hover:text-electric">Главная</Link>
+          <Link href={localizedHref("/", locale)} className="font-medium text-ink hover:text-electric">Главная</Link>
         </div>
       </footer>
     </main>
-  );
+  ), t);
 }
