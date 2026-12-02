@@ -2,7 +2,7 @@
 
 ## Scope and implementation
 
-Reviewed the complete public article archive (170 originals and their full translated counterparts), public content components, event partner records and private content rendering. Registry: 375 official destinations and 505 aliases, including Cyrillic names. Textual references use the shared renderer in both languages; the private renderer links after paragraph translation. Existing article navigation, profile links, explicit citations, share actions, buttons, forms, code, attributes and metadata remain intact. Seven missing partner URL fields are populated from verified registry entries. No original article text or publication dates are rewritten for this link release.
+Reviewed the complete public article archive (170 originals and their full translated counterparts), public content components, event partner records and private content rendering. Registry: 381 official destinations and 521 aliases, including Cyrillic names. Textual references use the shared renderer in both languages; the private renderer links after paragraph translation. Existing article navigation, profile links, explicit citations, share actions, buttons, forms, code, attributes and metadata remain intact. Seven missing partner URL fields are populated from verified registry entries. No original article text or publication dates are rewritten for this link release.
 
 ## Verification
 

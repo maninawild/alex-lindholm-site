@@ -117,13 +117,15 @@ export const companyLinks: ReadonlyArray<{ names: readonly string[]; url: string
     "names": [
       "BCI / American Jewish University",
       "Ziering Brandeis Collegiate Institute",
-      "BCI"
+      "BCI",
+      "Brandeis Collegiate Institute"
     ],
     "url": "https://aju.edu/brandeis-camp-institute/"
   },
   {
     "names": [
-      "American Jewish University"
+      "American Jewish University",
+      "AJU"
     ],
     "url": "https://aju.edu/"
   },
@@ -303,7 +305,9 @@ export const companyLinks: ReadonlyArray<{ names: readonly string[]; url: string
       "Telegram",
       "Телеграм",
       "Телеграма",
-      "Телеграме"
+      "Телеграме",
+      "Телеграмм",
+      "Телеграмме"
     ],
     "url": "https://telegram.org/"
   },
@@ -496,7 +500,8 @@ export const companyLinks: ReadonlyArray<{ names: readonly string[]; url: string
   },
   {
     "names": [
-      "Tesla"
+      "Tesla",
+      "Теслы"
     ],
     "url": "https://www.tesla.com/"
   },
@@ -1153,7 +1158,8 @@ export const companyLinks: ReadonlyArray<{ names: readonly string[]; url: string
   {
     "names": [
       "Mercedes",
-      "Mercedes-Benz"
+      "Mercedes-Benz",
+      "Мерседеса"
     ],
     "url": "https://www.mercedes-benz.com/"
   },
@@ -2379,6 +2385,46 @@ export const companyLinks: ReadonlyArray<{ names: readonly string[]; url: string
       "Zubr Capital"
     ],
     "url": "https://zubrcapital.com/"
+  },
+  {
+    "names": [
+      "LADA",
+      "Лада",
+      "Лады"
+    ],
+    "url": "https://www.lada.ru/"
+  },
+  {
+    "names": [
+      "Hillel Russia"
+    ],
+    "url": "https://hillel.ru/"
+  },
+  {
+    "names": [
+      "Hillel St. Petersburg",
+      "Гилель Санкт-Петербург"
+    ],
+    "url": "https://hillel.ru/city/spb/"
+  },
+  {
+    "names": [
+      "Maximum Jewish Leadership Program",
+      "Лидерская программа «Максимум»"
+    ],
+    "url": "https://hillel.ru/maximum/"
+  },
+  {
+    "names": [
+      "JEvents"
+    ],
+    "url": "https://jevents.ru/"
+  },
+  {
+    "names": [
+      "JEPS"
+    ],
+    "url": "https://news.jeps.ru/"
   }
 ];
 

@@ -76,3 +76,13 @@ test('all published EN/RU articles render registered prose mentions as links', (
   assert.ok(brandLinks > 1000, 'Expected broad coverage, got ' + brandLinks);
   console.log('Audited ' + articles.length + ' article versions; ' + brandLinks + ' official brand links.');
 });
+
+test('every event partner has a verified clickable destination', () => {
+  const { events } = loadSource('data/events.ts');
+  const { officialCompanyUrl } = load('data/company-links.ts');
+  for (const event of events) for (const partner of event.partners) {
+    const href = partner.url || officialCompanyUrl(partner.name);
+    assert.ok(href, event.slug + ': ' + partner.name);
+    assert.equal(new URL(href).protocol, 'https:');
+  }
+});
