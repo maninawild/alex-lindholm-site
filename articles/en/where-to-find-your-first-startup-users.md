@@ -42,7 +42,7 @@ Some places where early adopters actually hang out:
 
 ## Directories that keep working after launch day
 
-- [SaaSHub](https://www.saashub.com/) and [AlternativeTo](https://alternativeto.net/) - people find you when they search for "[X](https://x.com/) alternative"
+- [SaaSHub](https://www.saashub.com/) and [AlternativeTo](https://alternativeto.net/) - people find you when they search for "X alternative"
 - [TrustMRR](https://trustmrr.com/) - a leaderboard of startups with verified revenue
 - [SideProjectors](https://www.sideprojectors.com/) - for showing or selling side projects
 
