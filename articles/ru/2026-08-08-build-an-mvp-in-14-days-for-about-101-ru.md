@@ -23,7 +23,6 @@ metaDescription: "Практический недорогой набор инс�
 openGraphTitle: "Создать MVP за 14 дней примерно за $101"
 openGraphDescription: "Практический недорогой набор инструментов, чтобы за две недели пройти путь от идеи стартапа с чистого листа до работающего MVP."
 status: "published"
-robots: "noindex"
 translatedFrom: "en"
 originalSlug: "2026-08-08-build-an-mvp-in-14-days-for-about-101"
 translationKey: "2026-08-08-build-an-mvp-in-14-days-for-about-101"

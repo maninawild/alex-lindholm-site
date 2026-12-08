@@ -23,7 +23,6 @@ metaDescription: "Марк Цукерберг не просто пользует
 openGraphTitle: "Марк Цукерберг не просто пользуется ИИ."
 openGraphDescription: "Марк Цукерберг не просто пользуется ИИ. Он создаёт ИИ-агента, который поможет управлять Meta 😳 И это уже происходит. Агент собирает данные в организации из 78 000 человек..."
 status: "published"
-robots: "noindex"
 translatedFrom: "en"
 originalSlug: "2026-04-01-mark-zuckerberg-isn-t-just-using-ai"
 translationKey: "2026-04-01-mark-zuckerberg-isn-t-just-using-ai"

@@ -23,7 +23,6 @@ metaDescription: "От «токсичного наследия» к сделка
 openGraphTitle: "Инвестиции Nebius"
 openGraphDescription: "От «токсичного наследия» к сделкам на $27 млрд. Nebius быстро масштабируется, но заслужить доверие — несколько другая история."
 status: "published"
-robots: "noindex"
 translatedFrom: "en"
 originalSlug: "2026-03-18-nebius-investment"
 translationKey: "2026-03-18-nebius-investment"

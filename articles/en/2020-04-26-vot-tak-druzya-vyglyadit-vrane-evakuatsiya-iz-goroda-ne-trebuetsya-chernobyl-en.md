@@ -27,7 +27,6 @@ metaDescription: "This, friends, is what a lie looks like: “There is no need t
 openGraphTitle: "This, friends, is what a lie looks like: “There is no need to evacuate the city.” Chernobyl."
 openGraphDescription: "This, friends, is what a lie looks like: “There is no need to evacuate the city.” Chernobyl."
 status: "published"
-robots: "noindex"
 translatedFrom: "ru"
 originalSlug: "2020-04-26-vot-tak-druzya-vyglyadit-vrane-evakuatsiya-iz-goroda-ne-trebuetsya-chernobyl"
 ---

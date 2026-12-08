@@ -23,7 +23,6 @@ metaDescription: "Qwen и DeepSeek показывают более широки�
 openGraphTitle: "Китай строит стратегическую независимость в ИИ"
 openGraphDescription: "Qwen и DeepSeek показывают более широкий сдвиг: ИИ становится частью промышленной стратегии и технологической независимости Китая."
 status: "published"
-robots: "noindex"
 translatedFrom: "en"
 originalSlug: "2026-08-09-china-is-building-strategic-ai-independence"
 translationKey: "2026-08-09-china-is-building-strategic-ai-independence"

@@ -23,7 +23,6 @@ metaDescription: "Основатели постоянно задают мне о
 openGraphTitle: "Ошибки основателей"
 openGraphDescription: "Основатели постоянно задают мне один вопрос: «Что мне на самом деле стоит читать?» 📚 После работы с основателями ранних стартапов по всей Европе я вижу закономерность…"
 status: "published"
-robots: "noindex"
 translatedFrom: "en"
 originalSlug: "2026-03-21-founders-mistakes"
 translationKey: "2026-03-21-founders-mistakes"

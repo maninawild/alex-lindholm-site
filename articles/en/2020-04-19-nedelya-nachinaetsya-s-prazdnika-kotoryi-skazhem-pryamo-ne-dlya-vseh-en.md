@@ -26,7 +26,6 @@ metaDescription: "Easter greetings, awkward social choices and Chekhov’s thoug
 openGraphTitle: "The week begins with a holiday that, frankly, is not for everyone."
 openGraphDescription: "Easter greetings, awkward social choices and Chekhov’s thoughts on the vast ground between belief and disbelief."
 status: "published"
-robots: "noindex"
 translatedFrom: "ru"
 originalSlug: "2020-04-19-nedelya-nachinaetsya-s-prazdnika-kotoryi-skazhem-pryamo-ne-dlya-vseh"
 ---

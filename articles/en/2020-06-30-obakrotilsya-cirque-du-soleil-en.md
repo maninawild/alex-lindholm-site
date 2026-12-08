@@ -27,7 +27,6 @@ metaDescription: "😱 Cirque du Soleil has gone bankrupt. But stay calm: under 
 openGraphTitle: "😱 Cirque du Soleil has gone bankrupt."
 openGraphDescription: "😱 Cirque du Soleil has gone bankrupt. But stay calm: under the American bankruptcy system, it may rise like a phoenix after coronavirus, richer and better than before."
 status: "published"
-robots: "noindex"
 translatedFrom: "ru"
 originalSlug: "2020-06-30-obakrotilsya-cirque-du-soleil"
 ---

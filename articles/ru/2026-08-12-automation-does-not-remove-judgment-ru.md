@@ -23,7 +23,6 @@ metaDescription: "Дополнительные агенты не заменяю�
 openGraphTitle: "Автоматизация не отменяет необходимости принимать решения"
 openGraphDescription: "Дополнительные агенты не заменяют продуктового суждения. Они переносят критические решения на более ранний этап, где основатели должны проверять предположения."
 status: "published"
-robots: "noindex"
 translatedFrom: "en"
 originalSlug: "2026-08-12-automation-does-not-remove-judgment"
 translationKey: "2026-08-12-automation-does-not-remove-judgment"

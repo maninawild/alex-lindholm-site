@@ -39,6 +39,7 @@ export type ArticleFrontmatter = {
   telegramMessageId?: string;
   originalDate?: string;
   lastReviewed?: string;
+  updatedAt?: string;
   updateHistory?: string[];
   status?: ArticleStatus;
   robots?: ArticleRobots;
@@ -67,6 +68,7 @@ export type Article = {
   telegramMessageId?: string;
   originalDate?: string;
   lastReviewed?: string;
+  updatedAt?: string;
   updateHistory: string[];
   image: string;
   imageAlt: string;
@@ -166,6 +168,21 @@ export function formatArticleDate(date?: string, language: ArticleLanguage = "en
   }).format(new Date(date));
 }
 
+export function articleModifiedDate(article: Pick<ArticleSummary, "updatedAt" | "updateHistory" | "date" | "originalDate">) {
+  const dates = [
+    article.date || article.originalDate,
+    article.updatedAt,
+    ...article.updateHistory.map((entry) => {
+      const [date, ...note] = entry.split("|");
+      return note.join("|").trim() ? date.trim() : undefined;
+    }),
+  ].filter((date): date is string =>
+    Boolean(date && /^\d{4}-\d{2}(?:-\d{2}(?:T.+)?)?$/.test(date) && Number.isFinite(Date.parse(date))),
+  );
+  return dates.reduce<string | undefined>((latest, date) =>
+    !latest || Date.parse(date) > Date.parse(latest) ? date : latest, undefined);
+}
+
 export function articleJsonLd(article: Article) {
   const canonicalUrl = absoluteUrl(article.href);
 
@@ -175,7 +192,7 @@ export function articleJsonLd(article: Article) {
     headline: article.title,
     description: article.metaDescription,
     datePublished: article.originalDate || article.date,
-    dateModified: article.lastReviewed || article.date || article.originalDate,
+    dateModified: articleModifiedDate(article),
     inLanguage: article.language,
     image: [absoluteUrl(article.coverImage)],
     isAccessibleForFree: true,
@@ -291,6 +308,7 @@ function readArticleFile(directory: string, fileName: string, fallbackLanguage: 
     telegramMessageId: frontmatter.telegramMessageId,
     originalDate: frontmatter.originalDate,
     lastReviewed: frontmatter.lastReviewed,
+    updatedAt: frontmatter.updatedAt,
     updateHistory: Array.isArray(frontmatter.updateHistory)
       ? frontmatter.updateHistory
       : [],

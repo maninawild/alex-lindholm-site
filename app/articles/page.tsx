@@ -1,18 +1,6 @@
 import { ArticlesContent } from "@/components/articles-content";
-import { translator, type Locale } from "@/lib/i18n";
 import { localizeMetadata } from "@/lib/i18n/metadata";
 import type { Metadata } from "next";
-import { ArticleLibrary } from "@/components/article-library";
-import { Breadcrumbs } from "@/components/insights/breadcrumbs";
-import { InsightsDirectory } from "@/components/insights/directory";
-import { SiteHeader } from "@/components/site-header";
-import { getArticleSummaries } from "@/lib/articles";
-import {
-  getInsightCategories,
-  getInsightTopics,
-  insightBreadcrumbJsonLd,
-  validateInsightsAuthorityGraph,
-} from "@/lib/insights";
 
 const original: Metadata = {
   title: "Articles",

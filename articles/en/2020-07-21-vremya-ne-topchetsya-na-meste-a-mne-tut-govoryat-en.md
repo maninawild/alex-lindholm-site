@@ -27,7 +27,6 @@ metaDescription: "You have stuck with that old, boring channel name for too long
 openGraphTitle: "Time does not stand still, and people keep telling me:"
 openGraphDescription: "You have stuck with that old, boring channel name for too long. What the hell is a cynic’s school? Friends, I hear your criticism."
 status: "published"
-robots: "noindex"
 translatedFrom: "ru"
 originalSlug: "2020-07-21-vremya-ne-topchetsya-na-meste-a-mne-tut-govoryat"
 ---

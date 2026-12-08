@@ -23,7 +23,6 @@ metaDescription: "Большинство используют ИИ как чат
 openGraphTitle: "Большинство используют ИИ как чат-бота."
 openGraphDescription: "Большинство используют ИИ как чат-бота. Это около 1% его реальной ценности. Настоящая отдача появляется, когда он становится партнёром по мышлению для бизнеса."
 status: "published"
-robots: "noindex"
 translatedFrom: "en"
 originalSlug: "2026-03-19-most-people-are-using-ai-like-a-chatbot"
 translationKey: "2026-03-19-most-people-are-using-ai-like-a-chatbot"
