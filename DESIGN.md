@@ -50,6 +50,15 @@ Approved by Alex on 20 November 2026; applied to the six affected photographs on
 - Imports remain drafts until both complete versions and localized assets/captions pass checks. The build publication gate must reject new unpaired public articles and registered pages without reciprocal routes. The historical article archive now also requires real EN/RU counterparts: no grandfathered exemptions. Preserve original publication dates and source-language provenance.
 - Review translations against the source for meaning, numbers, links and author voice. Verify raw HTML language, canonical, reciprocal alternates and both language-switch destinations. Check desktop/mobile legibility and light surfaces before calling a release complete.
 
+## Авторский голос в русских статьях
+
+- Пишите от первого лица, когда автор рассказывает о своём опыте или высказывает мнение. Начинайте с наблюдения, сцены, вопроса или конкретной цифры, если такой ход есть в оригинале. Обращайтесь к читателю на «вы», когда это естественно.
+- Стройте фразу по-русски. Переставляйте слова и делите длинные фразы, сохраняя ход мысли. Короткая реплика подходит для поворота или шутки. Связанные мысли держите в одном абзаце.
+- Объясняйте сложное через конкретный пример. Передавайте сухую иронию и самоиронию там, где они есть у автора. Привычные профессиональные слова можно оставить, редкий термин поясните по-русски при первом упоминании.
+- Сверяйте имена, цифры, единицы, цитаты, ссылки и степень уверенности с оригиналом. Перечитайте русский текст отдельно и вслух. Фразы должны звучать естественно без подсказки английского оригинала. Та же вычитка нужна заголовку, описанию и подписи к фотографии.
+
+Ориентиры из Telegram за 2020–2022 годы. [«Финансисты взялись за старое»](https://t.me/cynicschool/44), [«Деньги или жизнь. Как алгоритмы поедают людей»](https://t.me/cynicschool/50), [«Яблоко раздора, или Как бодаются единороги»](https://t.me/cynicschool/91), [«Как выжить в условиях неопределённости?»](https://t.me/cynicschool/106), [«Ну, как вам будущее?»](https://t.me/cynicschool/109).
+
 ## Brand references — required, 2 December 2026
 
 - Link textual company, partner, fund, product and organization mentions to their verified official destination in both languages, through the shared company registry and prose renderer. Check headings, captions, testimonials, event partners and article bodies.
