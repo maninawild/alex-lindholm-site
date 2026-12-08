@@ -11,6 +11,8 @@ contentSource: original_en
 translationKey: vibe-investing
 translatedFrom: en
 originalSlug: vibe-investing
+image: /media/articles/editorial/vibe-investing.png
+imageType: editorial
 status: published
 robots: index
 ---

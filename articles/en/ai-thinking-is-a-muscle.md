@@ -9,6 +9,8 @@ tags: [Startups, Human-Centered AI]
 source: Alex Lindholm
 contentSource: original_en
 translationKey: ai-thinking-is-a-muscle
+image: /media/articles/editorial/ai-thinking-is-a-muscle.png
+imageType: editorial
 status: published
 robots: index
 ---
