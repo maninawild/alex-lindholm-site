@@ -9,6 +9,7 @@ tags: [Startups, Entrepreneurship]
 source: Alex Lindholm
 contentSource: original_en
 translationKey: arife-biotech-immigrant-founders
+metaDescription: "A proposed biotech funding round and the long-term value of immigrant entrepreneurship in Europe."
 status: published
 robots: index
 ---

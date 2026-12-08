@@ -13,6 +13,7 @@ translatedFrom: en
 originalSlug: vibe-investing
 image: /media/articles/editorial/vibe-investing.png
 imageType: editorial
+metaDescription: "Сатирический взгляд на экстраполяцию, финансовые модели и обманчивые метрики при оценке стартапов."
 status: published
 robots: index
 ---

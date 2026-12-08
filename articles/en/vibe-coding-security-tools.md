@@ -9,6 +9,7 @@ tags: [Startups, Ethical Technology]
 source: Alex Lindholm
 contentSource: original_en
 translationKey: vibe-coding-security-tools
+metaDescription: "Security tools for AI-assisted development, infrastructure, credentials and agent skills."
 status: published
 robots: index
 ---
@@ -22,7 +23,7 @@ I've put together a small list:
 ## Code and infrastructure security:
 
 - [Strix](https://strix.ai/) – tests your running application for exploitable vulnerabilities.
-- Cloudflare Security Audit Skill – audits your codebase using AI agents.
+- [Cloudflare Security Audit Skill](https://github.com/cloudflare/security-audit-skill) – audits your codebase using AI agents.
 - [Trivy](https://trivy.dev/) – checks dependencies, containers and infrastructure configurations.
 - [Nuclei](https://github.com/projectdiscovery/nuclei) – scans applications and servers for known vulnerabilities.
 - [Semgrep](https://semgrep.dev/) – detects insecure code patterns.
@@ -35,7 +36,7 @@ I've put together a small list:
 
 ## AI-specific security and compliance:
 
-- NVIDIA SkillSpector – checks agent skills for malicious patterns and vulnerabilities.
+- [NVIDIA SkillSpector](https://github.com/NVIDIA/skillspector) – checks agent skills for malicious patterns and vulnerabilities.
 - [Microsoft PyRIT](https://github.com/Azure/PyRIT) – tests AI applications against jailbreaks and prompt injections.
 - [Comp AI](https://trycomp.ai/) – an open-source alternative to [Vanta](https://www.vanta.com/) and [Drata](https://drata.com/) for compliance management.
 

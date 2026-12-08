@@ -11,6 +11,7 @@ contentSource: original_en
 translationKey: arife-biotech-immigrant-founders
 translatedFrom: en
 originalSlug: arife-biotech-immigrant-founders
+metaDescription: "Планируемый раунд инвестиций в биотехнологии и долгосрочная ценность предпринимательства иммигрантов в Европе."
 status: published
 robots: index
 ---

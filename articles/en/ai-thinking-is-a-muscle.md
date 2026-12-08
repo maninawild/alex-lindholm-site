@@ -11,6 +11,7 @@ contentSource: original_en
 translationKey: ai-thinking-is-a-muscle
 image: /media/articles/editorial/ai-thinking-is-a-muscle.png
 imageType: editorial
+metaDescription: "Why AI should sharpen human thinking rather than replace the skills founders need."
 status: published
 robots: index
 ---

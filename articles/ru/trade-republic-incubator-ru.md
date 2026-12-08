@@ -11,6 +11,7 @@ contentSource: original_en
 translationKey: trade-republic-incubator
 translatedFrom: en
 originalSlug: trade-republic-incubator
+metaDescription: "Чему история Trade Republic учит акселераторы в оценке потенциала стартапов на ранней стадии."
 status: published
 robots: index
 ---

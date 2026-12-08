@@ -11,6 +11,7 @@ contentSource: original_en
 translationKey: vibe-investing
 image: /media/articles/editorial/vibe-investing.png
 imageType: editorial
+metaDescription: "A satirical look at extrapolation, financial models and misleading metrics in startup due diligence."
 status: published
 robots: index
 ---

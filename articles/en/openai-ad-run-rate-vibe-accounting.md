@@ -9,6 +9,7 @@ tags: [Startups, Fundraising]
 source: Alex Lindholm
 contentSource: original_en
 translationKey: openai-ad-run-rate-vibe-accounting
+metaDescription: "Why annualising one exceptional sales day can misrepresent recurring revenue and startup traction."
 status: published
 robots: index
 ---

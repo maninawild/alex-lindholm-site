@@ -13,6 +13,7 @@ translatedFrom: en
 originalSlug: ai-thinking-is-a-muscle
 image: /media/articles/editorial/ai-thinking-is-a-muscle.png
 imageType: editorial
+metaDescription: "Почему AI должен оттачивать мышление, а не заменять навыки, необходимые основателям."
 status: published
 robots: index
 ---

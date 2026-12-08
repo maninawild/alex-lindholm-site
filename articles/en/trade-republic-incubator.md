@@ -9,6 +9,7 @@ tags: [Startups, Startup Ecosystems]
 source: Alex Lindholm
 contentSource: original_en
 translationKey: trade-republic-incubator
+metaDescription: "What the Trade Republic story teaches accelerators about recognising early-stage potential."
 status: published
 robots: index
 ---

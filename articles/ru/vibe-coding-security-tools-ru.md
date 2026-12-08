@@ -11,6 +11,7 @@ contentSource: original_en
 translationKey: vibe-coding-security-tools
 translatedFrom: en
 originalSlug: vibe-coding-security-tools
+metaDescription: "Инструменты безопасности для разработки с AI, инфраструктуры, учётных данных и навыков агентов."
 status: published
 robots: index
 ---
@@ -26,7 +27,7 @@ robots: index
 ## Безопасность кода и инфраструктуры
 
 - [Strix](https://strix.ai/) — проверяет работающее приложение на уязвимости, которыми можно воспользоваться.
-- Cloudflare Security Audit Skill — проводит аудит кодовой базы с помощью AI-агентов.
+- [Cloudflare Security Audit Skill](https://github.com/cloudflare/security-audit-skill) — проводит аудит кодовой базы с помощью AI-агентов.
 - [Trivy](https://trivy.dev/) — проверяет зависимости, контейнеры и конфигурации инфраструктуры.
 - [Nuclei](https://github.com/projectdiscovery/nuclei) — сканирует приложения и серверы на известные уязвимости.
 - [Semgrep](https://semgrep.dev/) — обнаруживает небезопасные конструкции в коде.
@@ -39,7 +40,7 @@ robots: index
 
 ## Безопасность AI и соответствие требованиям
 
-- NVIDIA SkillSpector — проверяет навыки агентов на вредоносные конструкции и уязвимости.
+- [NVIDIA SkillSpector](https://github.com/NVIDIA/skillspector) — проверяет навыки агентов на вредоносные конструкции и уязвимости.
 - [Microsoft PyRIT](https://github.com/Azure/PyRIT) — проверяет AI-приложения на обход ограничений и инъекции промптов.
 - [Comp AI](https://trycomp.ai/) — альтернатива [Vanta](https://www.vanta.com/) и [Drata](https://drata.com/) с открытым исходным кодом для управления соответствием требованиям.
 

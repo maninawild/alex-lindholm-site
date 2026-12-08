@@ -11,6 +11,7 @@ contentSource: original_en
 translationKey: openai-ad-run-rate-vibe-accounting
 translatedFrom: en
 originalSlug: openai-ad-run-rate-vibe-accounting
+metaDescription: "Почему пересчёт выручки за один исключительный день на год может искажать представление о регулярной выручке и динамике стартапа."
 status: published
 robots: index
 ---
