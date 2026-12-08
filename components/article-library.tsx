@@ -90,37 +90,37 @@ export function ArticleLibrary({
     <section className="bg-bone pb-20 text-ink">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid gap-3 border-y border-ink/10 bg-white py-5 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1.25fr_0.75fr]">
-          <label className="grid gap-1 text-sm">
-            {t("Search articles")}
-            <input type="search" value={query} className={control}
+          <div className="grid gap-1 text-sm">
+            <label htmlFor="archive-search">{t("Search articles")}</label>
+            <input id="archive-search" type="search" value={query} className={control}
               placeholder={ru ? "Заголовок или текст статьи" : "Title or article text"}
               onChange={(event) => { setQuery(event.target.value); setPage(1); }} />
-          </label>
-          <label className="grid gap-1 text-sm">
-            {ru ? "Язык" : "Language"}
-            <select className={control} value={language}
+          </div>
+          <div className="grid gap-1 text-sm">
+            <label htmlFor="archive-language">{ru ? "Язык" : "Language"}</label>
+            <select id="archive-language" className={control} value={language}
               onChange={(event) => { setLanguage(event.target.value as SearchLanguage); setPage(1); }}>
               <option value="all">{ru ? "Все языки" : "All languages"}</option>
               <option value="en">{t("English")}</option>
               <option value="ru">{t("Russian")}</option>
             </select>
-          </label>
-          <label className="grid gap-1 text-sm">
-            {ru ? "Тема" : "Topic"}
-            <select className={control} value={tag}
+          </div>
+          <div className="grid gap-1 text-sm">
+            <label htmlFor="archive-topic">{ru ? "Тема" : "Topic"}</label>
+            <select id="archive-topic" className={control} value={tag}
               onChange={(event) => { setTag(event.target.value); setPage(1); }}>
               <option value="">{t("All topics")}</option>
               {tags.map((topic) => <option key={topic} value={topic}>{t(topic)}</option>)}
             </select>
-          </label>
-          <label className="grid gap-1 text-sm">
-            {ru ? "Год" : "Year"}
-            <select className={control} value={year}
+          </div>
+          <div className="grid gap-1 text-sm">
+            <label htmlFor="archive-year">{ru ? "Год" : "Year"}</label>
+            <select id="archive-year" className={control} value={year}
               onChange={(event) => { setYear(event.target.value); setPage(1); }}>
               <option value="">{ru ? "Все годы" : "All years"}</option>
               {years.map((option) => <option key={option}>{option}</option>)}
             </select>
-          </label>
+          </div>
         </div>
 
         <div hidden={filtering}>{children}</div>
