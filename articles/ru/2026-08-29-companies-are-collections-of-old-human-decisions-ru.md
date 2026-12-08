@@ -23,7 +23,6 @@ metaDescription: "Старые оргструктуры, процессы и о�
 openGraphTitle: "Компании — это наборы старых человеческих решений"
 openGraphDescription: "Старые оргструктуры, процессы и отраслевые представления — решения людей, а не законы физики. Основателям стоит проверять ограничения, которые все перестали замечать."
 status: "published"
-robots: "noindex"
 translatedFrom: "en"
 originalSlug: "2026-08-29-companies-are-collections-of-old-human-decisions"
 translationKey: "2026-08-29-companies-are-collections-of-old-human-decisions"

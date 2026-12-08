@@ -23,7 +23,6 @@ metaDescription: "Специалисты по внедрению ИИ могут
 openGraphTitle: "У следующей крупной профессии в ИИ, возможно, ещё нет названия"
 openGraphDescription: "Специалисты по внедрению ИИ могут стать следующей крупной категорией услуг для миллионов компаний, осваивающих уже существующие инструменты."
 status: "published"
-robots: "noindex"
 translatedFrom: "en"
 originalSlug: "2026-08-10-the-next-major-ai-job-may-not-have-a-name-yet"
 translationKey: "2026-08-10-the-next-major-ai-job-may-not-have-a-name-yet"

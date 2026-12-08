@@ -23,7 +23,6 @@ metaDescription: "Сообщение об инвестиции Amazon в OpenAI 
 openGraphTitle: "Amazon подписала соглашение об инвестиции $50 млрд в OpenAI"
 openGraphDescription: "Сообщение об инвестиции Amazon в OpenAI на $50 млрд показывает, как быстро Big Tech укрепляет позиции в инфраструктуре ИИ."
 status: "published"
-robots: "noindex"
 translatedFrom: "en"
 originalSlug: "2026-08-11-amazon-investment-in-openai"
 translationKey: "2026-08-11-amazon-investment-in-openai"

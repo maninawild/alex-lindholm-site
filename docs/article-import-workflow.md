@@ -34,6 +34,13 @@ The article archive and the homepage **Latest from Alex** widget then update aut
 5. Check both versions on mobile and desktop, including the layout, photo, captions, links and sharing. Confirm both public URLs and their catalog and sitemap entries after deployment.
 
 
+## Indexing and image provenance
+
+- Published EN/RU versions are indexable by default. For an editorially approved exception, use explicit `robots: noindex` in the relevant file and document the reason and review trigger with the decision. Verify the resulting robots directive and sitemap after release. When reconsidering an exception, compare the source, substantial overlap and completeness across both versions.
+- Record material edits in `updatedAt` or as a dated `updateHistory` entry. Preserve the publication date and use `lastReviewed` for review without a material edit.
+- Record the image type and provenance in `imageType`, `imageSourceUrl`, `imageCredit` and `imageLicense`. Add `imageLicenseUrl` when the license has a stable URL. Check supplied imagery and both translations before changing a shared cover. Preserve original photography and documentary assets. Flag uncertain origin for editorial review.
+- Once production is verified, use the [IndexNow procedure](./AI_SEARCH_DISCOVERABILITY.md#indexnow) for changed public URLs.
+
 ## LinkedIn limitation
 
 LinkedIn often returns only Open Graph preview metadata to automated requests. The importer still creates a structured draft with the original URL, title, description and image when available, but the complete post text may need to be pasted into the generated draft. This avoids fragile scraping and accidental publication of incomplete text.

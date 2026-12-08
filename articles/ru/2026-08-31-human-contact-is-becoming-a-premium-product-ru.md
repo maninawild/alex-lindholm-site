@@ -23,7 +23,6 @@ metaDescription: "ИИ делает коммуникацию дешевле и �
 openGraphTitle: "Человеческий контакт становится премиальным продуктом"
 openGraphDescription: "ИИ делает коммуникацию дешевле и масштабнее, а живой человеческий контакт, доверие и личное общение становятся ценнее."
 status: "published"
-robots: "noindex"
 translatedFrom: "en"
 originalSlug: "2026-08-31-human-contact-is-becoming-a-premium-product"
 translationKey: "2026-08-31-human-contact-is-becoming-a-premium-product"

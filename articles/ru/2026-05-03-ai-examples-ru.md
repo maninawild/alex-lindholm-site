@@ -23,7 +23,6 @@ metaDescription: "С корпоративным языком происходи�
 openGraphTitle: "Примеры применения ИИ"
 openGraphDescription: "С корпоративным языком происходит кое-что забавное. Документы для SEC начинают звучать одинаково 😅 Напомню: SEC — одна из самых влиятельных организаций…"
 status: "published"
-robots: "noindex"
 translatedFrom: "en"
 originalSlug: "2026-05-03-ai-examples"
 translationKey: "2026-05-03-ai-examples"

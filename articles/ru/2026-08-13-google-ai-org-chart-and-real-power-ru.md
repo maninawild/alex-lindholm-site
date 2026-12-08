@@ -23,7 +23,6 @@ metaDescription: "Перестановки в руководстве ИИ Google
 openGraphTitle: "ИИ Google, оргструктуры и настоящая власть"
 openGraphDescription: "Перестановки в руководстве ИИ Google напоминают: должности лучше описывают ответственность, чем реальное влияние."
 status: "published"
-robots: "noindex"
 translatedFrom: "en"
 originalSlug: "2026-08-13-google-ai-org-chart-and-real-power"
 translationKey: "2026-08-13-google-ai-org-chart-and-real-power"

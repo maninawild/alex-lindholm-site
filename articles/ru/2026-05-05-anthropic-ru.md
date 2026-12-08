@@ -23,7 +23,6 @@ metaDescription: "Как использовать Claude в качестве п�
 openGraphTitle: "Anthropic"
 openGraphDescription: "Как использовать Claude в качестве партнёра по мышлению, а не просто чатбота: материал от команды, которая его создала."
 status: "published"
-robots: "noindex"
 translatedFrom: "en"
 originalSlug: "2026-05-05-anthropic"
 translationKey: "2026-05-05-anthropic"

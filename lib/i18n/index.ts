@@ -16,7 +16,7 @@ export function localizedHref(href: string, locale: Locale) {
   if (locale !== 'ru' || !href.startsWith('/') || href.startsWith('//') || href.startsWith('/ru/')) return href;
   const [path, fragment] = href.split('#');
   if(path === "/private") return `/private?lang=ru${fragment ? `#${fragment}` : ""}`;
-  if (!(publicLocaleRoutes as readonly string[]).includes(path || '/') && !/^\/(?:articles\/(?:categories|topics|authors)|events)\/[^/]+$/.test(path)) return href;
+  if (!(publicLocaleRoutes as readonly string[]).includes(path || '/') && !/^\/(?:articles\/(?:categories|topics|authors)|events)\/[^/]+$/.test(path) && !/^\/articles\/page\/[1-9]\d*$/.test(path)) return href;
   return `${!path || path === '/' ? '/ru' : `/ru${path}`}${fragment ? `#${fragment}` : ''}`;
 }
 export function localeAlternates(path: string) {

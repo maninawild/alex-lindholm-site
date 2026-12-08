@@ -23,7 +23,6 @@ metaDescription: "В финтехе только что произошло ма�
 openGraphTitle: "В финтехе только что произошло малозаметное изменение."
 openGraphDescription: "В финтехе только что произошло малозаметное изменение. Но оно масштабнее, чем кажется. ИИ уже может перемещать деньги. Проблема? Никто толком ему этого не доверяет..."
 status: "published"
-robots: "noindex"
 translatedFrom: "en"
 originalSlug: "2026-04-02-something-subtle-just-changed-in-fintech"
 translationKey: "2026-04-02-something-subtle-just-changed-in-fintech"

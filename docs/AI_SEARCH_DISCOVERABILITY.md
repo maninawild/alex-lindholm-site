@@ -8,13 +8,15 @@ This document describes the technical discovery infrastructure for the public we
 
 ## Sitemap
 
-`/sitemap.xml` is generated through the Next.js App Router. It includes public static pages, events, and every published English and Russian article returned by the existing article registry. Drafts are excluded by that registry. Article dates are used as `lastModified` values when available. Published translations receive language alternates only when both versions exist.
+The App Router generates `/sitemap.xml` from public pages, events and indexable articles. Published articles are indexable by default. Drafts and articles explicitly marked `robots: noindex` are excluded. The latter can still appear in the public archive. Sitemap language alternates link to existing, indexable translations.
 
-New published article files are included automatically at the next production build. No manual article list is maintained.
+Set `updatedAt` on substantial editorial changes, or record the dated change in `updateHistory` as `YYYY-MM-DD | Summary of changes`. Sitemap `lastmod`, Article JSON-LD and Open Graph use the latest of those dates and the publication date. A review without a material edit and an indexing-only change leave the article's dates intact.
 
-## Immutable article publishing
+## Archive and search
 
-Approved Markdown article bodies remain the source of truth and are not rewritten by this infrastructure. When a file is marked as published in the existing English or Russian article directories, the shared article registry automatically makes it available to the Insights index, sitemap, matching language alternates, language-specific RSS feed, canonical metadata, and server-rendered Article and Breadcrumb JSON-LD. Drafts remain excluded.
+The English and Russian archives show up to 24 article cards per page. Numbered HTML links reach the complete archive. Each numbered page has its own canonical URL and appears in the sitemap. Search and filters load a generated index on demand for the selected language. Only published articles enter the search index. The index includes article text, headings and descriptions and supports filtering by publication year and topic.
+
+The approved Markdown files are the source of truth. The article registry automatically updates the archive, sitemap, language alternates, RSS and structured data on deployment.
 
 ## Metadata and structured data
 
@@ -22,7 +24,7 @@ The canonical site origin is `https://www.axlindholm.nl`. Indexable pages expose
 
 The root layout exposes reusable `WebSite` and `Person` entities. Published article pages expose `Article` and `BreadcrumbList` JSON-LD. The central author entity is Alex Lindholm, Startup Visa & Facilitator Advocate, and links only to the existing public LinkedIn profile.
 
-Article language alternates are generated only for matching published translations. No `x-default` alternate is emitted because the site has a single bilingual article index rather than a default translated article route.
+Article language alternates are generated only for matching published translations. Article alternates only include published counterparts. The archive has separate English and Russian routes.
 
 ## Feeds
 
@@ -35,18 +37,13 @@ Each RSS feed is generated from the existing article registry and excludes draft
 
 ## IndexNow
 
-IndexNow is intentionally manual so URLs are submitted only after a successful production deployment.
-
-1. Create an IndexNow key outside the repository.
-2. Add it to the production environment as `INDEXNOW_KEY`.
-3. Confirm that `https://www.axlindholm.nl/indexnow.txt` returns the key in production.
-4. After a successful deployment, submit only URLs that were created, materially updated, or removed:
+After confirming successful production deployment, submit public URLs changed by the release. Include newly indexable articles and newly created archive pages. Use the existing key served at `https://www.axlindholm.nl/indexnow.txt`:
 
 ```sh
-INDEXNOW_KEY=... npm run indexnow -- https://www.axlindholm.nl/articles/example
+npm run indexnow -- https://www.axlindholm.nl/articles/example https://www.axlindholm.nl/ru/articles/page/2
 ```
 
-The script rejects non-HTTPS URLs, URLs outside `www.axlindholm.nl`, and non-article routes. The key is never stored in the repository. No submission runs during local development or builds.
+The script validates that URLs belong to the public site. The key must be publicly reachable at the listed location so participating search engines can verify ownership. IndexNow submissions run after production verification. Check Google indexing separately in Search Console.
 
 ## Search-engine verification
 
@@ -59,7 +56,7 @@ Add the values in Vercel project settings for the Production environment, then r
 
 ## llms.txt
 
-No `/llms.txt` route is added. The current architecture does not have separate English and Russian index routes or an approved cornerstone-article registry, so adding one would require inventing or duplicating content. Search engines and AI answer engines can use the standard sitemap, feeds, metadata, linked HTML, and structured data.
+No `/llms.txt` route is added. Search engines and AI answer engines can use the standard sitemap, feeds, metadata, linked HTML, and structured data.
 
 ## Post-deployment checks
 
@@ -69,7 +66,7 @@ No `/llms.txt` route is added. The current architecture does not have separate E
 - Validate `WebSite`, `Person`, `Article`, and `BreadcrumbList` JSON-LD.
 - Confirm article titles, descriptions, headings, and body text are present in the initial HTML response.
 - Confirm the canonical host redirects are configured once at the hosting or DNS layer, without redirect chains.
-- Confirm `indexnow.txt` returns the production key before running the manual submission command.
+- Verify the changed URL set against production before submitting it through IndexNow.
 
 Google Search Console is required to verify the domain, submit and monitor the sitemap, inspect Google indexing, and review enhancements. Bing Webmaster Tools is required to verify Bing ownership, submit and monitor the sitemap, inspect Bing indexing, and review IndexNow status. Those external account tasks cannot be completed from the repository alone.
 

@@ -23,7 +23,6 @@ metaDescription: "В венчурном капитале тихо происхо
 openGraphTitle: "Венчурные инвестиции"
 openGraphDescription: "В венчурном капитале тихо происходит нечто большое. Эпоха шестимесячного ожидания встречи с партнёром, инвестиционного комитета и письма «возможно» начинает уходить…"
 status: "published"
-robots: "noindex"
 translatedFrom: "en"
 originalSlug: "2026-05-14-ventures"
 translationKey: "2026-05-14-ventures"

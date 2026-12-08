@@ -27,7 +27,6 @@ metaDescription: "Israel is an experimental, unusual country. In response to the
 openGraphTitle: "Israel is an experimental, unusual country."
 openGraphDescription: "Israel is an experimental, unusual country. In response to the Startup Nation’s economic problems (almost a million people are now unemployed in a country of 8 million), a certain…"
 status: "published"
-robots: "noindex"
 translatedFrom: "ru"
 originalSlug: "2020-07-19-izrail-strana-eksperimentalnaya-osobennaya"
 ---

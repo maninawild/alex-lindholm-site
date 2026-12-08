@@ -1,8 +1,10 @@
 import { publicLocaleRoutes, localizedHref } from "@/lib/i18n";
 import type { MetadataRoute } from "next";
+import { archiveHref } from "@/lib/article-archive-types";
+import { getArchivePageCount } from "@/lib/article-archive";
 import { events } from "@/data/events";
 import { baseUrl, seoPages } from "@/data/seo-pages";
-import { getArticleTranslations, getIndexableArticles } from "@/lib/articles";
+import { articleModifiedDate, getArticleTranslations, getIndexableArticles } from "@/lib/articles";
 import {
   getInsightCategories,
   getInsightTopics,
@@ -58,7 +60,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     return {
       url: `${baseUrl}${article.href}`,
-      lastModified: article.date || article.originalDate,
+      lastModified: articleModifiedDate(article),
       changeFrequency: "monthly",
       priority: 0.7,
       ...(Object.keys(languages).length > 1
@@ -71,5 +73,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     };
   });
 
-  return [...publicPages, ...articles];
+  const locales = ["en", "ru"] as const;
+  const pageCounts = { en: getArchivePageCount("en"), ru: getArchivePageCount("ru") };
+  const archivePages: MetadataRoute.Sitemap = locales.flatMap((locale) =>
+    Array.from({ length: pageCounts[locale] - 1 }, (_, index) => {
+      const page = index + 2;
+      return {
+        url: `${baseUrl}${archiveHref(locale, page)}`,
+        ...(page <= Math.min(pageCounts.en, pageCounts.ru)
+          ? { alternates: { languages: { en: `${baseUrl}${archiveHref("en", page)}`, ru: `${baseUrl}${archiveHref("ru", page)}` } } }
+          : {}),
+      };
+    }),
+  );
+
+  return [...publicPages, ...archivePages, ...articles];
 }

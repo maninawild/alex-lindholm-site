@@ -1,24 +1,29 @@
 import { linkBrandMentions } from "@/lib/brand-links";
 import { translator, type Locale } from "@/lib/i18n";
-import { localizeMetadata } from "@/lib/i18n/metadata";
-import type { Metadata } from "next";
 import { ArticleLibrary } from "@/components/article-library";
 import { Breadcrumbs } from "@/components/insights/breadcrumbs";
 import { InsightsDirectory } from "@/components/insights/directory";
 import { SiteHeader } from "@/components/site-header";
-import { getArticleSummaries } from "@/lib/articles";
+import { ArticleCard } from "@/components/article-card";
+import { getArchiveSummaries } from "@/lib/article-archive";
+import { archiveHref, archivePageSize, articleYear } from "@/lib/article-archive-types";
 import {
   getInsightCategories,
   getInsightTopics,
   getArticlesForTopic,
   insightBreadcrumbJsonLd,
-  validateInsightsAuthorityGraph,
 } from "@/lib/insights";
 
-export function ArticlesContent({locale="en"}:{locale?:Locale}) {
- const t=translator(locale);
-  validateInsightsAuthorityGraph();
-  const articles = getArticleSummaries();
+export function ArticlesContent({ locale = "en", page = 1 }: { locale?: Locale; page?: number }) {
+  const t = translator(locale);
+  const articles = getArchiveSummaries();
+  const localArticles = articles.filter((article) => article.language === locale);
+  const cards = localArticles.slice((page - 1) * archivePageSize, page * archivePageSize);
+  const totalPages = Math.max(1, Math.ceil(localArticles.length / archivePageSize));
+  const tags = [...new Set(articles.flatMap((article) => [article.category, ...article.tags]))]
+    .sort((a, b) => t(a).localeCompare(t(b), locale));
+  const years = [...new Set(articles.map(articleYear).filter(Boolean))].sort().reverse();
+  const pageLabel = locale === "ru" ? "Страницы архива" : "Archive pages";
   const categories = getInsightCategories().map(c=>({...c,articleCount:articles.filter(a=>a.language===locale&&a.category===c.name).length}));
   const topics = getInsightTopics().map(topic=>({...topic,articleCount:getArticlesForTopic(topic.slug,articles).filter(a=>a.language===locale).length}));
 
@@ -45,7 +50,27 @@ export function ArticlesContent({locale="en"}:{locale?:Locale}) {
         </div>
       </section>
       <InsightsDirectory categories={categories} topics={topics} locale={locale} />
-      <ArticleLibrary articles={articles} locale={locale} />
+      <ArticleLibrary locale={locale} tags={tags} years={years}>
+        <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {cards.map((article) => <ArticleCard key={article.slug} article={article} locale={locale} />)}
+        </div>
+        {totalPages > 1 && (
+          <nav aria-label={pageLabel} className="mt-8 flex flex-wrap items-center gap-2">
+            {page > 1 && <a className="px-3 py-2 text-sm text-electric" href={archiveHref(locale, page - 1)} rel="prev">
+              {locale === "ru" ? "Назад" : "Previous"}
+            </a>}
+            {Array.from({ length: totalPages }, (_, index) => {
+              const number = index + 1;
+              return number === page
+                ? <span key={number} aria-current="page" className="rounded border border-ink/15 px-3 py-2 text-sm">{number}</span>
+                : <a key={number} className="px-3 py-2 text-sm text-electric" href={archiveHref(locale, number)}>{number}</a>;
+            })}
+            {page < totalPages && <a className="px-3 py-2 text-sm text-electric" href={archiveHref(locale, page + 1)} rel="next">
+              {locale === "ru" ? "Далее" : "Next"}
+            </a>}
+          </nav>
+        )}
+      </ArticleLibrary>
     </main>
   ));
 }
