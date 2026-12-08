@@ -14,6 +14,16 @@ originalSlug: arife-biotech-immigrant-founders
 metaDescription: "Планируемый раунд инвестиций в биотехнологии и долгосрочная ценность предпринимательства иммигрантов в Европе."
 status: published
 robots: index
+image: /media/articles/photography/arife-biotech-immigrant-founders.webp
+imageType: photo
+imageAlt: Основатели BioNTech Озлем Тюречи и Угур Шахин в мэрии Кёльна в 2021 году.
+imageCaption: Основатели BioNTech Озлем Тюречи и Угур Шахин в мэрии Кёльна в 2021 году.
+imageCredit: © Raimond Spekking / Wikimedia Commons (размер изменён)
+imageSourceUrl: https://commons.wikimedia.org/wiki/File:Empfang_f%C3%BCr_%C3%96zlem_T%C3%BCreci_und_U%C4%9Fur_%C5%9Eahin_im_Rathaus_K%C3%B6ln-5264.jpg
+imageLicense: CC BY-SA 4.0
+imageWidth: 1440
+imageHeight: 810
+imageLicenseUrl: https://creativecommons.org/licenses/by-sa/4.0/
 ---
 
 > Перевод с английского. [Оригинал](/articles/arife-biotech-immigrant-founders).

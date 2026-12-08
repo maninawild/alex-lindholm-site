@@ -9,11 +9,18 @@ tags: [Startups, Fundraising]
 source: Alex Lindholm
 contentSource: original_en
 translationKey: vibe-investing
-image: /media/articles/editorial/vibe-investing.png
-imageType: editorial
 metaDescription: "A satirical look at extrapolation, financial models and misleading metrics in startup due diligence."
 status: published
 robots: index
+image: /media/articles/photography/vibe-investing.webp
+imageType: photo
+imageAlt: Brokers signal to offices from the New York Curb Market, circa 1916.
+imageCaption: Brokers signal to offices from the New York Curb Market, circa 1916.
+imageCredit: Bain News Service / Library of Congress (resized)
+imageSourceUrl: https://commons.wikimedia.org/wiki/File:Curb_market.jpg
+imageLicense: Public domain
+imageWidth: 1440
+imageHeight: 987
 ---
 
 After vibe coding and vibe accounting, I think we're ready for vibe investing.

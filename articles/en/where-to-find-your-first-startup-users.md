@@ -12,6 +12,16 @@ translationKey: where-to-find-your-first-startup-users
 metaDescription: "Communities, launch platforms and directories to find early adopters and test demand before and after launch."
 status: published
 robots: index
+image: /media/articles/photography/where-to-find-your-first-startup-users.webp
+imageType: photo
+imageAlt: A researcher and a participant try a website during a usability session.
+imageCaption: A researcher and a participant try a website during a usability session.
+imageCredit: Samuel Mann (resized)
+imageSourceUrl: https://commons.wikimedia.org/wiki/File:Project_User_Experience_Testing_%289719939867%29.jpg
+imageLicense: CC BY 2.0
+imageWidth: 1440
+imageHeight: 964
+imageLicenseUrl: https://creativecommons.org/licenses/by/2.0/
 ---
 
 Most founders build for 6 months in silence, then launch to an empty room.

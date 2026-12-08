@@ -5,9 +5,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ConsultationTestimonials } from "@/components/consultation-testimonials";
+import { ArticleShare } from "@/components/article-share";
 import { MarkdownContent } from "@/components/markdown-content";
 import { SiteHeader } from "@/components/site-header";
 import {
+  type Article,
   type ArticleSummary,
   articleBreadcrumbJsonLd,
   articleJsonLd,
@@ -84,7 +86,7 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
       publishedTime: article.originalDate || article.date,
       modifiedTime: article.lastReviewed || article.date || article.originalDate,
       authors: [author.name],
-      tags: article.tags,
+      tags: [...new Set([...article.tags, ...(article.hashtags ?? []).map((tag) => tag.slice(1))])],
       locale: article.language === "ru" ? "ru_RU" : "en_US",
       images: [
         {
@@ -131,6 +133,12 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   const originalLanguage = article.translatedFrom || (isTelegramArticle ? "ru" : "en");
   const isTranslation = originalLanguage !== article.language;
   const counterpart = translations[0];
+  const tags = [...new Map(
+    [...article.tags.map(t), ...(article.hashtags ?? [])].map((tag) => [
+      tag.replace(/[^\p{L}\p{N}]/gu, "").toLowerCase(),
+      tag,
+    ]),
+  ).values()];
 
   return linkBrandMentions((
     <main className="bg-bone pt-20 text-ink sm:pt-24">
@@ -177,22 +185,13 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             <span>{ru ? "Русский" : "English"}{isTranslation ? (ru ? " · перевод с английского" : " · translated from Russian") : (ru ? " · оригинал" : " · original")}</span>
             <LanguageSwitcher currentArticle={article} translations={translations} />
           </div>
+          <ArticleShare title={article.title} url={absoluteUrl(article.href)} locale={article.language} />
         </header>
 
         <div className="mx-auto max-w-[52rem] px-5 pb-12 sm:px-8 sm:pb-16">
+          {!isTelegramArticle && !article.coverImage.endsWith(".svg") ? <ArticleCover article={article} /> : null}
           <div className="article-body" id="article-body">
-            <MarkdownContent content={renderedArticleContent} afterLead={!isTelegramArticle ? (
-              <figure className="article-cover">
-                <Image
-                  src={article.coverImage}
-                  alt={article.coverImageAlt}
-                  width={960}
-                  height={540}
-                  sizes="(min-width: 832px) 768px, 100vw"
-                  className="h-auto max-h-[20rem] w-full rounded-md object-contain"
-                />
-              </figure>
-            ) : undefined} />
+            <MarkdownContent content={renderedArticleContent} />
             {isTelegramArticle ? <RelatedImageSection images={articleMedia.images} locale={article.language} /> : null}
           </div>
 
@@ -206,17 +205,24 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                   <span key={topic.slug}> · <Link className="text-electric underline underline-offset-4" href={localizedHref(insightTopicHref(topic), article.language)}>{t(topic.name)}</Link></span>
                 ))}
               </p>
-              <p className="mt-2">{article.tags.map(t).join(" · ")}</p>
+
             </div>
+            {tags.length ? (
+              <section aria-label={ru ? "Темы статьи" : "Article topics"} className="text-sm text-graphite/75">
+                <h2 className="mb-2 font-medium text-ink">{ru ? "Темы статьи" : "Article topics"}</h2>
+                <ul role="list" className="flex flex-wrap gap-2">
+                  {tags.map((tag) => <li key={tag} className="rounded-full border border-ink/10 bg-white px-3 py-1">{tag}</li>)}
+                </ul>
+              </section>
+            ) : null}
             <ArticleUpdateHistory article={article} />
           </footer>
         </div>
       </article>
 
       <section aria-label={ru ? "Об авторе и контакты" : "Author and contact"} className="border-t border-ink/10 bg-white py-8">
-        <div className="mx-auto grid max-w-6xl gap-4 px-5 sm:px-8 md:grid-cols-3 md:items-start">
+        <div className="mx-auto grid max-w-6xl gap-4 px-5 sm:px-8 md:grid-cols-2 md:items-start">
           <AuthorBlock locale={article.language} />
-          <ShareBlock title={article.title} href={article.href} locale={article.language} />
           <CtaBlock locale={article.language} />
         </div>
       </section>
@@ -467,24 +473,39 @@ function ArticleNavigation({
   ));
 }
 
-function ShareBlock({ title, href, locale }: { title: string; href: string; locale: Locale }) {
-  const articleUrl = absoluteUrl(href);
-  const linkedInShare = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(articleUrl)}`;
-  const telegramShare = `https://t.me/share/url?url=${encodeURIComponent(articleUrl)}&text=${encodeURIComponent(title)}`;
+function ArticleCover({ article }: { article: Article }) {
+  const portrait = article.imageWidth && article.imageHeight && article.imageWidth < article.imageHeight;
 
-  return linkBrandMentions((
-    <section className="rounded-md border border-ink/10 bg-white p-5">
-      <p className="text-xs uppercase tracking-[0.16em] text-graphite/52">{locale === "ru" ? "Поделиться" : "Share"}</p>
-      <div className="mt-4 grid gap-2">
-        <a className="rounded-md border border-ink/10 px-4 py-3 text-sm text-graphite/76 transition hover:border-electric" href={linkedInShare} target="_blank" rel="noopener noreferrer">
-          LinkedIn
-        </a>
-        <a className="rounded-md border border-ink/10 px-4 py-3 text-sm text-graphite/76 transition hover:border-electric" href={telegramShare} target="_blank" rel="noopener noreferrer">
-          Telegram
-        </a>
-      </div>
-    </section>
-  ));
+  return (
+    <figure className={portrait ? "mx-auto mb-8 max-w-lg" : "mb-8"}>
+      <Image
+        src={article.coverImage}
+        alt={article.coverImageAlt}
+        width={article.imageWidth ?? 960}
+        height={article.imageHeight ?? 540}
+        sizes={portrait
+          ? "(min-width: 552px) 512px, calc(100vw - 40px)"
+          : "(min-width: 832px) 768px, (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)"}
+        loading="eager"
+        className="block h-auto w-full rounded-md"
+      />
+      {article.imageCaption || article.imageCredit ? (
+        <figcaption className="mt-2 text-sm leading-6 text-graphite/75">
+          {article.imageCaption}
+          {article.imageCredit ? (
+            <span className="block">
+              {article.imageSourceUrl ? (
+                <a className="text-electric underline underline-offset-2" href={article.imageSourceUrl}>{article.imageCredit}</a>
+              ) : article.imageCredit}
+              {article.imageLicense ? (
+                <> · {article.imageLicenseUrl ? <a className="text-electric underline underline-offset-2" href={article.imageLicenseUrl}>{article.imageLicense}</a> : article.imageLicense}</>
+              ) : null}
+            </span>
+          ) : null}
+        </figcaption>
+      ) : null}
+    </figure>
+  );
 }
 
 function AuthorBlock({ locale }: { locale: Locale }) {

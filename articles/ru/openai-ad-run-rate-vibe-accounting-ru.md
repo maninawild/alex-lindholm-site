@@ -14,6 +14,16 @@ originalSlug: openai-ad-run-rate-vibe-accounting
 metaDescription: "Почему пересчёт выручки за один исключительный день на год может искажать представление о регулярной выручке и динамике стартапа."
 status: published
 robots: index
+image: /media/articles/photography/openai-ad-run-rate-vibe-accounting.webp
+imageType: photo
+imageAlt: Сара Фрайар на конференции MoneyConf в Дублине в 2018 году, когда она была финансовым директором Square.
+imageCaption: Сара Фрайар на конференции MoneyConf в Дублине в 2018 году, когда она была финансовым директором Square.
+imageCredit: MoneyConf (размер изменён)
+imageSourceUrl: https://commons.wikimedia.org/wiki/File:Sarah_Friar_MoneyConf_2018.jpg
+imageLicense: CC BY 2.0
+imageWidth: 667
+imageHeight: 1000
+imageLicenseUrl: https://creativecommons.org/licenses/by/2.0/
 ---
 
 > Перевод с английского. [Оригинал](/articles/openai-ad-run-rate-vibe-accounting).

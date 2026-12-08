@@ -14,6 +14,15 @@ originalSlug: vibe-coding-security-tools
 metaDescription: "Инструменты безопасности для разработки с AI, инфраструктуры, учётных данных и навыков агентов."
 status: published
 robots: index
+image: /media/articles/photography/vibe-coding-security-tools.webp
+imageType: photo
+imageAlt: Сотрудники 616-го оперативного центра следят за безопасностью сети ВВС США.
+imageCaption: Сотрудники 616-го оперативного центра следят за безопасностью сети ВВС США.
+imageCredit: Vincent Childress / U.S. Air Force (размер изменён)
+imageSourceUrl: https://commons.wikimedia.org/wiki/File:210303-F-ZY709-1002_616th_Operations_Center.jpg
+imageLicense: Общественное достояние
+imageWidth: 1250
+imageHeight: 1000
 ---
 
 > Перевод с английского. [Оригинал](/articles/vibe-coding-security-tools).

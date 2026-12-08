@@ -11,11 +11,19 @@ contentSource: original_en
 translationKey: ai-thinking-is-a-muscle
 translatedFrom: en
 originalSlug: ai-thinking-is-a-muscle
-image: /media/articles/editorial/ai-thinking-is-a-muscle.png
-imageType: editorial
 metaDescription: "Почему AI должен оттачивать мышление, а не заменять навыки, необходимые основателям."
 status: published
 robots: index
+image: /media/articles/photography/ai-thinking-is-a-muscle.webp
+imageType: photo
+imageAlt: Студенты читают в библиотеке в Гане.
+imageCaption: Студенты читают в библиотеке в Гане.
+imageCredit: Amuzujoe (размер изменён)
+imageSourceUrl: https://commons.wikimedia.org/wiki/File:Strudent_Reading.jpg
+imageLicense: CC BY-SA 4.0
+imageWidth: 1440
+imageHeight: 958
+imageLicenseUrl: https://creativecommons.org/licenses/by-sa/4.0/
 ---
 
 > Перевод с английского. [Оригинал](/articles/ai-thinking-is-a-muscle).

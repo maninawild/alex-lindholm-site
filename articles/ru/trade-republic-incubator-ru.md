@@ -14,6 +14,16 @@ originalSlug: trade-republic-incubator
 metaDescription: "Чему история Trade Republic учит акселераторы в оценке потенциала стартапов на ранней стадии."
 status: published
 robots: index
+image: /media/articles/photography/trade-republic-incubator.webp
+imageType: photo
+imageAlt: Биржевые табло в зале Франкфуртской фондовой биржи.
+imageCaption: Биржевые табло в зале Франкфуртской фондовой биржи.
+imageCredit: Pythagomath (размер изменён)
+imageSourceUrl: https://commons.wikimedia.org/wiki/File:Frankfurt_Stock_Exchange.jpg
+imageLicense: CC BY-SA 4.0
+imageWidth: 1440
+imageHeight: 683
+imageLicenseUrl: https://creativecommons.org/licenses/by-sa/4.0/
 ---
 
 > Перевод с английского. [Оригинал](/articles/trade-republic-incubator).

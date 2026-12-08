@@ -12,6 +12,16 @@ translationKey: arife-biotech-immigrant-founders
 metaDescription: "A proposed biotech funding round and the long-term value of immigrant entrepreneurship in Europe."
 status: published
 robots: index
+image: /media/articles/photography/arife-biotech-immigrant-founders.webp
+imageType: photo
+imageAlt: BioNTech founders Özlem Türeci and Uğur Şahin at Cologne City Hall in 2021.
+imageCaption: BioNTech founders Özlem Türeci and Uğur Şahin at Cologne City Hall in 2021.
+imageCredit: © Raimond Spekking / Wikimedia Commons (resized)
+imageSourceUrl: https://commons.wikimedia.org/wiki/File:Empfang_f%C3%BCr_%C3%96zlem_T%C3%BCreci_und_U%C4%9Fur_%C5%9Eahin_im_Rathaus_K%C3%B6ln-5264.jpg
+imageLicense: CC BY-SA 4.0
+imageWidth: 1440
+imageHeight: 810
+imageLicenseUrl: https://creativecommons.org/licenses/by-sa/4.0/
 ---
 
 A $1 billion seed round. In Germany. To fight cancer.

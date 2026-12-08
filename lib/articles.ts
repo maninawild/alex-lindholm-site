@@ -15,6 +15,13 @@ export type ArticleFrontmatter = {
   image?: string;
   imageAlt?: string;
   imageType?: ArticleImageType;
+  imageCaption?: string;
+  imageCredit?: string;
+  imageSourceUrl?: string;
+  imageLicense?: string;
+  imageLicenseUrl?: string;
+  imageWidth?: string;
+  imageHeight?: string;
   coverImage?: string;
   coverImageAlt?: string;
   featuredImage?: string;
@@ -66,6 +73,14 @@ export type Article = {
   imageType: ArticleImageType;
   coverImage: string;
   coverImageAlt: string;
+  imageCaption?: string;
+  imageCredit?: string;
+  imageSourceUrl?: string;
+  imageLicense?: string;
+  imageLicenseUrl?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  hashtags?: string[];
   featuredImage?: string;
   excerpt: string;
   readingTime: number;
@@ -183,7 +198,7 @@ export function articleJsonLd(article: Article) {
       "@id": canonicalUrl,
     },
     url: canonicalUrl,
-    keywords: article.tags,
+    keywords: [...new Set([...article.tags, ...(article.hashtags ?? []).map((tag) => tag.slice(1))])],
   };
 }
 
@@ -234,6 +249,7 @@ function readArticleFile(directory: string, fileName: string, fallbackLanguage: 
   const raw = fs.readFileSync(filePath, "utf8");
   const { frontmatter, body } = parseFrontmatter(raw);
   const title = frontmatter.title?.trim();
+  const { text, hashtags } = splitClosingHashtags(body);
 
   if (!title) return undefined;
 
@@ -242,7 +258,7 @@ function readArticleFile(directory: string, fileName: string, fallbackLanguage: 
   const id = frontmatter.id || slug;
   const tags = Array.isArray(frontmatter.tags) ? frontmatter.tags : [];
   const category = frontmatter.category || inferCategory(tags);
-  const excerpt = frontmatter.excerpt || frontmatter.metaDescription || createDescription(body);
+  const excerpt = frontmatter.excerpt || frontmatter.metaDescription || createDescription(text);
   const metaDescription = frontmatter.metaDescription || excerpt;
   const status = frontmatter.status === "draft" ? "draft" : "published";
   const robots = frontmatter.robots === "noindex" ? "noindex" : "index";
@@ -283,19 +299,34 @@ function readArticleFile(directory: string, fileName: string, fallbackLanguage: 
     imageType: articleImage.imageType,
     coverImage: articleImage.image,
     coverImageAlt: articleImage.imageAlt,
+    imageCaption: frontmatter.imageCaption,
+    imageCredit: frontmatter.imageCredit,
+    imageSourceUrl: frontmatter.imageSourceUrl,
+    imageLicense: frontmatter.imageLicense,
+    imageLicenseUrl: frontmatter.imageLicenseUrl,
+    imageWidth: Number(frontmatter.imageWidth) || undefined,
+    imageHeight: Number(frontmatter.imageHeight) || undefined,
+    hashtags: hashtags.length ? hashtags : undefined,
     featuredImage: frontmatter.featuredImage,
     excerpt,
-    readingTime: calculateReadingTime(body, language),
+    readingTime: calculateReadingTime(text, language),
     relatedArticles: Array.isArray(frontmatter.relatedArticles) ? frontmatter.relatedArticles : [],
     metaDescription,
     openGraphTitle: frontmatter.openGraphTitle || title,
     openGraphDescription: frontmatter.openGraphDescription || metaDescription,
     status,
     robots,
-    content: body.trim(),
-    body: body.trim(),
+    content: text,
+    body: text,
     href: `/articles/${slug}`,
   } satisfies Article;
+}
+
+function splitClosingHashtags(body: string) {
+  const match = body.trim().match(/(?:^|\n\s*\n)((?:#[\p{L}\p{M}\p{N}_]+\s*)+)$/u);
+  return match
+    ? { text: body.trim().slice(0, match.index).trim(), hashtags: match[1].trim().split(/\s+/) }
+    : { text: body.trim(), hashtags: [] };
 }
 
 function resolveArticleImage({

@@ -14,6 +14,16 @@ originalSlug: where-to-find-your-first-startup-users
 metaDescription: "Сообщества, площадки для запуска и каталоги для поиска первых пользователей и проверки спроса."
 status: published
 robots: index
+image: /media/articles/photography/where-to-find-your-first-startup-users.webp
+imageType: photo
+imageAlt: Исследователь и участник тестируют сайт во время исследования удобства использования.
+imageCaption: Исследователь и участник тестируют сайт во время исследования удобства использования.
+imageCredit: Samuel Mann (размер изменён)
+imageSourceUrl: https://commons.wikimedia.org/wiki/File:Project_User_Experience_Testing_%289719939867%29.jpg
+imageLicense: CC BY 2.0
+imageWidth: 1440
+imageHeight: 964
+imageLicenseUrl: https://creativecommons.org/licenses/by/2.0/
 ---
 
 > Перевод с английского. Оригинал: [Where to find your first startup users](/articles/where-to-find-your-first-startup-users).

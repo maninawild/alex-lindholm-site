@@ -12,6 +12,15 @@ translationKey: vibe-coding-security-tools
 metaDescription: "Security tools for AI-assisted development, infrastructure, credentials and agent skills."
 status: published
 robots: index
+image: /media/articles/photography/vibe-coding-security-tools.webp
+imageType: photo
+imageAlt: Staff at the 616th Operations Center monitor and protect the U.S. Air Force network.
+imageCaption: Staff at the 616th Operations Center monitor and protect the U.S. Air Force network.
+imageCredit: Vincent Childress / U.S. Air Force (resized)
+imageSourceUrl: https://commons.wikimedia.org/wiki/File:210303-F-ZY709-1002_616th_Operations_Center.jpg
+imageLicense: Public domain
+imageWidth: 1250
+imageHeight: 1000
 ---
 
 Vibe coders, who is checking your code before it goes live?
