@@ -12,6 +12,16 @@ translationKey: openai-ad-run-rate-vibe-accounting
 metaDescription: "Why annualising one exceptional sales day can misrepresent recurring revenue and startup traction."
 status: published
 robots: index
+image: /media/articles/photography/openai-ad-run-rate-vibe-accounting.webp
+imageType: photo
+imageAlt: Sarah Friar at MoneyConf in Dublin in 2018, when she was CFO of Square.
+imageCaption: Sarah Friar at MoneyConf in Dublin in 2018, when she was CFO of Square.
+imageCredit: MoneyConf (resized)
+imageSourceUrl: https://commons.wikimedia.org/wiki/File:Sarah_Friar_MoneyConf_2018.jpg
+imageLicense: CC BY 2.0
+imageWidth: 667
+imageHeight: 1000
+imageLicenseUrl: https://creativecommons.org/licenses/by/2.0/
 ---
 
 OpenAI's $3 billion ad "run rate" is one day of revenue multiplied by 365. And the day was Cyber Monday.

@@ -236,12 +236,6 @@ a {
   font-size: 1.1875rem;
   line-height: 1.65;
 }
-.article-reading .article-prose .article-cover {
-  margin: 1.75rem 0;
-}
-.article-reading .article-prose .article-cover img {
-  box-shadow: none;
-}
 .article-reading .article-source .article-prose {
   max-width: none;
   font-size: 0.875rem;

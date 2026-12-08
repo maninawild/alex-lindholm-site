@@ -12,6 +12,16 @@ translationKey: trade-republic-incubator
 metaDescription: "What the Trade Republic story teaches accelerators about recognising early-stage potential."
 status: published
 robots: index
+image: /media/articles/photography/trade-republic-incubator.webp
+imageType: photo
+imageAlt: Market displays inside the Frankfurt Stock Exchange, Germany.
+imageCaption: Market displays inside the Frankfurt Stock Exchange, Germany.
+imageCredit: Pythagomath (resized)
+imageSourceUrl: https://commons.wikimedia.org/wiki/File:Frankfurt_Stock_Exchange.jpg
+imageLicense: CC BY-SA 4.0
+imageWidth: 1440
+imageHeight: 683
+imageLicenseUrl: https://creativecommons.org/licenses/by-sa/4.0/
 ---
 
 Imagine having a €12.5 billion startup in your own incubator and letting it go.

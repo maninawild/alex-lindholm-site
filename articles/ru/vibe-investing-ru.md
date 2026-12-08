@@ -11,11 +11,18 @@ contentSource: original_en
 translationKey: vibe-investing
 translatedFrom: en
 originalSlug: vibe-investing
-image: /media/articles/editorial/vibe-investing.png
-imageType: editorial
 metaDescription: "Сатирический взгляд на экстраполяцию, финансовые модели и обманчивые метрики при оценке стартапов."
 status: published
 robots: index
+image: /media/articles/photography/vibe-investing.webp
+imageType: photo
+imageAlt: Брокеры подают сигналы с уличной торговой площадки в Нью-Йорке, около 1916 года.
+imageCaption: Брокеры подают сигналы с уличной торговой площадки в Нью-Йорке, около 1916 года.
+imageCredit: Bain News Service / Library of Congress (размер изменён)
+imageSourceUrl: https://commons.wikimedia.org/wiki/File:Curb_market.jpg
+imageLicense: Общественное достояние
+imageWidth: 1440
+imageHeight: 987
 ---
 
 > Перевод с английского. [Оригинал](/articles/vibe-investing).

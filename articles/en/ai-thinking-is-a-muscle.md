@@ -9,11 +9,19 @@ tags: [Startups, Human-Centered AI]
 source: Alex Lindholm
 contentSource: original_en
 translationKey: ai-thinking-is-a-muscle
-image: /media/articles/editorial/ai-thinking-is-a-muscle.png
-imageType: editorial
 metaDescription: "Why AI should sharpen human thinking rather than replace the skills founders need."
 status: published
 robots: index
+image: /media/articles/photography/ai-thinking-is-a-muscle.webp
+imageType: photo
+imageAlt: Students reading in a library in Ghana.
+imageCaption: Students reading in a library in Ghana.
+imageCredit: Amuzujoe (resized)
+imageSourceUrl: https://commons.wikimedia.org/wiki/File:Strudent_Reading.jpg
+imageLicense: CC BY-SA 4.0
+imageWidth: 1440
+imageHeight: 958
+imageLicenseUrl: https://creativecommons.org/licenses/by-sa/4.0/
 ---
 
 We don't lift weights because forklifts haven't been invented yet.
