@@ -12,12 +12,13 @@
     "audit:article-metadata": "node scripts/audit-article-metadata.mjs",
     "audit:insights": "node scripts/audit-insights-architecture.mjs",
     "validate:article-images": "node scripts/validate-article-images.mjs",
-    "prebuild": "npm run validate:article-images && npm run validate:publication && npm run validate:brand-links",
+    "prebuild": "npm run test:cost-guard && npm run validate:article-images && npm run validate:publication && npm run validate:brand-links",
     "indexnow": "node scripts/submit-indexnow.mjs",
     "private:access": "node --env-file-if-exists=.env.local scripts/private-access.mjs",
     "lint": "eslint .",
     "validate:publication": "node scripts/validate-publication.cjs",
-    "validate:brand-links": "node --test scripts/brand-links.test.cjs"
+    "validate:brand-links": "node --test scripts/brand-links.test.cjs",
+    "test:cost-guard": "node scripts/assert-static-public-rendering.mjs"
   },
   "dependencies": {
     "@upstash/redis": "^1.38.2",
