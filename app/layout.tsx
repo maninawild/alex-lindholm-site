@@ -1,5 +1,3 @@
-import { getArticleBySlug } from "@/lib/articles";
-import { headers } from "next/headers";
 import { ConversionEvents } from "@/components/conversion-events";
 import type { Metadata } from "next";
 import { Inter, Newsreader } from "next/font/google";
@@ -83,17 +81,18 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function RootLayout({
+const documentLanguageScript = `document.documentElement.lang = location.pathname === "/ru" || location.pathname.startsWith("/ru/") ? "ru" : "en";`;
+
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const requestHeaders = await headers();
-  const pathname = requestHeaders.get("x-site-pathname") || "/";
-  const articleLanguage = pathname.startsWith("/articles/") ? getArticleBySlug(pathname.split("/")[2])?.language : undefined;
-  const locale = articleLanguage ?? (requestHeaders.get("x-site-locale") === "ru" ? "ru" : "en");
   return (
-    <html lang={locale} className={`${inter.variable} ${newsreader.variable}`}>
+    <html lang="en" className={`${inter.variable} ${newsreader.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: documentLanguageScript }} />
+      </head>
       <body>
         <script
           type="application/ld+json"
