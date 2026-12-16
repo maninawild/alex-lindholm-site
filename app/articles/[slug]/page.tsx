@@ -197,7 +197,15 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         <div className="mx-auto max-w-[52rem] px-5 pb-12 sm:px-8 sm:pb-16">
           {!isTelegramArticle && !article.coverImage.endsWith(".svg") ? <ArticleCover article={article} /> : null}
           <div className="article-body" id="article-body">
-            <MarkdownContent content={renderedArticleContent} />
+            <MarkdownContent
+              content={renderedArticleContent}
+              actionHref={
+                article.slug === "startup-visa-netherlands-2026-complete-founder-guide" ||
+                article.slug === "startup-visa-netherlands-2026-complete-founder-guide-ru"
+                  ? localizedHref(consultationUrl, article.language)
+                  : undefined
+              }
+            />
             {isTelegramArticle ? <RelatedImageSection images={articleMedia.images} locale={article.language} /> : null}
           </div>
 

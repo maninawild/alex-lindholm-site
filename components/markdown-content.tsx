@@ -3,18 +3,33 @@ import React from "react";
 
 type MarkdownContentProps = {
   content: string;
+  actionHref?: string;
 };
 
-export function MarkdownContent({ content }: MarkdownContentProps) {
+export function MarkdownContent({ content, actionHref }: MarkdownContentProps) {
   const blocks = content.split(/\n{2,}/).filter((block) => block.trim());
   return linkBrandMentions((
     <div className="article-prose">
-      {blocks.map((block, index) => renderBlock(block.trim(), index))}
+      {blocks.map((block, index) => renderBlock(block.trim(), index, actionHref))}
     </div>
   ));
 }
 
-function renderBlock(block: string, key: number) {
+function renderBlock(block: string, key: number, actionHref?: string) {
+  const action = actionHref ? block.match(/^\[([^\]]+)\]\(([^)]+)\)$/) : null;
+  if (action && action[2] === actionHref) {
+    return (
+      <p key={key}>
+        <a
+          className="inline-flex min-h-11 items-center rounded-md border border-electric/25 px-4 py-2 text-sm font-medium transition hover:border-electric"
+          href={actionHref}
+        >
+          {action[1]}
+        </a>
+      </p>
+    );
+  }
+
   const image = block.match(/^!\[([^\]]*)]\(([^)]+)\)$/);
   if (image) {
     const [, alt, src] = image;
