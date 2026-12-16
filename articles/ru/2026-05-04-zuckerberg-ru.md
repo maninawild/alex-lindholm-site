@@ -11,11 +11,11 @@ source: "Alex Lindholm"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/2026-05-04-zuckerberg.svg"
-imageAlt: "Редакционная иллюстрация на тему человекоориентированного ИИ: Цукерберг"
-imageType: "editorial"
-coverImage: "/media/articles/editorial/2026-05-04-zuckerberg.svg"
-coverImageAlt: "Редакционная иллюстрация на тему человекоориентированного ИИ: Цукерберг"
+image: "/media/articles/photography/commons-58f6d382ca80f9.webp"
+imageAlt: "Здание Chan Zuckerberg Biohub в Сан-Франциско"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-58f6d382ca80f9.webp"
+coverImageAlt: "Здание Chan Zuckerberg Biohub в Сан-Франциско"
 excerpt: "Только что произошло нечто масштабное… как обычно, тихо. @Chan Zuckerberg Initiative вкладывает $500 млн в ИИ и биологию. Это не грант и не побочный эксперимент..."
 readingTime: 2
 relatedArticles: []
@@ -27,6 +27,13 @@ robots: "index"
 translatedFrom: "en"
 originalSlug: "2026-05-04-zuckerberg"
 translationKey: "2026-05-04-zuckerberg"
+imageCaption: "Здание Chan Zuckerberg Biohub в Сан-Франциско."
+imageCredit: "9yz · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:499_Illinois_St.,_San_Francisco_-_Facade_1.jpg"
+imageLicense: "CC BY 4.0"
+imageWidth: "1280"
+imageHeight: "854"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/4.0/"
 ---
 
 Только что произошло нечто масштабное… как обычно, тихо.

@@ -17,6 +17,16 @@ openGraphTitle: "startups statistics"
 openGraphDescription: "For years, the narrative was simple: “If you want to build a generational AI company, move to Silicon Valley.” That narrative is breaking fast. Europe now..."
 relatedArticles: []
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
+image: "/media/articles/photography/commons-4218eae87f0448.webp"
+imageType: "photo"
+imageAlt: "Panorama of Stockholm"
+imageCaption: "Panorama of Stockholm."
+imageCredit: "Acediscovery · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Stockholm-Gamla-Stan-panorama.jpg"
+imageLicense: "CC BY 4.0"
+imageWidth: "1267"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/4.0/"
 ---
 
 For years, the narrative was simple:

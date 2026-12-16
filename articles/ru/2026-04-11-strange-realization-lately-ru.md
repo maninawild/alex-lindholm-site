@@ -11,11 +11,11 @@ source: "Alex Lindholm"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/2026-04-11-strange-realization-lately.svg"
-imageAlt: "Редакционная иллюстрация об ИИ, ориентированном на человека: Недавно пришло странное осознание."
-imageType: "editorial"
-coverImage: "/media/articles/editorial/2026-04-11-strange-realization-lately.svg"
-coverImageAlt: "Редакционная иллюстрация об ИИ, ориентированном на человека: Недавно пришло странное осознание."
+image: "/media/articles/photography/commons-3525dff912ea40.webp"
+imageAlt: "Люди идут по улице со смартфонами"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-3525dff912ea40.webp"
+coverImageAlt: "Люди идут по улице со смартфонами"
 excerpt: "Самое рискованное в ИИ — не галлюцинации. А согласие, к которому вы с ним приходите 😅 Иногда кажется, что мы создали самого вежливого поддакивателя в истории."
 readingTime: 2
 relatedArticles: []
@@ -27,6 +27,13 @@ robots: "index"
 translatedFrom: "en"
 originalSlug: "2026-04-11-strange-realization-lately"
 translationKey: "2026-04-11-strange-realization-lately"
+imageCaption: "Люди идут по улице со смартфонами."
+imageCredit: "Rawpixel Ltd · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:PhonesWhilstWalking.jpg"
+imageLicense: "CC BY 2.0"
+imageWidth: "1280"
+imageHeight: "854"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
 Недавно пришло странное осознание.

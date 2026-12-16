@@ -9,11 +9,18 @@ contentSource: "original_en"
 source: "LinkedIn"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 translationKey: "2026-09-12-what-us-unicorn-founders-studied"
-imageType: "editorial"
-imageAlt: "Bar chart of undergraduate fields studied by U.S. unicorn founders."
-image: "/media/articles/editorial/2026-09-12-unicorn-founders-education.png"
+imageType: "photo"
+imageAlt: "A class at Stanford Graduate School of Business"
+image: "/media/articles/photography/commons-ac2113cb3cac32.webp"
 metaDescription: "Nearly 30% of U.S. unicorn founders studied Computer Science, but 42.7% came from outside STEM."
 relatedArticles: []
+imageCaption: "A class at Stanford Graduate School of Business."
+imageCredit: "Skiracheng · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Lars_Dalgaard_teaching_class_at_Stanford_University,_GSB.JPG"
+imageLicense: "CC BY-SA 3.0"
+imageWidth: "712"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/"
 ---
 
 Almost thirty percent of U.S. unicorn founders studied just one major: Computer Science.
@@ -25,6 +32,8 @@ The top three undergraduate paths:
 - Computer Science at 29 percent.
 - Economics, Business, and Finance at 23.8 percent.
 - Engineering excluding CS at 11.5 percent.
+
+![US unicorn founders’ degrees: computer science 29%, business and economics 23.8%, engineering 11.5%](/media/articles/editorial/2026-09-12-unicorn-founders-education.png)
 
 Combine CS, Engineering, Sciences, and Math, and STEM fields account for 57.3 percent of the total.
 

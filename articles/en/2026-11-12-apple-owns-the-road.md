@@ -9,11 +9,18 @@ contentSource: "original_en"
 source: "Alex Lindholm — Google Docs"
 sourceUrl: "https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit"
 translationKey: "2026-11-12-apple-owns-the-road"
-image: "/media/articles/editorial/2026-11-12-apple-owns-the-road.svg"
-imageAlt: "Minimal editorial illustration of a road through a device ecosystem"
-imageType: "editorial"
+image: "/media/articles/photography/commons-e84a0de3fc70be.webp"
+imageAlt: "Aerial view of Apple Park"
+imageType: "photo"
 metaDescription: "Apple can let others fight over AI models while it controls the device, operating system and interface."
 relatedArticles: []
+imageCaption: "Aerial view of Apple Park."
+imageCredit: "Nils Huenerfuerst · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Apple_Park_aerial_view,_June_2024.jpg"
+imageLicense: "CC0 1.0"
+imageWidth: "1267"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
 Apple may have found the funniest way to win the AI race: by refusing to behave like everyone else.

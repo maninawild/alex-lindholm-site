@@ -11,11 +11,18 @@ originalSlug: "2026-11-15-self-improving-ai-agents"
 translationKey: "2026-11-15-self-improving-ai-agents"
 source: "Alex Lindholm — Google Docs"
 sourceUrl: "https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit"
-image: "/media/articles/editorial/2026-11-15-self-improving-ai-agents.svg"
-imageAlt: "Минималистичная иллюстрация цикла обучения AI"
-imageType: "editorial"
+image: "/media/articles/photography/commons-ac2113cb3cac32.webp"
+imageAlt: "Занятие в бизнес-школе Стэнфорда"
+imageType: "photo"
 metaDescription: "Лекция Stanford связывает ключевые идеи самообучающихся агентов, оценки и обучения на результатах работы."
 relatedArticles: []
+imageCaption: "Занятие в бизнес-школе Стэнфорда."
+imageCredit: "Skiracheng · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Lars_Dalgaard_teaching_class_at_Stanford_University,_GSB.JPG"
+imageLicense: "CC BY-SA 3.0"
+imageWidth: "712"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/"
 ---
 
 > Перевод с английского выполнен с помощью AI и вычитан. [Оригинал на английском](/articles/2026-11-15-self-improving-ai-agents). [Исходный документ автора](https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit).

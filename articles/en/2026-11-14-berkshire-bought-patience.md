@@ -9,11 +9,18 @@ contentSource: "original_en"
 source: "Alex Lindholm — Google Docs"
 sourceUrl: "https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit"
 translationKey: "2026-11-14-berkshire-bought-patience"
-image: "/media/articles/editorial/2026-11-14-berkshire-bought-patience.svg"
-imageAlt: "Minimal editorial illustration of cash reserves and patient capital"
-imageType: "editorial"
+image: "/media/articles/photography/commons-e2bd79df374f2d.webp"
+imageAlt: "Warren Buffett and Charlie Munger at a Berkshire Hathaway meeting"
+imageType: "photo"
 metaDescription: "Berkshire Hathaway's cash pile shows the strategic value of patience when markets reprice."
 relatedArticles: []
+imageCaption: "Warren Buffett and Charlie Munger at a Berkshire Hathaway meeting."
+imageCredit: "TEDizen · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Buffett_%26_Munger.jpg"
+imageLicense: "CC BY 2.0"
+imageWidth: "640"
+imageHeight: "480"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
 Berkshire Hathaway is sitting on $365 billion in cash.

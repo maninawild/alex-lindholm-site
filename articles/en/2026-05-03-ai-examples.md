@@ -17,6 +17,16 @@ openGraphTitle: "AI examples"
 openGraphDescription: "Something funny is happening to corporate language. SEC filings are starting to sound… identical 😅 Just a reminder: SEC is one of the most influential org..."
 relatedArticles: []
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
+image: "/media/articles/photography/commons-fe22a2637df52d.webp"
+imageType: "photo"
+imageAlt: "The US Securities and Exchange Commission headquarters in Washington"
+imageCaption: "The US Securities and Exchange Commission headquarters in Washington."
+imageCredit: "David (Flickr user: dbking) · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Facade_of_the_U.S._Securities_and_Exchange_Commission_headquarters,_Washington,_D.C.jpg"
+imageLicense: "CC BY 2.0"
+imageWidth: "1152"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
 Something funny is happening to corporate language.

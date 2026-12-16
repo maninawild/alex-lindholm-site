@@ -17,6 +17,16 @@ openGraphTitle: "Mark Zuckerberg isn’t just using AI."
 openGraphDescription: "Mark Zuckerberg isn’t just using AI. He’s building an AI agent to help run Meta 😳 And it’s already happening. What it does: – pulls data across a 78,000-p..."
 relatedArticles: []
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
+image: "/media/articles/photography/commons-b77a5b2826ad60.webp"
+imageType: "photo"
+imageAlt: "Mark Zuckerberg in 2019"
+imageCaption: "Mark Zuckerberg in 2019."
+imageCredit: "Anurag R Dubey · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Mark-Zuckerberg-2019.jpg"
+imageLicense: "CC BY-SA 4.0"
+imageWidth: "1280"
+imageHeight: "901"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
 Mark Zuckerberg isn’t just using AI.

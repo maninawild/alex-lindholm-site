@@ -9,11 +9,18 @@ contentSource: "original_en"
 source: "Alex Lindholm — Google Docs"
 sourceUrl: "https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit"
 translationKey: "2026-11-15-self-improving-ai-agents"
-image: "/media/articles/editorial/2026-11-15-self-improving-ai-agents.svg"
-imageAlt: "Minimal editorial illustration of an AI learning loop"
-imageType: "editorial"
+image: "/media/articles/photography/commons-ac2113cb3cac32.webp"
+imageAlt: "A class at Stanford Graduate School of Business"
+imageType: "photo"
 metaDescription: "A Stanford lecture connects the ideas behind self-improving agents, evaluation and learning from execution."
 relatedArticles: []
+imageCaption: "A class at Stanford Graduate School of Business."
+imageCredit: "Skiracheng · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Lars_Dalgaard_teaching_class_at_Stanford_University,_GSB.JPG"
+imageLicense: "CC BY-SA 3.0"
+imageWidth: "712"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/"
 ---
 
 Skip one Netflix episode tonight and watch this instead.

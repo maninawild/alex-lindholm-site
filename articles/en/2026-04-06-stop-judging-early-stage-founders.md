@@ -17,6 +17,16 @@ openGraphTitle: "Stop judging early-stage founders."
 openGraphDescription: "Stop judging early-stage founders. You’re looking at where they are now… not where they’re actually going. Early founders get judged all the time. Usually..."
 relatedArticles: []
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
+image: "/media/articles/photography/commons-0bd58994f6d2ff.webp"
+imageType: "photo"
+imageAlt: "A product demonstration at Startup Weekend in Fredericksburg"
+imageCaption: "A product demonstration at Startup Weekend in Fredericksburg."
+imageCredit: "Germanna CC / Robert A. Martin · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:20151114_GCC_StartUp_Weekend_%2822429687304%29.jpg"
+imageLicense: "CC BY 2.0"
+imageWidth: "1024"
+imageHeight: "544"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
 Stop judging early-stage founders.

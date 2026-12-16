@@ -9,16 +9,25 @@ contentSource: "original_en"
 source: "LinkedIn"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 translationKey: "2026-09-11-anthropic-tam-inflation-and-a-2-trillion-valuation"
-image: "/media/articles/editorial/2026-09-11-anthropic-tam-chart.png"
-imageAlt: "Restrained bar graphic comparing a $2T valuation and $30T TAM."
-imageType: "editorial"
+image: "/media/articles/photography/commons-c485b3cbcf9071.webp"
+imageAlt: "Dario Amodei at the British prime minister's residence in 2023"
+imageType: "photo"
 metaDescription: "Why extreme AI TAM assumptions and a possible $2T Anthropic valuation could create pressure to force automation into the economy."
 relatedArticles: []
+imageCaption: "Dario Amodei at the British prime minister's residence in 2023."
+imageCredit: "UK Prime Minister · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Dario_Amodei_in_2023.jpg"
+imageLicense: "CC BY 2.0"
+imageWidth: "594"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
 In my previous post I wrote about the current TAM inflation around AI. Anthropic is now a very good example of what exactly worries me.
 
 The company reportedly wants to go public at around a $2 trillion valuation and present a potential market above $30 trillion. I think this is already not a healthy way to talk about valuation. It is an attempt to replace the normal logic of market size with the idea that almost every part of the economy can somehow become AI revenue.
+
+![Anthropic’s reported $2 trillion valuation compared with a projected $30 trillion market](/media/articles/editorial/2026-09-11-anthropic-tam-chart.png)
 
 But the bigger problem comes later: a valuation itself will not create the crisis. The pressure to justify it can as we live in capitalism – hello, “uncle” Sam.
 

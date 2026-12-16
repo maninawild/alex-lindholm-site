@@ -11,11 +11,11 @@ source: "Alex Lindholm"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/2026-04-12-steve-jobs-said-something-that-still-feels-uncomfortable.svg"
-imageAlt: "Редакционная иллюстрация на тему «Психология основателя»: Стив Джобс сказал вещь, от которой до сих пор не по себе:"
-imageType: "editorial"
-coverImage: "/media/articles/editorial/2026-04-12-steve-jobs-said-something-that-still-feels-uncomfortable.svg"
-coverImageAlt: "Редакционная иллюстрация на тему «Психология основателя»: Стив Джобс сказал вещь, от которой до сих пор не по себе:"
+image: "/media/articles/photography/commons-4a9e3efb30b740.webp"
+imageAlt: "Стив Джобс показывает iPhone"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-4a9e3efb30b740.webp"
+coverImageAlt: "Стив Джобс показывает iPhone"
 excerpt: "Стив Джобс сказал вещь, от которой до сих пор не по себе: «Вся работа, которую я сделал, устареет через несколько лет». И это слова человека, который сформировал…"
 readingTime: 2
 relatedArticles: []
@@ -27,6 +27,13 @@ robots: "index"
 translatedFrom: "en"
 originalSlug: "2026-04-12-steve-jobs-said-something-that-still-feels-uncomfortable"
 translationKey: "2026-04-12-steve-jobs-said-something-that-still-feels-uncomfortable"
+imageCaption: "Стив Джобс показывает iPhone."
+imageCredit: "President of Russia Press Service / Kremlin.ru · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Steve_Jobs_and_iPhone.jpeg"
+imageLicense: "CC BY 4.0"
+imageWidth: "415"
+imageHeight: "429"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/4.0/"
 ---
 
 Стив Джобс сказал вещь, от которой до сих пор не по себе:

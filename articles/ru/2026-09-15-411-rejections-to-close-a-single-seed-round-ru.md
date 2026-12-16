@@ -9,13 +9,20 @@ contentSource: "original_en"
 translatedFrom: "en"
 originalSlug: "2026-09-15-411-rejections-to-close-a-single-seed-round"
 translationKey: "2026-09-15-411-rejections-to-close-a-single-seed-round"
-imageType: "editorial"
-imageAlt: "Редакционная обложка с числом 411 и словом «отказы»."
-image: "/media/articles/editorial/2026-09-15-411-rejections.png"
+imageType: "photo"
+imageAlt: "Выступление на Startup TNT Pitch Night в Эдмонтоне"
+image: "/media/articles/photography/commons-1775fac0849ccd.webp"
 source: "LinkedIn"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 metaDescription: "Сильный продукт не гарантирует капитал: важны сегментация инвесторов, география, capital efficiency и качество сети."
 relatedArticles: []
+imageCaption: "Выступление на Startup TNT Pitch Night в Эдмонтоне."
+imageCredit: "Mack Male · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Startup_TNT_Pitch_Night_-2_%2849487889468%29.jpg"
+imageLicense: "CC BY-SA 2.0"
+imageWidth: "1280"
+imageHeight: "853"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/"
 ---
 
 > Перевод с английского выполнен с помощью AI. [Оригинал на английском](/articles/2026-09-15-411-rejections-to-close-a-single-seed-round). Если вы заметили неточность в переводе, пожалуйста, свяжитесь с автором.

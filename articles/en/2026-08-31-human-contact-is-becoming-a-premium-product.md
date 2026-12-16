@@ -10,6 +10,16 @@ source: "LinkedIn"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 metaDescription: "As AI makes communication cheaper and more scalable, real human contact, trust and in-person interaction become more valuable."
 relatedArticles: []
+image: "/media/articles/photography/commons-e97ab451035e02.webp"
+imageType: "photo"
+imageAlt: "Participants in a collaborative working session"
+imageCaption: "Participants in a collaborative working session."
+imageCredit: "Leo Jiménez · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Collaborative_work_2.jpg"
+imageLicense: "CC BY 4.0"
+imageWidth: "1280"
+imageHeight: "719"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/4.0/"
 ---
 
 AI will automate a lot. But it will not replace everything obviously.

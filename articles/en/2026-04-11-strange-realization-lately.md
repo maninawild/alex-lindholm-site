@@ -17,6 +17,16 @@ openGraphTitle: "Strange realization lately."
 openGraphDescription: "Strange realization lately. The most risky thing about AI… isn’t hallucination. It’s agreement you make with them 😅 We thought we were building intelligen..."
 relatedArticles: []
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
+image: "/media/articles/photography/commons-3525dff912ea40.webp"
+imageType: "photo"
+imageAlt: "People using smartphones while walking down a street"
+imageCaption: "People using smartphones while walking down a street."
+imageCredit: "Rawpixel Ltd · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:PhonesWhilstWalking.jpg"
+imageLicense: "CC BY 2.0"
+imageWidth: "1280"
+imageHeight: "854"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
 Strange realization lately.

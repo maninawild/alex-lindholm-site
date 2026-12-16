@@ -9,11 +9,18 @@ contentSource: "original_en"
 source: "LinkedIn"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 translationKey: "2026-09-15-microsoft-has-78-copilots"
-image: "/media/articles/editorial/2026-09-15-microsoft-copilot-overload.webp"
-imageAlt: "Satirical Microsoft Copilot naming graphic asking which Copilot are you"
-imageType: "editorial"
+image: "/media/articles/photography/commons-56e9fbb78a3b4b.webp"
+imageAlt: "Satya Nadella speaking at a conference"
+imageType: "photo"
 metaDescription: "When every Microsoft tool becomes Copilot, the brand risks losing the meaning it was supposed to create."
 relatedArticles: []
+imageCaption: "Satya Nadella speaking at a conference."
+imageCredit: "Richard Morgenstein · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Satya_Nadella_Talking.jpg"
+imageLicense: "CC BY-SA 4.0"
+imageWidth: "490"
+imageHeight: "352"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
 Somebody counted every Microsoft product and tool named Copilot.

@@ -17,6 +17,16 @@ openGraphTitle: "Steve Jobs said something that still feels uncomfortable:"
 openGraphDescription: "Steve Jobs said something that still feels uncomfortable: “All the work I’ve done will be obsolete in a few years.” Coming from the person who shaped the P..."
 relatedArticles: []
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
+image: "/media/articles/photography/commons-4a9e3efb30b740.webp"
+imageType: "photo"
+imageAlt: "Steve Jobs presenting the iPhone"
+imageCaption: "Steve Jobs presenting the iPhone."
+imageCredit: "President of Russia Press Service / Kremlin.ru · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Steve_Jobs_and_iPhone.jpeg"
+imageLicense: "CC BY 4.0"
+imageWidth: "415"
+imageHeight: "429"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/4.0/"
 ---
 
 Steve Jobs said something that still feels uncomfortable:

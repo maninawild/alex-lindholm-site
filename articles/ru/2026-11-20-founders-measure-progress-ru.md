@@ -11,11 +11,18 @@ originalSlug: "2026-11-20-founders-measure-progress"
 translationKey: "2026-11-20-founders-measure-progress"
 source: "Alex Lindholm — Google Docs"
 sourceUrl: "https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit"
-image: "/media/articles/editorial/2026-11-20-founders-measure-progress.svg"
-imageAlt: "Отметки прогресса на длинном пути"
-imageType: "editorial"
+image: "/media/articles/photography/commons-1ef550ecbc7a16.webp"
+imageAlt: "Доска с заметками с рабочего семинара"
+imageType: "photo"
 metaDescription: "Основателям полезно сравнивать осязаемый прогресс с точкой старта, а не только с далёкой целью."
 relatedArticles: []
+imageCaption: "Доска с заметками с рабочего семинара."
+imageCredit: "Michael Jahn WMDE · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Notizen_Planung_Workshop_2017.jpg"
+imageLicense: "CC BY-SA 4.0"
+imageWidth: "1267"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
 > Перевод с английского выполнен с помощью AI и вычитан. [Оригинал на английском](/articles/2026-11-20-founders-measure-progress). [Исходный документ автора](https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit).

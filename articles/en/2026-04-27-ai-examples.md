@@ -17,6 +17,16 @@ openGraphTitle: "AI examples"
 openGraphDescription: "They say Europe is behind in the AI race. No biggest models. No loud hype. And then someone builds an AI agent… to call 3,000 pubs and ask the price of a G..."
 relatedArticles: []
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
+image: "/media/articles/photography/commons-e2a4f1bd3ee365.webp"
+imageType: "photo"
+imageAlt: "A pint of Guinness in Dublin"
+imageCaption: "A pint of Guinness in Dublin."
+imageCredit: "Stinglehammer · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:A_pint_of_Guinness_in_Temple_Bar,_Dublin.jpg"
+imageLicense: "CC BY-SA 4.0"
+imageWidth: "534"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
 They say Europe is behind in the AI race.

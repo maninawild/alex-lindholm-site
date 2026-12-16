@@ -10,6 +10,16 @@ source: "LinkedIn"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 metaDescription: "AI implementation specialists may become the next major service category for millions of businesses adopting existing AI tools."
 relatedArticles: []
+image: "/media/articles/photography/commons-53c3febc0b558b.webp"
+imageType: "photo"
+imageAlt: "A team working together"
+imageCaption: "A team working together."
+imageCredit: "Ericjem · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Working_as_a_team.jpg"
+imageLicense: "CC BY-SA 4.0"
+imageWidth: "1280"
+imageHeight: "720"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
 The next major AI job may not have a name yet.

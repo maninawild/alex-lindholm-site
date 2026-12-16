@@ -11,11 +11,11 @@ source: "Alex Lindholm"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/2026-05-13-ai-models.svg"
-imageAlt: "Редакционная иллюстрация на тему человекоцентричного ИИ: Модели ИИ"
-imageType: "editorial"
-coverImage: "/media/articles/editorial/2026-05-13-ai-models.svg"
-coverImageAlt: "Редакционная иллюстрация на тему человекоцентричного ИИ: Модели ИИ"
+image: "/media/articles/photography/commons-c0d62724177dc0.webp"
+imageAlt: "Серверный зал CERN"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-c0d62724177dc0.webp"
+coverImageAlt: "Серверный зал CERN"
 excerpt: "Все говорят о моделях ИИ. Системы ИИ понимают немногие. И именно это различие становится главным. Большинство всё ещё думает, что ИИ = чат-бот. На входе запрос…"
 readingTime: 3
 relatedArticles: []
@@ -27,6 +27,13 @@ robots: "index"
 translatedFrom: "en"
 originalSlug: "2026-05-13-ai-models"
 translationKey: "2026-05-13-ai-models"
+imageCaption: "Серверный зал CERN."
+imageCredit: "Hugovanmeijeren · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Cern_datacenter.jpg"
+imageLicense: "CC BY-SA 3.0"
+imageWidth: "1280"
+imageHeight: "853"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/"
 ---
 
 Все говорят о моделях ИИ.

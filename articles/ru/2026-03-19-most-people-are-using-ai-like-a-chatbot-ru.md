@@ -11,11 +11,11 @@ source: "Alex Lindholm"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/2026-03-19-most-people-are-using-ai-like-a-chatbot.svg"
-imageAlt: "Редакционная иллюстрация об ИИ, ориентированном на человека: Большинство используют ИИ как чат-бота."
-imageType: "editorial"
-coverImage: "/media/articles/editorial/2026-03-19-most-people-are-using-ai-like-a-chatbot.svg"
-coverImageAlt: "Редакционная иллюстрация об ИИ, ориентированном на человека: Большинство используют ИИ как чат-бота."
+image: "/media/articles/photography/commons-859471a458a65d.webp"
+imageAlt: "Код на экране ноутбука"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-859471a458a65d.webp"
+coverImageAlt: "Код на экране ноутбука"
 excerpt: "Большинство используют ИИ как чат-бота. Это около 1% его реальной ценности. Настоящая отдача появляется, когда он становится партнёром по мышлению для бизнеса."
 readingTime: 2
 relatedArticles: []
@@ -26,6 +26,13 @@ status: "published"
 translatedFrom: "en"
 originalSlug: "2026-03-19-most-people-are-using-ai-like-a-chatbot"
 translationKey: "2026-03-19-most-people-are-using-ai-like-a-chatbot"
+imageCaption: "Код на экране ноутбука."
+imageCredit: "Negative Space · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Laptop_Programmcode.jpg"
+imageLicense: "CC0 1.0"
+imageWidth: "1280"
+imageHeight: "853"
+imageLicenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
 Большинство используют ИИ как чат-бота.

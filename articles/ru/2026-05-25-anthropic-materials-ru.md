@@ -11,11 +11,11 @@ source: "Alex Lindholm"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/2026-05-25-anthropic-materials.svg"
-imageAlt: "Редакционная иллюстрация к статье «Материалы Anthropic»"
-imageType: "editorial"
-coverImage: "/media/articles/editorial/2026-05-25-anthropic-materials.svg"
-coverImageAlt: "Редакционная иллюстрация к статье «Материалы Anthropic»"
+image: "/media/articles/photography/commons-011ef4188fbc0b.webp"
+imageAlt: "Библиотека юридической литературы"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-011ef4188fbc0b.webp"
+coverImageAlt: "Библиотека юридической литературы"
 excerpt: "Claude for Legal показывает, как ИИ становится первым операционным слоем профессиональных услуг и снижает порог доступа для стартапов."
 readingTime: 2
 relatedArticles: []
@@ -27,6 +27,13 @@ robots: "index"
 translatedFrom: "en"
 originalSlug: "2026-05-25-anthropic-materials"
 translationKey: "2026-05-25-anthropic-materials"
+imageCaption: "Библиотека юридической литературы."
+imageCredit: "Saada.abdool · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Law_library.jpg"
+imageLicense: "CC BY-SA 4.0"
+imageWidth: "1267"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
 Важное обновление Anthropic, которое наверняка понравится фаундерам ранних стартапов 👀

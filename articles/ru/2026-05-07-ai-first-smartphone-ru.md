@@ -11,11 +11,11 @@ source: "Alex Lindholm"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/2026-05-07-ai-first-smartphone.svg"
-imageAlt: "Редакционная иллюстрация на тему «Человекоцентричный ИИ»: Смартфон, в центре которого ИИ"
-imageType: "editorial"
-coverImage: "/media/articles/editorial/2026-05-07-ai-first-smartphone.svg"
-coverImageAlt: "Редакционная иллюстрация на тему «Человекоцентричный ИИ»: Смартфон, в центре которого ИИ"
+image: "/media/articles/photography/commons-b73f2b4cb75347.webp"
+imageAlt: "Смартфоны Google Pixel и Pixel XL"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-b73f2b4cb75347.webp"
+coverImageAlt: "Смартфоны Google Pixel и Pixel XL"
 excerpt: "Убийца iPhone… или просто очень дорогой эксперимент? По сообщениям, OpenAI работает над телефоном, в центре которого ИИ 😳"
 readingTime: 3
 relatedArticles: []
@@ -27,6 +27,13 @@ robots: "index"
 translatedFrom: "en"
 originalSlug: "2026-05-07-ai-first-smartphone"
 translationKey: "2026-05-07-ai-first-smartphone"
+imageCaption: "Смартфоны Google Pixel и Pixel XL."
+imageCredit: "Maurizio Pesce · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Google_Pixel_and_Pixel_XL_smartphones_%2830155266465%29.jpg"
+imageLicense: "CC BY 2.0"
+imageWidth: "1280"
+imageHeight: "719"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
 Это убийца iPhone… или просто очень дорогой эксперимент?

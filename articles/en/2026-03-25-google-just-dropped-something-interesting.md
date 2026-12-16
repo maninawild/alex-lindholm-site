@@ -14,6 +14,16 @@ openGraphTitle: "Google just dropped something interesting."
 openGraphDescription: "Google just dropped something interesting. Not another “generate a UI from a prompt” tool. Something closer to a design teammate. They call it Stitch 🔥 Un..."
 relatedArticles: []
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
+image: "/media/articles/photography/commons-e1c8cbe4d0d4f9.webp"
+imageType: "photo"
+imageAlt: "Sundar Pichai at Google I/O in 2014"
+imageCaption: "Sundar Pichai at Google I/O in 2014."
+imageCredit: "Maurizio Pesce · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Sundar_Pichai,_on_stage_at_Google%27s_2014_Google_I-O_Conference_%2814867768277%29.jpg"
+imageLicense: "CC BY 2.0"
+imageWidth: "1280"
+imageHeight: "857"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
 Google just dropped something interesting.

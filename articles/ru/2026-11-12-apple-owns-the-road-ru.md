@@ -11,11 +11,18 @@ originalSlug: "2026-11-12-apple-owns-the-road"
 translationKey: "2026-11-12-apple-owns-the-road"
 source: "Alex Lindholm — Google Docs"
 sourceUrl: "https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit"
-image: "/media/articles/editorial/2026-11-12-apple-owns-the-road.svg"
-imageAlt: "Минималистичная дорога внутри экосистемы устройств"
-imageType: "editorial"
+image: "/media/articles/photography/commons-e84a0de3fc70be.webp"
+imageAlt: "Кампус Apple Park с воздуха"
+imageType: "photo"
 metaDescription: "Apple может позволить другим бороться за лучшие AI-модели, пока сама контролирует устройство, ОС и интерфейс."
 relatedArticles: []
+imageCaption: "Кампус Apple Park с воздуха."
+imageCredit: "Nils Huenerfuerst · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Apple_Park_aerial_view,_June_2024.jpg"
+imageLicense: "CC0 1.0"
+imageWidth: "1267"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
 > Перевод с английского выполнен с помощью AI и вычитан. [Оригинал на английском](/articles/2026-11-12-apple-owns-the-road). [Исходный документ автора](https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit).

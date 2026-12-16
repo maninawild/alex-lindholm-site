@@ -11,11 +11,11 @@ source: "Alex Lindholm"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/2026-05-05-anthropic.svg"
-imageAlt: "Редакционная иллюстрация к статье «Anthropic»"
-imageType: "editorial"
-coverImage: "/media/articles/editorial/2026-05-05-anthropic.svg"
-coverImageAlt: "Редакционная иллюстрация к статье «Anthropic»"
+image: "/media/articles/photography/commons-c485b3cbcf9071.webp"
+imageAlt: "Дарио Амодеи в резиденции британского премьера, 2023"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-c485b3cbcf9071.webp"
+coverImageAlt: "Дарио Амодеи в резиденции британского премьера, 2023"
 excerpt: "Как использовать Claude в качестве партнёра по мышлению, а не просто чатбота: материал от команды, которая его создала."
 readingTime: 1
 relatedArticles: []
@@ -26,6 +26,13 @@ status: "published"
 translatedFrom: "en"
 originalSlug: "2026-05-05-anthropic"
 translationKey: "2026-05-05-anthropic"
+imageCaption: "Дарио Амодеи в резиденции британского премьера, 2023."
+imageCredit: "UK Prime Minister · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Dario_Amodei_in_2023.jpg"
+imageLicense: "CC BY 2.0"
+imageWidth: "594"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
 На это стоит потратить 15 минут.

@@ -13,6 +13,16 @@ source: "LinkedIn"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 metaDescription: "Claude Commerce Agents показывают стратегию владения интеллектом поверх существующей инфраструктуры ритейлеров."
 relatedArticles: []
+image: "/media/articles/photography/commons-e06fcdff29bd13.webp"
+imageType: "photo"
+imageAlt: "Бесконтактная оплата через терминал"
+imageCaption: "Бесконтактная оплата через терминал."
+imageCredit: "SirRuddy · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Contactless-payment.jpg"
+imageLicense: "CC BY-SA 4.0"
+imageWidth: "1267"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
 > Перевод с английского выполнен с помощью AI. [Оригинал на английском](/articles/2026-09-13-claude-commerce-agents-as-the-reasoning-layer). Если вы заметили неточность в переводе, пожалуйста, свяжитесь с автором.

@@ -9,11 +9,18 @@ contentSource: "original_en"
 source: "Alex Lindholm — Google Docs"
 sourceUrl: "https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit"
 translationKey: "2026-11-20-founders-measure-progress"
-image: "/media/articles/editorial/2026-11-20-founders-measure-progress.svg"
-imageAlt: "Minimal editorial illustration of progress marked along a long path"
-imageType: "editorial"
+image: "/media/articles/photography/commons-1ef550ecbc7a16.webp"
+imageAlt: "A whiteboard with notes from a workshop"
+imageType: "photo"
 metaDescription: "A reminder for founders to measure tangible progress against their starting point, not only the final destination."
 relatedArticles: []
+imageCaption: "A whiteboard with notes from a workshop."
+imageCredit: "Michael Jahn WMDE · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Notizen_Planung_Workshop_2017.jpg"
+imageLicense: "CC BY-SA 4.0"
+imageWidth: "1267"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
 “I haven’t made it yet.”

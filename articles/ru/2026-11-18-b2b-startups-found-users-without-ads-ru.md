@@ -11,11 +11,18 @@ originalSlug: "2026-11-18-b2b-startups-found-users-without-ads"
 translationKey: "2026-11-18-b2b-startups-found-users-without-ads"
 source: "Alex Lindholm — Google Docs"
 sourceUrl: "https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit"
-image: "/media/articles/editorial/2026-11-18-b2b-startups-found-users-without-ads.svg"
-imageAlt: "Рост стартапа через каналы сообщества"
-imageType: "editorial"
+image: "/media/articles/photography/commons-ad8c56571a4456.webp"
+imageAlt: "Доклад о проектах на GitHub на фестивале свободного ПО"
+imageType: "photo"
 metaDescription: "Supabase, Cal.com и Daytona получили раннюю тягу, запускаясь там, где уже собирались их пользователи."
 relatedArticles: []
+imageCaption: "Доклад о проектах на GitHub на фестивале свободного ПО."
+imageCredit: "Mind Booster Noori · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:MVP_on_github_presentation_at_Festa_do_Software_Livre_2026.jpg"
+imageLicense: "CC0 1.0"
+imageWidth: "1267"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
 > Перевод с английского выполнен с помощью AI и вычитан. [Оригинал на английском](/articles/2026-11-18-b2b-startups-found-users-without-ads). [Исходный документ автора](https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit).

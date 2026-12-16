@@ -11,11 +11,11 @@ source: "Alex Lindholm"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/2026-03-29-this-might-be-one-of-the-most-important-ai-shifts-this-year.svg"
-imageAlt: "Редакционная иллюстрация на тему человекоцентричного ИИ: Возможно, это один из важнейших сдвигов в ИИ за этот год."
-imageType: "editorial"
-coverImage: "/media/articles/editorial/2026-03-29-this-might-be-one-of-the-most-important-ai-shifts-this-year.svg"
-coverImageAlt: "Редакционная иллюстрация на тему человекоцентричного ИИ: Возможно, это один из важнейших сдвигов в ИИ за этот год."
+image: "/media/articles/photography/commons-826fc4998c2dad.webp"
+imageAlt: "Модули памяти для ноутбуков и настольных ПК"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-826fc4998c2dad.webp"
+coverImageAlt: "Модули памяти для ноутбуков и настольных ПК"
 excerpt: "Возможно, это один из важнейших сдвигов в ИИ за этот год. И почти никто об этом не говорит. Google только что выпустил TurboQuant. Он меняет то, как ИИ…"
 readingTime: 2
 relatedArticles: []
@@ -27,6 +27,13 @@ robots: "index"
 translatedFrom: "en"
 originalSlug: "2026-03-29-this-might-be-one-of-the-most-important-ai-shifts-this-year"
 translationKey: "2026-03-29-this-might-be-one-of-the-most-important-ai-shifts-this-year"
+imageCaption: "Модули памяти для ноутбуков и настольных ПК."
+imageCredit: "Wilbysuffolk · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Pile_of_Laptop_%26_Desktop_RAM_Memory_Modules.jpg"
+imageLicense: "CC BY-SA 4.0"
+imageWidth: "1280"
+imageHeight: "889"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
 Возможно, это один из важнейших сдвигов в ИИ за этот год.

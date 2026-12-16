@@ -15,6 +15,16 @@ openGraphTitle: "AI just quietly entered one of the oldest industries on Earth."
 openGraphDescription: "AI just quietly entered one of the oldest industries on Earth. Farming. A New Zealand startup, Halter, is now valued at ~$2B… for putting AI collars on cow..."
 relatedArticles: []
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
+image: "/media/articles/photography/commons-d95ac1b7d18a7d.webp"
+imageType: "photo"
+imageAlt: "A cow wearing a Halter collar"
+imageCaption: "A cow wearing a Halter collar."
+imageCredit: "Halter · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Cow_with_Halter_Collar.jpg"
+imageLicense: "CC BY 4.0"
+imageWidth: "1280"
+imageHeight: "853"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/4.0/"
 ---
 
 AI just quietly entered one of the oldest industries on Earth.

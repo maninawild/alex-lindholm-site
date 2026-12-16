@@ -17,6 +17,16 @@ openGraphTitle: "If I had to start again from Day 1 as a founder…"
 openGraphDescription: "If I had to start again from Day 1 as a founder… I wouldn’t open Figma. I wouldn’t write code. I wouldn’t think about fundraising. I’d start somewhere much..."
 relatedArticles: []
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
+image: "/media/articles/photography/commons-1775fac0849ccd.webp"
+imageType: "photo"
+imageAlt: "A speaker at Startup TNT Pitch Night in Edmonton"
+imageCaption: "A speaker at Startup TNT Pitch Night in Edmonton."
+imageCredit: "Mack Male · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Startup_TNT_Pitch_Night_-2_%2849487889468%29.jpg"
+imageLicense: "CC BY-SA 2.0"
+imageWidth: "1280"
+imageHeight: "853"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/"
 ---
 
 If I had to start again from Day 1 as a founder…

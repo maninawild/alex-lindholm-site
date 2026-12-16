@@ -10,6 +10,16 @@ source: "LinkedIn"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 metaDescription: "A practical low-cost stack for taking a startup idea from blank page to a working MVP in two weeks."
 relatedArticles: []
+image: "/media/articles/photography/commons-46d58e287f184e.webp"
+imageType: "photo"
+imageAlt: "HackUTD VIII participants presenting a project"
+imageCaption: "HackUTD VIII participants presenting a project."
+imageCredit: "PascalCase-abrupt-kebab · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:HackUTD_VIII_Participants_Presenting_a_Project.jpg"
+imageLicense: "CC BY-SA 4.0"
+imageWidth: "1280"
+imageHeight: "853"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
 You can go from a blank idea to a working MVP in 14 days for roughly $101 in the first month.

@@ -17,6 +17,16 @@ openGraphTitle: "AI-first smartphone"
 openGraphDescription: "Is this an iPhone killer… or just a very expensive experiment? OpenAI is reportedly working on an AI-first phone 😳 Not just Twitter noise. There are real..."
 relatedArticles: []
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
+image: "/media/articles/photography/commons-b73f2b4cb75347.webp"
+imageType: "photo"
+imageAlt: "Google Pixel and Pixel XL smartphones"
+imageCaption: "Google Pixel and Pixel XL smartphones."
+imageCredit: "Maurizio Pesce · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Google_Pixel_and_Pixel_XL_smartphones_%2830155266465%29.jpg"
+imageLicense: "CC BY 2.0"
+imageWidth: "1280"
+imageHeight: "719"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
 Is this an iPhone killer… or just a very expensive experiment?

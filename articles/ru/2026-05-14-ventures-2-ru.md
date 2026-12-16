@@ -11,11 +11,11 @@ source: "Alex Lindholm"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/2026-05-14-ventures-2.svg"
-imageAlt: "Редакционная иллюстрация на тему «Человекоцентричный ИИ»: Венчурные проекты"
-imageType: "editorial"
-coverImage: "/media/articles/editorial/2026-05-14-ventures-2.svg"
-coverImageAlt: "Редакционная иллюстрация на тему «Человекоцентричный ИИ»: Венчурные проекты"
+image: "/media/articles/photography/commons-0c6895893c91ad.webp"
+imageAlt: "Студенты на соревновании по программированию"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-0c6895893c91ad.webp"
+coverImageAlt: "Студенты на соревновании по программированию"
 excerpt: "Большинство по-прежнему думает, что изучать ИИ — значит купить очередной курс за $500, смотреть случайные уроки в 2 часа ночи и собирать бесполезные сертификаты…"
 readingTime: 11
 relatedArticles: []
@@ -27,6 +27,13 @@ robots: "index"
 translatedFrom: "en"
 originalSlug: "2026-05-14-ventures-2"
 translationKey: "2026-05-14-ventures-2"
+imageCaption: "Студенты на соревновании по программированию."
+imageCredit: "Kazi Rifat Morshed · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Students_of_CSE_participating_a_programming_contest_arranged_by_CLUSTER_PhotoKaziRIfat230220.jpg"
+imageLicense: "CC BY-SA 4.0"
+imageWidth: "1267"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
 Большинство по-прежнему думает, что изучать ИИ — значит:

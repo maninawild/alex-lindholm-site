@@ -9,11 +9,18 @@ contentSource: "original_en"
 source: "Alex Lindholm — Google Docs"
 sourceUrl: "https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit"
 translationKey: "2026-11-17-natwest-return-to-office"
-image: "/media/articles/editorial/2026-11-17-natwest-return-to-office.svg"
-imageAlt: "Minimal editorial illustration of people reconnecting around a shared work table"
-imageType: "editorial"
+image: "/media/articles/photography/commons-d328e486dba42a.webp"
+imageAlt: "NatWest's London headquarters"
+imageType: "photo"
 metaDescription: "Return-to-office policies reflect concerns about speed, context, junior learning and company culture."
 relatedArticles: []
+imageCaption: "NatWest's London headquarters."
+imageCredit: "Emily Alexandra · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Natwest_London_Headquarters.jpg"
+imageLicense: "CC0 1.0"
+imageWidth: "1280"
+imageHeight: "853"
+imageLicenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
 Starting next February, 13,000 NatWest employees are facing a mandatory shift from just two office days a month to two days every single week. Unsurprisingly, the union is pushing back.

@@ -11,11 +11,11 @@ source: "Alex Lindholm"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/2026-03-23-using-ai-prompts.svg"
-imageAlt: "Редакционная иллюстрация на тему «Человекоцентричный ИИ»: Как использовать запросы к ИИ"
-imageType: "editorial"
-coverImage: "/media/articles/editorial/2026-03-23-using-ai-prompts.svg"
-coverImageAlt: "Редакционная иллюстрация на тему «Человекоцентричный ИИ»: Как использовать запросы к ИИ"
+image: "/media/articles/photography/commons-04e023ada8a0e9.webp"
+imageAlt: "Разработчик за отладкой кода"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-04e023ada8a0e9.webp"
+coverImageAlt: "Разработчик за отладкой кода"
 excerpt: "Большинство используют ИИ как чат-бота. Это примерно 1% его реальной ценности. Настоящая польза появляется, когда ИИ становится партнёром по мышлению для вашего бизнеса."
 readingTime: 2
 relatedArticles: []
@@ -27,6 +27,13 @@ robots: "index"
 translatedFrom: "en"
 originalSlug: "2026-03-23-using-ai-prompts"
 translationKey: "2026-03-23-using-ai-prompts"
+imageCaption: "Разработчик за отладкой кода."
+imageCredit: "Kokul Jose · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Debugging_my_code.jpg"
+imageLicense: "CC BY-SA 4.0"
+imageWidth: "1267"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
 Большинство используют ИИ как чат-бота. Это примерно 1% его реальной ценности.

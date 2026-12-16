@@ -11,11 +11,11 @@ source: "Alex Lindholm"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/2026-03-31-something-interesting-is-happening-around-the-hague-and-south-holland.svg"
-imageAlt: "Редакционная иллюстрация на тему человекоцентричного ИИ: В Гааге и Южной Голландии происходит кое-что интересное."
-imageType: "editorial"
-coverImage: "/media/articles/editorial/2026-03-31-something-interesting-is-happening-around-the-hague-and-south-holland.svg"
-coverImageAlt: "Редакционная иллюстрация на тему человекоцентричного ИИ: В Гааге и Южной Голландии происходит кое-что интересное."
+image: "/media/articles/photography/commons-cbb468de63b675.webp"
+imageAlt: "Центральный вокзал Гааги"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-cbb468de63b675.webp"
+coverImageAlt: "Центральный вокзал Гааги"
 excerpt: "В Гааге и Южной Голландии происходит кое-что интересное. И одновременно чего-то явно не хватает. У нас сильные университеты. Серьёзные технологические направления…"
 readingTime: 2
 relatedArticles: []
@@ -27,6 +27,13 @@ robots: "index"
 translatedFrom: "en"
 originalSlug: "2026-03-31-something-interesting-is-happening-around-the-hague-and-south-holland"
 translationKey: "2026-03-31-something-interesting-is-happening-around-the-hague-and-south-holland"
+imageCaption: "Центральный вокзал Гааги."
+imageCredit: "Vincent van Zeijst · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Netherlands,_The_Hague_%28Den_Haag%29,_Central_Station_01.jpg"
+imageLicense: "CC BY-SA 3.0"
+imageWidth: "1280"
+imageHeight: "918"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/"
 ---
 
 В Гааге и Южной Голландии происходит кое-что интересное.

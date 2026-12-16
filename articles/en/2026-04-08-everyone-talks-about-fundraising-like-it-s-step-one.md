@@ -17,6 +17,16 @@ openGraphTitle: "Everyone talks about fundraising like it’s step one."
 openGraphDescription: "Everyone talks about fundraising like it’s step one. Like you need permission before you can build something real. But take a look here please: – Zoho → $1..."
 relatedArticles: []
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
+image: "/media/articles/photography/commons-46d58e287f184e.webp"
+imageType: "photo"
+imageAlt: "HackUTD VIII participants presenting a project"
+imageCaption: "HackUTD VIII participants presenting a project."
+imageCredit: "PascalCase-abrupt-kebab · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:HackUTD_VIII_Participants_Presenting_a_Project.jpg"
+imageLicense: "CC BY-SA 4.0"
+imageWidth: "1280"
+imageHeight: "853"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
 Everyone talks about fundraising like it’s step one.

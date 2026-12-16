@@ -9,11 +9,18 @@ contentSource: "original_en"
 source: "LinkedIn"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 translationKey: "2026-09-15-411-rejections-to-close-a-single-seed-round"
-imageType: "editorial"
-imageAlt: "Editorial cover with the number 411 and the word rejections."
-image: "/media/articles/editorial/2026-09-15-411-rejections.png"
+imageType: "photo"
+imageAlt: "A speaker at Startup TNT Pitch Night in Edmonton"
+image: "/media/articles/photography/commons-1775fac0849ccd.webp"
 metaDescription: "A strong product does not guarantee capital: investor segmentation, geography, capital efficiency and network quality matter."
 relatedArticles: []
+imageCaption: "A speaker at Startup TNT Pitch Night in Edmonton."
+imageCredit: "Mack Male · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Startup_TNT_Pitch_Night_-2_%2849487889468%29.jpg"
+imageLicense: "CC BY-SA 2.0"
+imageWidth: "1280"
+imageHeight: "853"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/"
 ---
 
 411 rejections to close a single seed round.

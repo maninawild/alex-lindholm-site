@@ -9,11 +9,18 @@ contentSource: "original_en"
 source: "LinkedIn"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 translationKey: "2026-09-10-we-may-be-teaching-ourselves-to-become-less-human"
-image: "/media/articles/editorial/2026-09-10-human-ai-verification.webp"
-imageAlt: "Illustration questioning whether increasingly human-like AI changes how we perceive human behavior"
-imageType: "editorial"
+image: "/media/articles/photography/commons-3525dff912ea40.webp"
+imageAlt: "People using smartphones while walking down a street"
+imageType: "photo"
 metaDescription: "As AI becomes more human-like, it may also change what we consider normal human behavior and how we treat one another."
 relatedArticles: []
+imageCaption: "People using smartphones while walking down a street."
+imageCredit: "Rawpixel Ltd · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:PhonesWhilstWalking.jpg"
+imageLicense: "CC BY 2.0"
+imageWidth: "1280"
+imageHeight: "854"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
 We may be teaching ourselves to become less human.

@@ -11,11 +11,11 @@ source: "Alex Lindholm"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/2026-04-01-mark-zuckerberg-isn-t-just-using-ai.svg"
-imageAlt: "Редакционная иллюстрация на тему человекоориентированного ИИ: Марк Цукерберг не просто пользуется ИИ."
-imageType: "editorial"
-coverImage: "/media/articles/editorial/2026-04-01-mark-zuckerberg-isn-t-just-using-ai.svg"
-coverImageAlt: "Редакционная иллюстрация на тему человекоориентированного ИИ: Марк Цукерберг не просто пользуется ИИ."
+image: "/media/articles/photography/commons-b77a5b2826ad60.webp"
+imageAlt: "Марк Цукерберг, 2019"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-b77a5b2826ad60.webp"
+coverImageAlt: "Марк Цукерберг, 2019"
 excerpt: "Марк Цукерберг не просто пользуется ИИ. Он создаёт ИИ-агента, который поможет управлять Meta 😳 И это уже происходит. Агент собирает данные в организации из 78 000 человек..."
 readingTime: 1
 relatedArticles: []
@@ -26,6 +26,13 @@ status: "published"
 translatedFrom: "en"
 originalSlug: "2026-04-01-mark-zuckerberg-isn-t-just-using-ai"
 translationKey: "2026-04-01-mark-zuckerberg-isn-t-just-using-ai"
+imageCaption: "Марк Цукерберг, 2019."
+imageCredit: "Anurag R Dubey · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Mark-Zuckerberg-2019.jpg"
+imageLicense: "CC BY-SA 4.0"
+imageWidth: "1280"
+imageHeight: "901"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
 Марк Цукерберг не просто пользуется ИИ.

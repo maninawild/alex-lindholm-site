@@ -11,11 +11,18 @@ originalSlug: "2026-09-11-anthropic-tam-inflation-and-a-2-trillion-valuation"
 translationKey: "2026-09-11-anthropic-tam-inflation-and-a-2-trillion-valuation"
 source: "LinkedIn"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
-image: "/media/articles/editorial/2026-09-11-anthropic-tam-chart.png"
-imageAlt: "Сдержанная диаграмма оценки $2 трлн и TAM $30 трлн."
-imageType: "editorial"
+image: "/media/articles/photography/commons-c485b3cbcf9071.webp"
+imageAlt: "Дарио Амодеи в резиденции британского премьера, 2023"
+imageType: "photo"
 metaDescription: "Почему экстремальные оценки TAM в AI и возможная оценка Anthropic в $2 трлн могут создать давление на экономику."
 relatedArticles: []
+imageCaption: "Дарио Амодеи в резиденции британского премьера, 2023."
+imageCredit: "UK Prime Minister · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Dario_Amodei_in_2023.jpg"
+imageLicense: "CC BY 2.0"
+imageWidth: "594"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
 > Перевод с английского выполнен с помощью AI. [Оригинал на английском](/articles/2026-09-11-anthropic-tam-inflation-and-a-2-trillion-valuation). Если вы заметили неточность в переводе, пожалуйста, свяжитесь с автором.
@@ -23,6 +30,8 @@ relatedArticles: []
 В предыдущем посте я писал о нынешней инфляции TAM вокруг AI. Anthropic сейчас очень хорошо показывает, что именно меня беспокоит.
 
 По сообщениям, компания хочет выйти на биржу с оценкой около $2 трлн и представить потенциальный рынок свыше $30 трлн. По-моему, это уже нездоровый способ говорить об оценке. Нормальная логика размера рынка подменяется идеей, что почти любая часть экономики каким-то образом может превратиться в AI-выручку.
+
+![Оценка Anthropic в $2 трлн на фоне заявленного рынка свыше $30 трлн](/media/articles/editorial/2026-09-11-anthropic-tam-chart.png)
 
 Но более серьёзная проблема возникает позже: сама оценка кризис не создаст. Давление, возникающее из необходимости её оправдать, может - мы всё-таки живём при капитализме, привет, «дядя» Сэм.
 

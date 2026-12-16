@@ -13,6 +13,16 @@ source: "LinkedIn"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 metaDescription: "Главным активом N26 могут оказаться операторы, научившиеся масштабировать регулируемый продукт и теперь строящие следующую волну Berlin tech."
 relatedArticles: []
+image: "/media/articles/photography/commons-57bac372d88310.webp"
+imageType: "photo"
+imageAlt: "Офис N26 в Берлине"
+imageCaption: "Офис N26 в Берлине."
+imageCredit: "CVComposer · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:N26_Bank_Berlin.jpg"
+imageLicense: "CC BY-SA 4.0"
+imageWidth: "1280"
+imageHeight: "855"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
 > Перевод с английского выполнен с помощью AI. [Оригинал на английском](/articles/2026-09-16-n26-and-the-operator-diaspora). Если вы заметили неточность в переводе, пожалуйста, свяжитесь с автором.

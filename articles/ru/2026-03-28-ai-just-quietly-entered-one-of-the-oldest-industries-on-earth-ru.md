@@ -11,11 +11,11 @@ source: "Alex Lindholm"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/2026-03-28-ai-just-quietly-entered-one-of-the-oldest-industries-on-earth.svg"
-imageAlt: "Редакционная иллюстрация на тему «Человекоцентричный ИИ»: ИИ незаметно вошёл в одну из древнейших отраслей на Земле."
-imageType: "editorial"
-coverImage: "/media/articles/editorial/2026-03-28-ai-just-quietly-entered-one-of-the-oldest-industries-on-earth.svg"
-coverImageAlt: "Редакционная иллюстрация на тему «Человекоцентричный ИИ»: ИИ незаметно вошёл в одну из древнейших отраслей на Земле."
+image: "/media/articles/photography/commons-d95ac1b7d18a7d.webp"
+imageAlt: "Корова с ошейником Halter"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-d95ac1b7d18a7d.webp"
+coverImageAlt: "Корова с ошейником Halter"
 excerpt: "ИИ незаметно вошёл в одну из древнейших отраслей на Земле. Сельское хозяйство. Новозеландский стартап Halter оценивается примерно в $2 млрд за ошейники с ИИ для коров…"
 readingTime: 1
 relatedArticles: []
@@ -27,6 +27,13 @@ robots: "index"
 translatedFrom: "en"
 originalSlug: "2026-03-28-ai-just-quietly-entered-one-of-the-oldest-industries-on-earth"
 translationKey: "2026-03-28-ai-just-quietly-entered-one-of-the-oldest-industries-on-earth"
+imageCaption: "Корова с ошейником Halter."
+imageCredit: "Halter · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Cow_with_Halter_Collar.jpg"
+imageLicense: "CC BY 4.0"
+imageWidth: "1280"
+imageHeight: "853"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/4.0/"
 ---
 
 ИИ только что незаметно вошёл в одну из древнейших отраслей на Земле.

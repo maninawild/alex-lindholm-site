@@ -11,11 +11,11 @@ source: "Alex Lindholm"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/2026-04-27-ai-examples.svg"
-imageAlt: "Редакционная иллюстрация на тему «Человекоцентричный ИИ»: Примеры применения ИИ"
-imageType: "editorial"
-coverImage: "/media/articles/editorial/2026-04-27-ai-examples.svg"
-coverImageAlt: "Редакционная иллюстрация на тему «Человекоцентричный ИИ»: Примеры применения ИИ"
+image: "/media/articles/photography/commons-e2a4f1bd3ee365.webp"
+imageAlt: "Пинта Guinness в Дублине"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-e2a4f1bd3ee365.webp"
+coverImageAlt: "Пинта Guinness в Дублине"
 excerpt: "Говорят, Европа отстаёт в гонке ИИ. Нет крупнейших моделей и громкого хайпа. А потом кто-то создаёт ИИ-агента, чтобы обзвонить 3000 пабов и спросить цену Guinness…"
 readingTime: 4
 relatedArticles: []
@@ -27,6 +27,13 @@ robots: "index"
 translatedFrom: "en"
 originalSlug: "2026-04-27-ai-examples"
 translationKey: "2026-04-27-ai-examples"
+imageCaption: "Пинта Guinness в Дублине."
+imageCredit: "Stinglehammer · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:A_pint_of_Guinness_in_Temple_Bar,_Dublin.jpg"
+imageLicense: "CC BY-SA 4.0"
+imageWidth: "534"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
 Говорят, Европа отстаёт в гонке ИИ.

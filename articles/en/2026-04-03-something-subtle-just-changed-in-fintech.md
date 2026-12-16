@@ -17,6 +17,16 @@ openGraphTitle: "Something subtle just changed in fintech."
 openGraphDescription: "Something subtle just changed in fintech. But it’s bigger than it looks. AI can now move money. The problem? No one really trusts it to. So the biggest pla..."
 relatedArticles: []
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
+image: "/media/articles/photography/commons-e06fcdff29bd13.webp"
+imageType: "photo"
+imageAlt: "Contactless payment at a card terminal"
+imageCaption: "Contactless payment at a card terminal."
+imageCredit: "SirRuddy · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Contactless-payment.jpg"
+imageLicense: "CC BY-SA 4.0"
+imageWidth: "1267"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
 Something subtle just changed in fintech.

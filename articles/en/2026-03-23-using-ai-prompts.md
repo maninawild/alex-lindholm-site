@@ -17,6 +17,16 @@ openGraphTitle: "using AI prompts"
 openGraphDescription: "Most people are using AI like a chatbot. That’s about 1% of its real value. The real leverage appears when AI becomes a thinking partner for your business..."
 relatedArticles: []
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
+image: "/media/articles/photography/commons-04e023ada8a0e9.webp"
+imageType: "photo"
+imageAlt: "A software developer debugging code"
+imageCaption: "A software developer debugging code."
+imageCredit: "Kokul Jose · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Debugging_my_code.jpg"
+imageLicense: "CC BY-SA 4.0"
+imageWidth: "1267"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
 Most people are using AI like a chatbot. That’s about 1% of its real value.

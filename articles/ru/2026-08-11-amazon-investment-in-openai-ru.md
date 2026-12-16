@@ -11,11 +11,11 @@ source: "LinkedIn"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/default.svg"
-imageAlt: "Редакционная иллюстрация на тему человекоориентированного ИИ: Amazon подписала соглашение об инвестиции $50 млрд в OpenAI"
-imageType: "editorial"
-coverImage: "/media/articles/editorial/default.svg"
-coverImageAlt: "Редакционная иллюстрация на тему человекоориентированного ИИ: Amazon подписала соглашение об инвестиции $50 млрд в OpenAI"
+image: "/media/articles/photography/commons-4bc789a9d64e97.webp"
+imageAlt: "Площадка дата-центра AWS в Орегоне"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-4bc789a9d64e97.webp"
+coverImageAlt: "Площадка дата-центра AWS в Орегоне"
 excerpt: "Сообщение об инвестиции Amazon в OpenAI на $50 млрд показывает, как быстро Big Tech укрепляет позиции в инфраструктуре ИИ."
 readingTime: 1
 relatedArticles: []
@@ -26,6 +26,13 @@ status: "published"
 translatedFrom: "en"
 originalSlug: "2026-08-11-amazon-investment-in-openai"
 translationKey: "2026-08-11-amazon-investment-in-openai"
+imageCaption: "Площадка дата-центра AWS в Орегоне."
+imageCredit: "Tedder · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Amazon_AWS_us-west-2_morrow_east_AZ_01.jpg"
+imageLicense: "CC BY-SA 4.0"
+imageWidth: "1280"
+imageHeight: "853"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
 Amazon подписала соглашение об инвестиции $50 млрд в OpenAI.

@@ -17,6 +17,16 @@ openGraphTitle: "Funny how building software changed."
 openGraphDescription: "Funny how building software changed. Same goal, very different chaos 😅 1 - Waterfall Plan for 12–18 months. Ship what made sense… a year ago. 2 - Agile Sh..."
 relatedArticles: []
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
+image: "/media/articles/photography/commons-859471a458a65d.webp"
+imageType: "photo"
+imageAlt: "Code displayed on a laptop screen"
+imageCaption: "Code displayed on a laptop screen."
+imageCredit: "Negative Space · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Laptop_Programmcode.jpg"
+imageLicense: "CC0 1.0"
+imageWidth: "1280"
+imageHeight: "853"
+imageLicenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
 Funny how building software changed.
