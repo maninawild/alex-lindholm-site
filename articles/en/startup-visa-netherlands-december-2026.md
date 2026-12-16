@@ -29,4 +29,4 @@ Your application should explain what is innovative about the project, why it is 
 
 **Startups continue to move to the Netherlands. So do established businesses.** For strong, innovative projects, the startup visa remains a viable route.
 
-Planning to relocate in 2027? [Email me to arrange a free consultation](mailto:alex@inspirexchange.nl). We can assess your project, discuss the risks and identify a suitable immigration route.
+Planning to relocate in 2027? [Book a 15-minute discovery call](https://zcal.co/axlindholm/discovery). We can assess your project, discuss the risks and identify a suitable immigration route.
