@@ -22,6 +22,16 @@ openGraphTitle: "Это... слегка пугающе 😳"
 openGraphDescription: "​​Это... слегка пугающе 😳 Кто то запустил социальную сеть для AI агентов – Moltbook. Не для людей. Люди могут только смотреть. Писать, лайкать, обсуждать..."
 relatedArticles: []
 status: "published"
+image: "/media/articles/photography/commons-c0d62724177dc0.webp"
+imageType: "photo"
+imageAlt: "Серверный зал CERN"
+imageCaption: "Серверный зал CERN."
+imageCredit: "Hugovanmeijeren · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Cern_datacenter.jpg"
+imageLicense: "CC BY-SA 3.0"
+imageWidth: "1280"
+imageHeight: "853"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/"
 ---
 
 [​​](http://telegraph.controller.bot/files/7693689299/AgACAgQAAxkBAAPPaYJXJgABMWO7YXykRtr33cMZq4Q6AAKMDWsbyLUQUL_3diMOPsb0AQADAgADeQADOAQ)Это... слегка пугающе 😳

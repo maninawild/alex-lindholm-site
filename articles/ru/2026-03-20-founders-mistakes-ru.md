@@ -11,11 +11,11 @@ source: "Alex Lindholm"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/2026-03-20-founders-mistakes.svg"
-imageAlt: "Редакционная иллюстрация к статье «Ошибки фаундеров»"
-imageType: "editorial"
-coverImage: "/media/articles/editorial/2026-03-20-founders-mistakes.svg"
-coverImageAlt: "Редакционная иллюстрация к статье «Ошибки фаундеров»"
+image: "/media/articles/photography/commons-7bf60775e1d067.webp"
+imageAlt: "Исследователь и участник на тестировании интерфейса"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-7bf60775e1d067.webp"
+coverImageAlt: "Исследователь и участник на тестировании интерфейса"
 excerpt: "Как стартапы медленно губят себя: дистанция от пользователей, затянутый запуск и разумные на первый взгляд решения, которые убивают движение."
 readingTime: 2
 relatedArticles: []
@@ -27,6 +27,13 @@ robots: "index"
 translatedFrom: "en"
 originalSlug: "2026-03-20-founders-mistakes"
 translationKey: "2026-03-20-founders-mistakes"
+imageCaption: "Исследователь и участник на тестировании интерфейса."
+imageCredit: "Samuel Mann · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Project_User_Experience_Testing_%289719939867%29.jpg"
+imageLicense: "CC BY 2.0"
+imageWidth: "1280"
+imageHeight: "857"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
 Статья Пола Грэма «18 ошибок, которые убивают стартапы» должна быть обязательным чтением для каждого фаундера.

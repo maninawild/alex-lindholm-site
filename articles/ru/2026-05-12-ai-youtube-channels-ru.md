@@ -11,11 +11,11 @@ source: "Alex Lindholm"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/2026-05-12-ai-youtube-channels.svg"
-imageAlt: "Редакционная иллюстрация на тему «Человекоцентричный ИИ»: YouTube-каналы об ИИ"
-imageType: "editorial"
-coverImage: "/media/articles/editorial/2026-05-12-ai-youtube-channels.svg"
-coverImageAlt: "Редакционная иллюстрация на тему «Человекоцентричный ИИ»: YouTube-каналы об ИИ"
+image: "/media/articles/photography/commons-52e084fe889b2c.webp"
+imageAlt: "Процесс записи подкаста"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-52e084fe889b2c.webp"
+coverImageAlt: "Процесс записи подкаста"
 excerpt: "Многие думают, что для изучения ИИ нужны курсы за $1 000, интенсивы, сертификаты и «гуру ИИ» с платным планом. Это не так."
 readingTime: 2
 relatedArticles: []
@@ -27,6 +27,13 @@ robots: "index"
 translatedFrom: "en"
 originalSlug: "2026-05-12-ai-youtube-channels"
 translationKey: "2026-05-12-ai-youtube-channels"
+imageCaption: "Процесс записи подкаста."
+imageCredit: "Guillaume Bonzoms · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Enregistrement_d%27un_podcast.jpg"
+imageLicense: "CC0 1.0"
+imageWidth: "1267"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
 Многие думают, что для изучения ИИ нужны:

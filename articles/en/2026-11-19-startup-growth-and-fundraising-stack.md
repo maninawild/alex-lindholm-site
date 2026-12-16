@@ -9,11 +9,18 @@ contentSource: "original_en"
 source: "Alex Lindholm — Google Docs"
 sourceUrl: "https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit"
 translationKey: "2026-11-19-startup-growth-and-fundraising-stack"
-image: "/media/articles/editorial/2026-11-19-startup-growth-and-fundraising-stack.svg"
-imageAlt: "Minimal editorial illustration of a connected startup growth tool stack"
-imageType: "editorial"
+image: "/media/articles/photography/commons-1775fac0849ccd.webp"
+imageAlt: "A speaker at Startup TNT Pitch Night in Edmonton"
+imageType: "photo"
 metaDescription: "A tool stack for finding buyers, running outreach, tracking pipeline and raising capital across major markets."
 relatedArticles: []
+imageCaption: "A speaker at Startup TNT Pitch Night in Edmonton."
+imageCredit: "Mack Male · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Startup_TNT_Pitch_Night_-2_%2849487889468%29.jpg"
+imageLicense: "CC BY-SA 2.0"
+imageWidth: "1280"
+imageHeight: "853"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/"
 ---
 
 Searching for users and investors across the US, UK, EU, or GCC can quickly become a full-time job. Fortunately, the modern software stack can handle the heavy lifting.

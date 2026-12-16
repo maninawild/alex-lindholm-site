@@ -11,11 +11,18 @@ originalSlug: "2026-11-19-startup-growth-and-fundraising-stack"
 translationKey: "2026-11-19-startup-growth-and-fundraising-stack"
 source: "Alex Lindholm — Google Docs"
 sourceUrl: "https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit"
-image: "/media/articles/editorial/2026-11-19-startup-growth-and-fundraising-stack.svg"
-imageAlt: "Связанный стек инструментов для роста стартапа"
-imageType: "editorial"
+image: "/media/articles/photography/commons-1775fac0849ccd.webp"
+imageAlt: "Выступление на Startup TNT Pitch Night в Эдмонтоне"
+imageType: "photo"
 metaDescription: "Инструменты для поиска покупателей, outreach, управления pipeline и привлечения капитала на ключевых рынках."
 relatedArticles: []
+imageCaption: "Выступление на Startup TNT Pitch Night в Эдмонтоне."
+imageCredit: "Mack Male · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Startup_TNT_Pitch_Night_-2_%2849487889468%29.jpg"
+imageLicense: "CC BY-SA 2.0"
+imageWidth: "1280"
+imageHeight: "853"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/"
 ---
 
 > Перевод с английского выполнен с помощью AI и вычитан. [Оригинал на английском](/articles/2026-11-19-startup-growth-and-fundraising-stack). [Исходный документ автора](https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit).

@@ -11,11 +11,11 @@ source: "Alex Lindholm"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/2026-03-26-the-genai-leaderboard-in-2026-looks-unreal.svg"
-imageAlt: "Редакционная иллюстрация об ИИ, ориентированном на человека: Рейтинг GenAI в 2026 году выглядит… нереально."
-imageType: "editorial"
-coverImage: "/media/articles/editorial/2026-03-26-the-genai-leaderboard-in-2026-looks-unreal.svg"
-coverImageAlt: "Редакционная иллюстрация об ИИ, ориентированном на человека: Рейтинг GenAI в 2026 году выглядит… нереально."
+image: "/media/articles/photography/commons-31ea138ac124f7.webp"
+imageAlt: "Финансовый район Манхэттена"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-31ea138ac124f7.webp"
+coverImageAlt: "Финансовый район Манхэттена"
 excerpt: "Ещё несколько лет назад большинство этих компаний были лишь презентациями. Теперь одна только первая десятка в сумме стоит более $1,7 трлн."
 readingTime: 2
 relatedArticles: []
@@ -27,6 +27,13 @@ robots: "index"
 translatedFrom: "en"
 originalSlug: "2026-03-26-the-genai-leaderboard-in-2026-looks-unreal"
 translationKey: "2026-03-26-the-genai-leaderboard-in-2026-looks-unreal"
+imageCaption: "Финансовый район Манхэттена."
+imageCredit: "Stilfehler · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Financial_District_Manhattan.jpg"
+imageLicense: "CC BY-SA 1.0"
+imageWidth: "657"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/1.0/"
 ---
 
 Рейтинг GenAI в 2026 году выглядит… нереально.

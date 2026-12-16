@@ -11,11 +11,11 @@ source: "Alex Lindholm"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/2026-03-18-nebius-investment.svg"
-imageAlt: "Редакционная иллюстрация об ИИ, ориентированном на человека: Инвестиции Nebius"
-imageType: "editorial"
-coverImage: "/media/articles/editorial/2026-03-18-nebius-investment.svg"
-coverImageAlt: "Редакционная иллюстрация об ИИ, ориентированном на человека: Инвестиции Nebius"
+image: "/media/articles/photography/commons-0cc3922394deaf.webp"
+imageAlt: "Серверная BalticServers"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-0cc3922394deaf.webp"
+coverImageAlt: "Серверная BalticServers"
 excerpt: "От «токсичного наследия» к сделкам на $27 млрд. Nebius быстро масштабируется, но заслужить доверие — несколько другая история."
 readingTime: 1
 relatedArticles: []
@@ -26,6 +26,13 @@ status: "published"
 translatedFrom: "en"
 originalSlug: "2026-03-18-nebius-investment"
 translationKey: "2026-03-18-nebius-investment"
+imageCaption: "Серверная BalticServers."
+imageCredit: "BalticServers.com · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg"
+imageLicense: "CC BY-SA 3.0"
+imageWidth: "1280"
+imageHeight: "850"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/"
 ---
 
 От «токсичного наследия» к сделкам на $27 млрд.

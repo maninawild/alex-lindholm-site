@@ -11,11 +11,11 @@ source: "Alex Lindholm"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/2026-05-14-ventures.svg"
-imageAlt: "Редакционная иллюстрация на тему человекоцентричного ИИ: Венчурные инвестиции"
-imageType: "editorial"
-coverImage: "/media/articles/editorial/2026-05-14-ventures.svg"
-coverImageAlt: "Редакционная иллюстрация на тему человекоцентричного ИИ: Венчурные инвестиции"
+image: "/media/articles/photography/commons-31ea138ac124f7.webp"
+imageAlt: "Финансовый район Манхэттена"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-31ea138ac124f7.webp"
+coverImageAlt: "Финансовый район Манхэттена"
 excerpt: "В венчурном капитале тихо происходит нечто большое. Эпоха шестимесячного ожидания встречи с партнёром, инвестиционного комитета и письма «возможно» начинает уходить…"
 readingTime: 3
 relatedArticles: []
@@ -26,6 +26,13 @@ status: "published"
 translatedFrom: "en"
 originalSlug: "2026-05-14-ventures"
 translationKey: "2026-05-14-ventures"
+imageCaption: "Финансовый район Манхэттена."
+imageCredit: "Stilfehler · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Financial_District_Manhattan.jpg"
+imageLicense: "CC BY-SA 1.0"
+imageWidth: "657"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/1.0/"
 ---
 
 В венчурном капитале тихо происходит нечто большое.

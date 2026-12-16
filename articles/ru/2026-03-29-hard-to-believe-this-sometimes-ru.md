@@ -11,11 +11,11 @@ source: "Alex Lindholm"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/2026-03-29-hard-to-believe-this-sometimes.svg"
-imageAlt: "Редакционная иллюстрация на тему человекоцентричного ИИ: Иногда в это трудно поверить."
-imageType: "editorial"
-coverImage: "/media/articles/editorial/2026-03-29-hard-to-believe-this-sometimes.svg"
-coverImageAlt: "Редакционная иллюстрация на тему человекоцентричного ИИ: Иногда в это трудно поверить."
+image: "/media/articles/photography/commons-e855c8e94e21b8.webp"
+imageAlt: "Джим Саймонс в Институте математических наук MSRI"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-e855c8e94e21b8.webp"
+coverImageAlt: "Джим Саймонс в Институте математических наук MSRI"
 excerpt: "Иногда в это трудно поверить. Джим Саймонс построил самый успешный хедж-фонд в истории… начав в 40 лет. Без Google. Без облаков. Без ИИ-помощников. Без «стартап-экосистемы»…"
 readingTime: 1
 relatedArticles: []
@@ -27,6 +27,13 @@ robots: "index"
 translatedFrom: "en"
 originalSlug: "2026-03-29-hard-to-believe-this-sometimes"
 translationKey: "2026-03-29-hard-to-believe-this-sometimes"
+imageCaption: "Джим Саймонс в Институте математических наук MSRI."
+imageCredit: "Gleuschk · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Jim_Simons_at_MSRI.jpg"
+imageLicense: "CC BY-SA 3.0"
+imageWidth: "1267"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/"
 ---
 
 Иногда в это трудно поверить.

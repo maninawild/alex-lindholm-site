@@ -11,11 +11,11 @@ source: "Alex Lindholm"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/2026-04-02-something-subtle-just-changed-in-fintech.svg"
-imageAlt: "Редакционная иллюстрация на тему человекоориентированного ИИ: В финтехе только что произошло малозаметное изменение."
-imageType: "editorial"
-coverImage: "/media/articles/editorial/2026-04-02-something-subtle-just-changed-in-fintech.svg"
-coverImageAlt: "Редакционная иллюстрация на тему человекоориентированного ИИ: В финтехе только что произошло малозаметное изменение."
+image: "/media/articles/photography/commons-ec78503f2a1b5b.webp"
+imageAlt: "Нидерландская банковская карта и значок бесконтактных платежей"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-ec78503f2a1b5b.webp"
+coverImageAlt: "Нидерландская банковская карта и значок бесконтактных платежей"
 excerpt: "В финтехе только что произошло малозаметное изменение. Но оно масштабнее, чем кажется. ИИ уже может перемещать деньги. Проблема? Никто толком ему этого не доверяет..."
 readingTime: 1
 relatedArticles: []
@@ -26,6 +26,13 @@ status: "published"
 translatedFrom: "en"
 originalSlug: "2026-04-02-something-subtle-just-changed-in-fintech"
 translationKey: "2026-04-02-something-subtle-just-changed-in-fintech"
+imageCaption: "Нидерландская банковская карта и значок бесконтактных платежей."
+imageCredit: "ING Nederland · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Betaalpas_en_logo_contactloos_betalen.jpg"
+imageLicense: "CC BY-SA 2.0"
+imageWidth: "1280"
+imageHeight: "852"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/"
 ---
 
 В финтехе только что произошло малозаметное изменение.

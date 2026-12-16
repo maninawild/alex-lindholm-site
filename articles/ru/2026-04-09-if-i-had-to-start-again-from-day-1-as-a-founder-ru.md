@@ -11,11 +11,11 @@ source: "Alex Lindholm"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/2026-04-09-if-i-had-to-start-again-from-day-1-as-a-founder.svg"
-imageAlt: "Редакционная иллюстрация о привлечении инвестиций: Если бы мне пришлось снова начать с первого дня в роли основателя…"
-imageType: "editorial"
-coverImage: "/media/articles/editorial/2026-04-09-if-i-had-to-start-again-from-day-1-as-a-founder.svg"
-coverImageAlt: "Редакционная иллюстрация о привлечении инвестиций: Если бы мне пришлось снова начать с первого дня в роли основателя…"
+image: "/media/articles/photography/commons-1775fac0849ccd.webp"
+imageAlt: "Выступление на Startup TNT Pitch Night в Эдмонтоне"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-1775fac0849ccd.webp"
+coverImageAlt: "Выступление на Startup TNT Pitch Night в Эдмонтоне"
 excerpt: "Если бы мне пришлось снова начать с первого дня в роли основателя… Я бы не открывал Figma. Не писал бы код. Не думал бы о привлечении инвестиций. Начал бы с чего-то гораздо…"
 readingTime: 2
 relatedArticles: []
@@ -27,6 +27,13 @@ robots: "index"
 translatedFrom: "en"
 originalSlug: "2026-04-09-if-i-had-to-start-again-from-day-1-as-a-founder"
 translationKey: "2026-04-09-if-i-had-to-start-again-from-day-1-as-a-founder"
+imageCaption: "Выступление на Startup TNT Pitch Night в Эдмонтоне."
+imageCredit: "Mack Male · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Startup_TNT_Pitch_Night_-2_%2849487889468%29.jpg"
+imageLicense: "CC BY-SA 2.0"
+imageWidth: "1280"
+imageHeight: "853"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/"
 ---
 
 Если бы мне пришлось снова начать с первого дня в роли основателя…

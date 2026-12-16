@@ -11,11 +11,11 @@ source: "Alex Lindholm"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/2026-03-27-80-of-startups-don-t-fail-because-the-idea-is-bad.svg"
-imageAlt: "Редакционная иллюстрация на тему человекоцентричного ИИ: 80% стартапов терпят неудачу не из-за плохой идеи."
-imageType: "editorial"
-coverImage: "/media/articles/editorial/2026-03-27-80-of-startups-don-t-fail-because-the-idea-is-bad.svg"
-coverImageAlt: "Редакционная иллюстрация на тему человекоцентричного ИИ: 80% стартапов терпят неудачу не из-за плохой идеи."
+image: "/media/articles/photography/commons-bec349f70c7152.webp"
+imageAlt: "Тестирование бумажного прототипа"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-bec349f70c7152.webp"
+coverImageAlt: "Тестирование бумажного прототипа"
 excerpt: "80% стартапов терпят неудачу не из-за плохой идеи. Они терпят неудачу, так и не заработав первый доллар. Нет подтверждённого спроса. Нет каналов распространения. Нет понятного плана действий…"
 readingTime: 2
 relatedArticles: []
@@ -27,6 +27,13 @@ robots: "index"
 translatedFrom: "en"
 originalSlug: "2026-03-27-80-of-startups-don-t-fail-because-the-idea-is-bad"
 translationKey: "2026-03-27-80-of-startups-don-t-fail-because-the-idea-is-bad"
+imageCaption: "Тестирование бумажного прототипа."
+imageCredit: "Samuel Mann · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:ELivingCampus_Paper_Prototype.jpg"
+imageLicense: "CC BY 2.0"
+imageWidth: "660"
+imageHeight: "513"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
 80% стартапов терпят неудачу не из-за плохой идеи.

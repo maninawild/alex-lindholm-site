@@ -16,6 +16,16 @@ openGraphTitle: "AI YouTube channels"
 openGraphDescription: "Most people think learning AI requires: $1,000 courses. Bootcamps. Certificates. Some “AI guru” selling a roadmap. It doesn’t. We’re living through the fir..."
 relatedArticles: []
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
+image: "/media/articles/photography/commons-52e084fe889b2c.webp"
+imageType: "photo"
+imageAlt: "Recording a podcast"
+imageCaption: "Recording a podcast."
+imageCredit: "Guillaume Bonzoms · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Enregistrement_d%27un_podcast.jpg"
+imageLicense: "CC0 1.0"
+imageWidth: "1267"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
 Most people think learning AI requires:

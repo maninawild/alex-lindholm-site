@@ -11,11 +11,11 @@ source: "Alex Lindholm"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/2026-05-09-startups.svg"
-imageAlt: "Редакционная иллюстрация на тему человекоориентированного ИИ: Стартапы"
-imageType: "editorial"
-coverImage: "/media/articles/editorial/2026-05-09-startups.svg"
-coverImageAlt: "Редакционная иллюстрация на тему человекоориентированного ИИ: Стартапы"
+image: "/media/articles/photography/commons-a5108710ddfc4c.webp"
+imageAlt: "Совместная работа за компьютерами"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-a5108710ddfc4c.webp"
+coverImageAlt: "Совместная работа за компьютерами"
 excerpt: "Нас ждёт новая волна консалтинговых компаний. Не тех, что делают PowerPoint. А тех, что заставляют всё это работать на практике. Ведь все говорят о внедрении ИИ-агентов..."
 readingTime: 2
 relatedArticles: []
@@ -27,6 +27,13 @@ robots: "index"
 translatedFrom: "en"
 originalSlug: "2026-05-09-startups"
 translationKey: "2026-05-09-startups"
+imageCaption: "Совместная работа за компьютерами."
+imageCredit: "Leo Jiménez · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Collaborative_work.jpg"
+imageLicense: "CC BY 4.0"
+imageWidth: "1280"
+imageHeight: "719"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/4.0/"
 ---
 
 Нас ждёт новая волна консалтинговых компаний.

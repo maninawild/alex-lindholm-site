@@ -11,11 +11,11 @@ source: "Alex Lindholm"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/2026-05-12-ai-for-teams.svg"
-imageAlt: "Редакционная иллюстрация об ИИ, ориентированном на человека: ИИ для команд"
-imageType: "editorial"
-coverImage: "/media/articles/editorial/2026-05-12-ai-for-teams.svg"
-coverImageAlt: "Редакционная иллюстрация об ИИ, ориентированном на человека: ИИ для команд"
+image: "/media/articles/photography/commons-53c3febc0b558b.webp"
+imageAlt: "Команда за совместной работой"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-53c3febc0b558b.webp"
+coverImageAlt: "Команда за совместной работой"
 excerpt: "Большинство компаний подходят к ИИ-автоматизации с конца: начинают с инструментов, а не с проблем. В итоге — дашборды, разрозненные автоматизации и растерянная команда."
 readingTime: 2
 relatedArticles: []
@@ -27,6 +27,13 @@ robots: "index"
 translatedFrom: "en"
 originalSlug: "2026-05-12-ai-for-teams"
 translationKey: "2026-05-12-ai-for-teams"
+imageCaption: "Команда за совместной работой."
+imageCredit: "Ericjem · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Working_as_a_team.jpg"
+imageLicense: "CC BY-SA 4.0"
+imageWidth: "1280"
+imageHeight: "720"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
 Большинство компаний подходят к ИИ-автоматизации с конца.

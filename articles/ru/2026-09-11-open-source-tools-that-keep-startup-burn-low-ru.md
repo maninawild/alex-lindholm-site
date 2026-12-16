@@ -13,6 +13,16 @@ source: "LinkedIn"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 metaDescription: "Практический open-source stack для раннего стартапа: меньше burn, выше скорость до product-market fit."
 relatedArticles: []
+image: "/media/articles/photography/commons-ad8c56571a4456.webp"
+imageType: "photo"
+imageAlt: "Доклад о проектах на GitHub на фестивале свободного ПО"
+imageCaption: "Доклад о проектах на GitHub на фестивале свободного ПО."
+imageCredit: "Mind Booster Noori · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:MVP_on_github_presentation_at_Festa_do_Software_Livre_2026.jpg"
+imageLicense: "CC0 1.0"
+imageWidth: "1267"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
 > Перевод с английского выполнен с помощью AI. [Оригинал на английском](/articles/2026-09-11-open-source-tools-that-keep-startup-burn-low). Если вы заметили неточность в переводе, пожалуйста, свяжитесь с автором.

@@ -17,6 +17,16 @@ openGraphTitle: "AI instead of software engineer"
 openGraphDescription: "When people hear “software engineer,” they still imagine Big Tech. Apps. Product teams. Shipping features. Feels a bit outdated now. AI agents are quietly..."
 relatedArticles: []
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
+image: "/media/articles/photography/commons-04e023ada8a0e9.webp"
+imageType: "photo"
+imageAlt: "A software developer debugging code"
+imageCaption: "A software developer debugging code."
+imageCredit: "Kokul Jose · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Debugging_my_code.jpg"
+imageLicense: "CC BY-SA 4.0"
+imageWidth: "1267"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
 When people hear “software engineer,” they still imagine Big Tech.

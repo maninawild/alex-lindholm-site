@@ -17,6 +17,16 @@ openGraphTitle: "The GenAI leaderboard in 2026 looks… unreal."
 openGraphDescription: "The GenAI leaderboard in 2026 looks… unreal. A few years ago, most of these companies were just decks. Now the top 10 alone are worth $1.7T+ combined. And..."
 relatedArticles: []
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
+image: "/media/articles/photography/commons-31ea138ac124f7.webp"
+imageType: "photo"
+imageAlt: "Manhattan's financial district"
+imageCaption: "Manhattan's financial district."
+imageCredit: "Stilfehler · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Financial_District_Manhattan.jpg"
+imageLicense: "CC BY-SA 1.0"
+imageWidth: "657"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/1.0/"
 ---
 
 The GenAI leaderboard in 2026 looks… unreal.

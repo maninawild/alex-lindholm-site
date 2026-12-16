@@ -195,7 +195,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         </header>
 
         <div className="mx-auto max-w-[52rem] px-5 pb-12 sm:px-8 sm:pb-16">
-          {!isTelegramArticle && !article.coverImage.endsWith(".svg") ? <ArticleCover article={article} /> : null}
+          {(!isTelegramArticle || article.coverImage.startsWith("/media/articles/photography/commons-")) && !article.coverImage.endsWith(".svg") ? <ArticleCover article={article} /> : null}
           <div className="article-body" id="article-body">
             <MarkdownContent
               content={renderedArticleContent}

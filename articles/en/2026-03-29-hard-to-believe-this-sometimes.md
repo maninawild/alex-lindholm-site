@@ -17,6 +17,16 @@ openGraphTitle: "Hard to believe this sometimes."
 openGraphDescription: "Hard to believe this sometimes. Jim Simons built the most successful hedge fund in history… starting at 40. No Google. No cloud. No AI copilots. No “startu..."
 relatedArticles: []
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
+image: "/media/articles/photography/commons-e855c8e94e21b8.webp"
+imageType: "photo"
+imageAlt: "Jim Simons at the Mathematical Sciences Research Institute"
+imageCaption: "Jim Simons at the Mathematical Sciences Research Institute."
+imageCredit: "Gleuschk · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Jim_Simons_at_MSRI.jpg"
+imageLicense: "CC BY-SA 3.0"
+imageWidth: "1267"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/"
 ---
 
 Hard to believe this sometimes.

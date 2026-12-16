@@ -9,11 +9,18 @@ contentSource: "original_en"
 source: "Alex Lindholm — Google Docs"
 sourceUrl: "https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit"
 translationKey: "2026-11-10-google-ai-agents-technical-playbook"
-image: "/media/articles/editorial/2026-11-10-google-ai-agents-playbook.svg"
-imageAlt: "Minimal editorial illustration of an AI agent system moving from prototype to production"
-imageType: "editorial"
+image: "/media/articles/photography/commons-893f0c775b529b.webp"
+imageAlt: "A courtyard at the Googleplex"
+imageType: "photo"
 metaDescription: "A practical Google playbook for building, deploying and operating production-grade AI agents."
 relatedArticles: []
+imageCaption: "A courtyard at the Googleplex."
+imageCredit: "Misaochan2 · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Googleplex.jpg"
+imageLicense: "CC BY-SA 4.0"
+imageWidth: "1267"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
 Google just dropped an incredible resource for startup founders: a free 50-page technical playbook detailing how to build, deploy, and scale production-grade AI agents.

@@ -16,6 +16,16 @@ openGraphTitle: "This might be one of the most important AI shifts this year."
 openGraphDescription: "This might be one of the most important AI shifts this year. And almost no one is talking about it. Google just released TurboQuant. And it changes how AI..."
 relatedArticles: []
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
+image: "/media/articles/photography/commons-826fc4998c2dad.webp"
+imageType: "photo"
+imageAlt: "Memory modules for desktop and laptop computers"
+imageCaption: "Memory modules for desktop and laptop computers."
+imageCredit: "Wilbysuffolk · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Pile_of_Laptop_%26_Desktop_RAM_Memory_Modules.jpg"
+imageLicense: "CC BY-SA 4.0"
+imageWidth: "1280"
+imageHeight: "889"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
 This might be one of the most important AI shifts this year.

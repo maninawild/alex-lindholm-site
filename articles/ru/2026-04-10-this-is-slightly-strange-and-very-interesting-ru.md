@@ -11,11 +11,11 @@ source: "Alex Lindholm"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/2026-04-10-this-is-slightly-strange-and-very-interesting.svg"
-imageAlt: "Редакционная иллюстрация к статье «Это немного странно… и очень интересно.»"
-imageType: "editorial"
-coverImage: "/media/articles/editorial/2026-04-10-this-is-slightly-strange-and-very-interesting.svg"
-coverImageAlt: "Редакционная иллюстрация к статье «Это немного странно… и очень интересно.»"
+image: "/media/articles/photography/commons-7bf60775e1d067.webp"
+imageAlt: "Исследователь и участник на тестировании интерфейса"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-7bf60775e1d067.webp"
+coverImageAlt: "Исследователь и участник на тестировании интерфейса"
 excerpt: "Трёхмерная карта мышления показывает связи между идеями и то, почему структура знаний важнее простого накопления информации."
 readingTime: 2
 relatedArticles: []
@@ -27,6 +27,13 @@ robots: "index"
 translatedFrom: "en"
 originalSlug: "2026-04-10-this-is-slightly-strange-and-very-interesting"
 translationKey: "2026-04-10-this-is-slightly-strange-and-very-interesting"
+imageCaption: "Исследователь и участник на тестировании интерфейса."
+imageCredit: "Samuel Mann · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Project_User_Experience_Testing_%289719939867%29.jpg"
+imageLicense: "CC BY 2.0"
+imageWidth: "1280"
+imageHeight: "857"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
 Это немного странно… и очень интересно.

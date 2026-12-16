@@ -11,11 +11,11 @@ source: "LinkedIn"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/default.svg"
-imageAlt: "Редакционная иллюстрация на тему психологии основателей: Компании — это наборы старых человеческих решений"
-imageType: "editorial"
-coverImage: "/media/articles/editorial/default.svg"
-coverImageAlt: "Редакционная иллюстрация на тему психологии основателей: Компании — это наборы старых человеческих решений"
+image: "/media/articles/photography/commons-40d5c746c598a7.webp"
+imageAlt: "Рабочие места в открытом офисе"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-40d5c746c598a7.webp"
+coverImageAlt: "Рабочие места в открытом офисе"
 excerpt: "Старые оргструктуры, процессы и отраслевые представления — решения людей, а не законы физики. Основателям стоит проверять ограничения, которые все перестали замечать."
 readingTime: 1
 relatedArticles: []
@@ -26,6 +26,13 @@ status: "published"
 translatedFrom: "en"
 originalSlug: "2026-08-29-companies-are-collections-of-old-human-decisions"
 translationKey: "2026-08-29-companies-are-collections-of-old-human-decisions"
+imageCaption: "Рабочие места в открытом офисе."
+imageCredit: "Linktech Australia · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Office_desks_overview.jpg"
+imageLicense: "CC BY-SA 4.0"
+imageWidth: "534"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
 В 1994 году Стив Джобс сказал то, что основатели до сих пор забывают, как только их компания начинает расти:

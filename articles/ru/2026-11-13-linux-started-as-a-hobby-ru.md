@@ -11,11 +11,18 @@ originalSlug: "2026-11-13-linux-started-as-a-hobby"
 translationKey: "2026-11-13-linux-started-as-a-hobby"
 source: "Alex Lindholm — Google Docs"
 sourceUrl: "https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit"
-image: "/media/articles/editorial/2026-11-13-linux-started-as-a-hobby.svg"
-imageAlt: "Минималистичная иллюстрация терминала, который вырос в глобальную инфраструктуру"
-imageType: "editorial"
+image: "/media/articles/photography/commons-7ba4860b9bccef.webp"
+imageAlt: "Линус Торвальдс и Джим Землин на LinuxCon"
+imageType: "photo"
 metaDescription: "Linux начинался как личный проект Линуса Торвальдса и вырос в инфраструктуру глобального масштаба."
 relatedArticles: []
+imageCaption: "Линус Торвальдс и Джим Землин на LinuxCon."
+imageCredit: "Linux Foundation · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Linus_Torvalds_and_Jim_Zemlin.jpg"
+imageLicense: "CC BY 2.0"
+imageWidth: "1200"
+imageHeight: "800"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
 > Перевод с английского выполнен с помощью AI и вычитан. [Оригинал на английском](/articles/2026-11-13-linux-started-as-a-hobby). [Исходный документ автора](https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit).

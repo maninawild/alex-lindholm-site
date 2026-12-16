@@ -11,11 +11,11 @@ source: "Alex Lindholm"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/2026-05-11-startups-statistics.svg"
-imageAlt: "Редакционная иллюстрация к статье «Статистика стартапов»"
-imageType: "editorial"
-coverImage: "/media/articles/editorial/2026-05-11-startups-statistics.svg"
-coverImageAlt: "Редакционная иллюстрация к статье «Статистика стартапов»"
+image: "/media/articles/photography/commons-4218eae87f0448.webp"
+imageAlt: "Панорама Стокгольма"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-4218eae87f0448.webp"
+coverImageAlt: "Панорама Стокгольма"
 excerpt: "Европейские ИИ-компании набирают масштаб. Капитал, вычислительные мощности, таланты и спрос начинают складываться в самостоятельную экосистему."
 readingTime: 2
 relatedArticles: []
@@ -27,6 +27,13 @@ robots: "index"
 translatedFrom: "en"
 originalSlug: "2026-05-11-startups-statistics"
 translationKey: "2026-05-11-startups-statistics"
+imageCaption: "Панорама Стокгольма."
+imageCredit: "Acediscovery · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Stockholm-Gamla-Stan-panorama.jpg"
+imageLicense: "CC BY 4.0"
+imageWidth: "1267"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/4.0/"
 ---
 
 Годами история была простой:

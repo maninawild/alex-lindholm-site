@@ -11,11 +11,18 @@ originalSlug: "2026-11-22-ai-native-startups-and-incumbents"
 translationKey: "2026-11-22-ai-native-startups-and-incumbents"
 source: "Alex Lindholm — Google Docs"
 sourceUrl: "https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit"
-image: "/media/articles/editorial/2026-11-22-ai-native-startups-and-incumbents.svg"
-imageAlt: "Контраст между операционным полом и технологическим потолком"
-imageType: "editorial"
+image: "/media/articles/photography/commons-8cbf62a5c07ef7.webp"
+imageAlt: "Четыре NVIDIA H100 в узле суперкомпьютера TSUBAME 4.0"
+imageType: "photo"
 metaDescription: "AI-native стартапы строят бизнес вокруг завтрашнего технологического потолка, а корпорации ограничены сегодняшним уровнем."
 relatedArticles: []
+imageCaption: "Четыре NVIDIA H100 в узле суперкомпьютера TSUBAME 4.0."
+imageCredit: "Fukumoto · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:TSUBAME4.0_P5160984.jpg"
+imageLicense: "CC BY-SA 4.0"
+imageWidth: "1265"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
 > Перевод с английского выполнен с помощью AI и вычитан. [Оригинал на английском](/articles/2026-11-22-ai-native-startups-and-incumbents). [Исходный документ автора](https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit).

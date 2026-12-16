@@ -11,11 +11,11 @@ source: "Alex Lindholm"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/2026-04-06-stop-judging-early-stage-founders.svg"
-imageAlt: "Редакционная иллюстрация на тему «Человекоцентричный ИИ»: Перестаньте судить об основателях на ранней стадии."
-imageType: "editorial"
-coverImage: "/media/articles/editorial/2026-04-06-stop-judging-early-stage-founders.svg"
-coverImageAlt: "Редакционная иллюстрация на тему «Человекоцентричный ИИ»: Перестаньте судить об основателях на ранней стадии."
+image: "/media/articles/photography/commons-0bd58994f6d2ff.webp"
+imageAlt: "Демонстрация продукта на Startup Weekend во Фредериксберге"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-0bd58994f6d2ff.webp"
+coverImageAlt: "Демонстрация продукта на Startup Weekend во Фредериксберге"
 excerpt: "Перестаньте судить об основателях на ранней стадии. Вы смотрите на то, где они сейчас… а не на то, куда они на самом деле движутся."
 readingTime: 4
 relatedArticles: []
@@ -27,6 +27,13 @@ robots: "index"
 translatedFrom: "en"
 originalSlug: "2026-04-06-stop-judging-early-stage-founders"
 translationKey: "2026-04-06-stop-judging-early-stage-founders"
+imageCaption: "Демонстрация продукта на Startup Weekend во Фредериксберге."
+imageCredit: "Germanna CC / Robert A. Martin · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:20151114_GCC_StartUp_Weekend_%2822429687304%29.jpg"
+imageLicense: "CC BY 2.0"
+imageWidth: "1024"
+imageHeight: "544"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
 Перестаньте судить об основателях на ранней стадии.

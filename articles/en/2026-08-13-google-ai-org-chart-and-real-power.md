@@ -10,6 +10,16 @@ source: "LinkedIn"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 metaDescription: "Google's AI leadership reshuffle is a reminder that titles describe accountability better than they describe actual influence."
 relatedArticles: []
+image: "/media/articles/photography/commons-4508a43b0fcbf8.webp"
+imageType: "photo"
+imageAlt: "Dario Amodei, Sam Altman and Demis Hassabis at a Downing Street meeting"
+imageCaption: "Dario Amodei, Sam Altman and Demis Hassabis at a Downing Street meeting."
+imageCredit: "UK Prime Minister · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:The_Prime_Minister_meets_with_AI_developers.jpg"
+imageLicense: "CC BY 2.0"
+imageWidth: "1280"
+imageHeight: "853"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
 Koray Kavukcuoglu now runs Gemini’s model development and reports directly to Sundar Pichai. Demis Hassabis moves upstairs to chief scientist. Meanwhile Sergey Brin, by several accounts, has been coding, reviewing loss curves and sitting next to the Gemini team for months. No title. No reporting line. And yet half the coverage this week reads as if he just took over.

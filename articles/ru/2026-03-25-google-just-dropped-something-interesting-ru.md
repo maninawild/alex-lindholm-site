@@ -11,11 +11,11 @@ source: "Alex Lindholm"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/2026-03-25-google-just-dropped-something-interesting.svg"
-imageAlt: "Редакционная иллюстрация об ИИ, ориентированном на человека: Google только что выпустил кое-что интересное."
-imageType: "editorial"
-coverImage: "/media/articles/editorial/2026-03-25-google-just-dropped-something-interesting.svg"
-coverImageAlt: "Редакционная иллюстрация об ИИ, ориентированном на человека: Google только что выпустил кое-что интересное."
+image: "/media/articles/photography/commons-e1c8cbe4d0d4f9.webp"
+imageAlt: "Сундар Пичаи на конференции Google I/O, 2014"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-e1c8cbe4d0d4f9.webp"
+coverImageAlt: "Сундар Пичаи на конференции Google I/O, 2014"
 excerpt: "Google выпустил Stitch: не просто инструмент генерации интерфейса по промпту, а нечто более похожее на коллегу по дизайну."
 readingTime: 2
 relatedArticles: []
@@ -27,6 +27,13 @@ robots: "index"
 translatedFrom: "en"
 originalSlug: "2026-03-25-google-just-dropped-something-interesting"
 translationKey: "2026-03-25-google-just-dropped-something-interesting"
+imageCaption: "Сундар Пичаи на конференции Google I/O, 2014."
+imageCredit: "Maurizio Pesce · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Sundar_Pichai,_on_stage_at_Google%27s_2014_Google_I-O_Conference_%2814867768277%29.jpg"
+imageLicense: "CC BY 2.0"
+imageWidth: "1280"
+imageHeight: "857"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
 Google только что выпустил кое-что интересное.

@@ -17,6 +17,16 @@ openGraphTitle: "Most people are using AI like a chatbot."
 openGraphDescription: "Most people are using AI like a chatbot. That’s about 1% of its real value. The real leverage appears when AI becomes a thinking partner for your business..."
 relatedArticles: []
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
+image: "/media/articles/photography/commons-859471a458a65d.webp"
+imageType: "photo"
+imageAlt: "Code displayed on a laptop screen"
+imageCaption: "Code displayed on a laptop screen."
+imageCredit: "Negative Space · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Laptop_Programmcode.jpg"
+imageLicense: "CC0 1.0"
+imageWidth: "1280"
+imageHeight: "853"
+imageLicenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
 Most people are using AI like a chatbot.

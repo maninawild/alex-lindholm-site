@@ -11,11 +11,11 @@ source: "LinkedIn"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/default.svg"
-imageAlt: "Редакционная иллюстрация на тему «Создание венчурных проектов»: Создать MVP за 14 дней примерно за $101"
-imageType: "editorial"
-coverImage: "/media/articles/editorial/default.svg"
-coverImageAlt: "Редакционная иллюстрация на тему «Создание венчурных проектов»: Создать MVP за 14 дней примерно за $101"
+image: "/media/articles/photography/commons-46d58e287f184e.webp"
+imageAlt: "Участники HackUTD VIII показывают проект"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-46d58e287f184e.webp"
+coverImageAlt: "Участники HackUTD VIII показывают проект"
 excerpt: "Практический недорогой набор инструментов, чтобы за две недели пройти путь от идеи стартапа с чистого листа до работающего MVP."
 readingTime: 1
 relatedArticles: []
@@ -26,6 +26,13 @@ status: "published"
 translatedFrom: "en"
 originalSlug: "2026-08-08-build-an-mvp-in-14-days-for-about-101"
 translationKey: "2026-08-08-build-an-mvp-in-14-days-for-about-101"
+imageCaption: "Участники HackUTD VIII показывают проект."
+imageCredit: "PascalCase-abrupt-kebab · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:HackUTD_VIII_Participants_Presenting_a_Project.jpg"
+imageLicense: "CC BY-SA 4.0"
+imageWidth: "1280"
+imageHeight: "853"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
 От идеи с чистого листа до работающего MVP можно дойти за 14 дней, потратив примерно $101 в первый месяц.

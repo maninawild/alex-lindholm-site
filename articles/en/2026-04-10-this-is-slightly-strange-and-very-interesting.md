@@ -16,6 +16,16 @@ openGraphTitle: "This is slightly strange… and very interesting."
 openGraphDescription: "This is slightly strange… and very interesting. Some developer built a 3D map of their own thinking 😳 Not notes. Not folders. A living structure of how id..."
 relatedArticles: []
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
+image: "/media/articles/photography/commons-7bf60775e1d067.webp"
+imageType: "photo"
+imageAlt: "A researcher and participant during an interface usability test"
+imageCaption: "A researcher and participant during an interface usability test."
+imageCredit: "Samuel Mann · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Project_User_Experience_Testing_%289719939867%29.jpg"
+imageLicense: "CC BY 2.0"
+imageWidth: "1280"
+imageHeight: "857"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
 This is slightly strange… and very interesting.

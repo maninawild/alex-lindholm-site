@@ -11,11 +11,18 @@ originalSlug: "2026-11-10-google-ai-agents-technical-playbook"
 translationKey: "2026-11-10-google-ai-agents-technical-playbook"
 source: "Alex Lindholm — Google Docs"
 sourceUrl: "https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit"
-image: "/media/articles/editorial/2026-11-10-google-ai-agents-playbook.svg"
-imageAlt: "Минималистичная схема перехода AI-агента от прототипа к production"
-imageType: "editorial"
+image: "/media/articles/photography/commons-893f0c775b529b.webp"
+imageAlt: "Внутренний двор Googleplex"
+imageType: "photo"
 metaDescription: "Практический плейбук Google о создании, развёртывании и эксплуатации production-ready AI-агентов."
 relatedArticles: []
+imageCaption: "Внутренний двор Googleplex."
+imageCredit: "Misaochan2 · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Googleplex.jpg"
+imageLicense: "CC BY-SA 4.0"
+imageWidth: "1267"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
 > Перевод с английского выполнен с помощью AI и вычитан. [Оригинал на английском](/articles/2026-11-10-google-ai-agents-technical-playbook). [Исходный документ автора](https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit).

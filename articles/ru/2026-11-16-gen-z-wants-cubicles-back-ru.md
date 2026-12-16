@@ -11,11 +11,18 @@ originalSlug: "2026-11-16-gen-z-wants-cubicles-back"
 translationKey: "2026-11-16-gen-z-wants-cubicles-back"
 source: "Alex Lindholm — Google Docs"
 sourceUrl: "https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit"
-image: "/media/articles/editorial/2026-11-16-gen-z-wants-cubicles-back.svg"
-imageAlt: "Тихое личное рабочее место внутри открытого офиса"
-imageType: "editorial"
+image: "/media/articles/photography/commons-7ef2e90852266e.webp"
+imageAlt: "Офис с рабочими кабинками"
+imageType: "photo"
 metaDescription: "Возвращение кубиклов — на самом деле запрос на концентрацию, приватность и контроль над рабочей средой."
 relatedArticles: []
+imageCaption: "Офис с рабочими кабинками."
+imageCredit: "Loadmaster (David R. Tribble) · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Office-Cubicals-5205.jpg"
+imageLicense: "CC BY-SA 3.0"
+imageWidth: "1267"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/"
 ---
 
 > Перевод с английского выполнен с помощью AI и вычитан. [Оригинал на английском](/articles/2026-11-16-gen-z-wants-cubicles-back). [Исходный документ автора](https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit).

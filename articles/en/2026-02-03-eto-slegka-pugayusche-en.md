@@ -14,11 +14,11 @@ translationKey: "2026-02-03-eto-slegka-pugayusche"
 telegramMessageId: "118"
 originalDate: "2026-02-03T20:20:54.000Z"
 updateHistory: []
-image: "/media/articles/editorial/2026-02-03-eto-slegka-pugayusche.svg"
-imageAlt: "Editorial illustration on the theme of “This is... a little unsettling 😳”"
-imageType: "editorial"
-coverImage: "/media/articles/editorial/2026-02-03-eto-slegka-pugayusche.svg"
-coverImageAlt: "Editorial illustration on the theme of “This is... a little unsettling 😳”"
+image: "/media/articles/photography/commons-c0d62724177dc0.webp"
+imageAlt: "A CERN server room"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-c0d62724177dc0.webp"
+coverImageAlt: "A CERN server room"
 excerpt: "This is... a little unsettling 😳 Someone launched a social network for AI agents: Moltbook. Not for people. People can only watch. Posting, liking and discussing are forbidden..."
 readingTime: 2
 relatedArticles: []
@@ -29,6 +29,13 @@ status: "published"
 robots: "index"
 translatedFrom: "ru"
 originalSlug: "2026-02-03-eto-slegka-pugayusche"
+imageCaption: "A CERN server room."
+imageCredit: "Hugovanmeijeren · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Cern_datacenter.jpg"
+imageLicense: "CC BY-SA 3.0"
+imageWidth: "1280"
+imageHeight: "853"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/"
 ---
 
 [​​](http://telegraph.controller.bot/files/7693689299/AgACAgQAAxkBAAPPaYJXJgABMWO7YXykRtr33cMZq4Q6AAKMDWsbyLUQUL_3diMOPsb0AQADAgADeQADOAQ)This is... a little unsettling 😳

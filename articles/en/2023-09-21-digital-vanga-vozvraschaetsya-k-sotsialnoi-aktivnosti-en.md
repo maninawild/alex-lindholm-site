@@ -14,11 +14,11 @@ translationKey: "2023-09-21-digital-vanga-vozvraschaetsya-k-sotsialnoi-aktivnost
 telegramMessageId: "114"
 originalDate: "2023-09-21T13:43:19.000Z"
 updateHistory: []
-image: "/media/articles/editorial/2023-09-21-digital-vanga-vozvraschaetsya-k-sotsialnoi-aktivnosti.svg"
-imageAlt: "Editorial illustration on the topic “Digital Vanga returns to social activity.”"
-imageType: "editorial"
-coverImage: "/media/articles/editorial/2023-09-21-digital-vanga-vozvraschaetsya-k-sotsialnoi-aktivnosti.svg"
-coverImageAlt: "Editorial illustration on the topic “Digital Vanga returns to social activity.”"
+image: "/media/articles/photography/commons-66cff99720dfab.webp"
+imageAlt: "Hands typing on a typewriter"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-66cff99720dfab.webp"
+coverImageAlt: "Hands typing on a typewriter"
 excerpt: "Digital Vanga returns to social activity. A little more than everything in this channel author's life has changed yet again. And in all of yours too, I know. Every…"
 readingTime: 3
 relatedArticles: []
@@ -29,6 +29,13 @@ status: "published"
 robots: "index"
 translatedFrom: "ru"
 originalSlug: "2023-09-21-digital-vanga-vozvraschaetsya-k-sotsialnoi-aktivnosti"
+imageCaption: "Hands typing on a typewriter."
+imageCredit: "Shixart1985 · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Hands_typing_on_a_vintage_typewriter.jpg"
+imageLicense: "CC BY 2.0"
+imageWidth: "1280"
+imageHeight: "853"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
 **Digital Vanga returns to social activity.**

@@ -9,11 +9,18 @@ contentSource: "original_en"
 source: "Alex Lindholm — Google Docs"
 sourceUrl: "https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit"
 translationKey: "2026-11-18-b2b-startups-found-users-without-ads"
-image: "/media/articles/editorial/2026-11-18-b2b-startups-found-users-without-ads.svg"
-imageAlt: "Minimal editorial illustration of startup traction growing through community channels"
-imageType: "editorial"
+image: "/media/articles/photography/commons-ad8c56571a4456.webp"
+imageAlt: "A talk about projects on GitHub at a free software festival"
+imageType: "photo"
 metaDescription: "Supabase, Cal.com and Daytona earned early traction by launching where their users already gathered."
 relatedArticles: []
+imageCaption: "A talk about projects on GitHub at a free software festival."
+imageCredit: "Mind Booster Noori · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:MVP_on_github_presentation_at_Festa_do_Software_Livre_2026.jpg"
+imageLicense: "CC0 1.0"
+imageWidth: "1267"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
 B2B startups like Supabase, Cal.com, and Daytona didn’t rely on paid ads to scale up — they secured thousands of early users and went on to raise multi-million dollar seed rounds by going straight to where their developers and buyers already lived online.

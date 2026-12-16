@@ -11,11 +11,11 @@ source: "Alex Lindholm"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/2026-03-22-founders-keep-asking.svg"
-imageAlt: "Редакционная иллюстрация на тему «Startup Ecosystems»: Основатели постоянно спрашивают:"
-imageType: "editorial"
-coverImage: "/media/articles/editorial/2026-03-22-founders-keep-asking.svg"
-coverImageAlt: "Редакционная иллюстрация на тему «Startup Ecosystems»: Основатели постоянно спрашивают:"
+image: "/media/articles/photography/commons-af646039357e22.webp"
+imageAlt: "Человек читает газету"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-af646039357e22.webp"
+coverImageAlt: "Человек читает газету"
 excerpt: "Где на самом деле учатся понимать стартапы? Не по одной книге и не у одного наставника, а постоянно следя за теми, кто создаёт, финансирует и масштабирует компании."
 readingTime: 2
 relatedArticles: []
@@ -27,6 +27,13 @@ robots: "index"
 translatedFrom: "en"
 originalSlug: "2026-03-22-founders-keep-asking"
 translationKey: "2026-03-22-founders-keep-asking"
+imageCaption: "Человек читает газету."
+imageCredit: "Alaskan Dude · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Reading_newspaper.jpg"
+imageLicense: "CC BY 2.0"
+imageWidth: "557"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
 Основатели постоянно спрашивают:

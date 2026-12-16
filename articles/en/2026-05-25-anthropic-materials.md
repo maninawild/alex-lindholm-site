@@ -17,6 +17,16 @@ openGraphTitle: "Anthropic materials"
 openGraphDescription: "Big update from Anthropic that early-stage founders will probably love 👀 Claude for Legal. And finally this feels less like “AI chatbot for lawyers”… and..."
 relatedArticles: []
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
+image: "/media/articles/photography/commons-011ef4188fbc0b.webp"
+imageType: "photo"
+imageAlt: "Shelves of law books in a library"
+imageCaption: "Shelves of law books in a library."
+imageCredit: "Saada.abdool · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Law_library.jpg"
+imageLicense: "CC BY-SA 4.0"
+imageWidth: "1267"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
 Big update from Anthropic that early-stage founders will probably love 👀

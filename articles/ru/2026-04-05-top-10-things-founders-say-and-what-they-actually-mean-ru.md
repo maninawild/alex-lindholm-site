@@ -11,11 +11,11 @@ source: "Alex Lindholm"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/2026-04-05-top-10-things-founders-say-and-what-they-actually-mean.svg"
-imageAlt: "Редакционная иллюстрация на тему «Человекоцентричный ИИ»: 10 фраз основателей… и что они на самом деле означают 👇"
-imageType: "editorial"
-coverImage: "/media/articles/editorial/2026-04-05-top-10-things-founders-say-and-what-they-actually-mean.svg"
-coverImageAlt: "Редакционная иллюстрация на тему «Человекоцентричный ИИ»: 10 фраз основателей… и что они на самом деле означают 👇"
+image: "/media/articles/photography/commons-e97ab451035e02.webp"
+imageAlt: "Участники совместной рабочей сессии"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-e97ab451035e02.webp"
+coverImageAlt: "Участники совместной рабочей сессии"
 excerpt: "10 фраз основателей… и что они на самом деле означают 👇 «Мы разработали собственный ИИ» — вызываем API. «Мы выросли на 200%» — с 3 пользователей до 9…"
 readingTime: 1
 relatedArticles: []
@@ -27,6 +27,13 @@ robots: "index"
 translatedFrom: "en"
 originalSlug: "2026-04-05-top-10-things-founders-say-and-what-they-actually-mean"
 translationKey: "2026-04-05-top-10-things-founders-say-and-what-they-actually-mean"
+imageCaption: "Участники совместной рабочей сессии."
+imageCredit: "Leo Jiménez · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Collaborative_work_2.jpg"
+imageLicense: "CC BY 4.0"
+imageWidth: "1280"
+imageHeight: "719"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/4.0/"
 ---
 
 10 фраз основателей… и что они на самом деле означают 👇

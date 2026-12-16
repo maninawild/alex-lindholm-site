@@ -17,6 +17,16 @@ openGraphTitle: "AI for teams"
 openGraphDescription: "Most companies are approaching AI automation backwards. They start with tools. Not with problems. So they end up with: 10 dashboards 5 disconnected automat..."
 relatedArticles: []
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
+image: "/media/articles/photography/commons-53c3febc0b558b.webp"
+imageType: "photo"
+imageAlt: "A team working together"
+imageCaption: "A team working together."
+imageCredit: "Ericjem · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Working_as_a_team.jpg"
+imageLicense: "CC BY-SA 4.0"
+imageWidth: "1280"
+imageHeight: "720"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
 Most companies are approaching AI automation backwards.

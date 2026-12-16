@@ -9,11 +9,18 @@ contentSource: "original_en"
 source: "Alex Lindholm — Google Docs"
 sourceUrl: "https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit"
 translationKey: "2026-11-11-grok-startup-program"
-image: "/media/articles/editorial/2026-11-11-grok-startup-program.svg"
-imageAlt: "Minimal editorial illustration of startup runway supported by AI credits"
-imageType: "editorial"
+image: "/media/articles/photography/commons-1d977784bbca54.webp"
+imageAlt: "Server racks in a data centre"
+imageType: "photo"
 metaDescription: "What early-stage founders should know about the Grok Startup Program and its free AI credits."
 relatedArticles: []
+imageCaption: "Server racks in a data centre."
+imageCredit: "Marshallcochran · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Inside_Data_Center.jpg"
+imageLicense: "CC BY-SA 4.0"
+imageWidth: "625"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
 SpaceAI just gave early-stage founders a pretty good reason to look at Grok.

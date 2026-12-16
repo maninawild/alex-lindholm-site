@@ -13,6 +13,16 @@ source: "LinkedIn"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 metaDescription: "GLM-5.3-Flash показывает, как open-weight модели захватывают середину AI-рынка за счёт цены, контекста и гибкости."
 relatedArticles: []
+image: "/media/articles/photography/commons-7fc7cca4751592.webp"
+imageType: "photo"
+imageAlt: "Фотография графического процессора NVIDIA"
+imageCaption: "Фотография графического процессора NVIDIA."
+imageCredit: "Mickael Courtiade · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:NVIDIA_GPU.jpg"
+imageLicense: "CC BY 2.0"
+imageWidth: "1280"
+imageHeight: "853"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
 > Перевод с английского выполнен с помощью AI. [Оригинал на английском](/articles/2026-09-14-glm-5-3-flash-and-the-open-source-middle). Если вы заметили неточность в переводе, пожалуйста, свяжитесь с автором.

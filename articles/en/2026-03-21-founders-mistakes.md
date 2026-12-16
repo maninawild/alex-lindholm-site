@@ -15,6 +15,16 @@ openGraphTitle: "founders’ mistakes"
 openGraphDescription: "Founders keep asking me one thing: “What should I actually read?” 📚 After working with early-stage founders across Europe, one pattern is clear to me: The..."
 relatedArticles: []
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
+image: "/media/articles/photography/commons-e4c21e922ad1f1.webp"
+imageType: "photo"
+imageAlt: "A student working in a library"
+imageCaption: "A student working in a library."
+imageCredit: "Bathsofm · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Student_in_library.jpg"
+imageLicense: "CC BY 3.0"
+imageWidth: "634"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/3.0/"
 ---
 
 Founders keep asking me one thing:

@@ -10,6 +10,16 @@ source: "LinkedIn"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 metaDescription: "Old org charts, processes and industry assumptions are human decisions, not physics. Founders should question the constraints everyone stopped noticing."
 relatedArticles: []
+image: "/media/articles/photography/commons-40d5c746c598a7.webp"
+imageType: "photo"
+imageAlt: "Desks in an open-plan office"
+imageCaption: "Desks in an open-plan office."
+imageCredit: "Linktech Australia · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Office_desks_overview.jpg"
+imageLicense: "CC BY-SA 4.0"
+imageWidth: "534"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
 In 1994, Steve Jobs said something founders still forget the moment their company starts growing:

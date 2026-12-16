@@ -13,6 +13,16 @@ source: "LinkedIn"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 metaDescription: "Стратегическая логика предполагаемого приобретения Hugging Face компанией Nvidia и последствия для open-source AI."
 relatedArticles: []
+image: "/media/articles/photography/commons-3fc8ac588cd548.webp"
+imageType: "photo"
+imageAlt: "Клеман Деланг, сооснователь Hugging Face, в интервью theCUBE"
+imageCaption: "Клеман Деланг, сооснователь Hugging Face, в интервью theCUBE."
+imageCredit: "SiliconANGLE theCUBE · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Cl%C3%A9ment_Delangue_on_SiliconANGLE_theCUBE.jpg"
+imageLicense: "CC BY 3.0"
+imageWidth: "888"
+imageHeight: "640"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/3.0/"
 ---
 
 > Перевод с английского выполнен с помощью AI. [Оригинал на английском](/articles/2026-09-12-nvidia-is-acquiring-hugging-face-for-12-9b). Если вы заметили неточность в переводе, пожалуйста, свяжитесь с автором.

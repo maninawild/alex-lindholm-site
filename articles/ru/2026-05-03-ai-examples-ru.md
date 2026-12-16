@@ -11,11 +11,11 @@ source: "Alex Lindholm"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/2026-05-03-ai-examples.svg"
-imageAlt: "Редакционная иллюстрация на тему «Человекоцентричный ИИ»: Примеры применения ИИ"
-imageType: "editorial"
-coverImage: "/media/articles/editorial/2026-05-03-ai-examples.svg"
-coverImageAlt: "Редакционная иллюстрация на тему «Человекоцентричный ИИ»: Примеры применения ИИ"
+image: "/media/articles/photography/commons-fe22a2637df52d.webp"
+imageAlt: "Фасад штаб-квартиры SEC в Вашингтоне"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-fe22a2637df52d.webp"
+coverImageAlt: "Фасад штаб-квартиры SEC в Вашингтоне"
 excerpt: "С корпоративным языком происходит кое-что забавное. Документы для SEC начинают звучать одинаково 😅 Напомню: SEC — одна из самых влиятельных организаций…"
 readingTime: 2
 relatedArticles: []
@@ -26,6 +26,13 @@ status: "published"
 translatedFrom: "en"
 originalSlug: "2026-05-03-ai-examples"
 translationKey: "2026-05-03-ai-examples"
+imageCaption: "Фасад штаб-квартиры SEC в Вашингтоне."
+imageCredit: "David (Flickr user: dbking) · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Facade_of_the_U.S._Securities_and_Exchange_Commission_headquarters,_Washington,_D.C.jpg"
+imageLicense: "CC BY 2.0"
+imageWidth: "1152"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
 С корпоративным языком происходит кое-что забавное.

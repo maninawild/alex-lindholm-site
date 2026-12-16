@@ -11,11 +11,11 @@ source: "LinkedIn"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/default.svg"
-imageAlt: "Редакционная иллюстрация к статье «Человеческий контакт становится премиальным продуктом»"
-imageType: "editorial"
-coverImage: "/media/articles/editorial/default.svg"
-coverImageAlt: "Редакционная иллюстрация к статье «Человеческий контакт становится премиальным продуктом»"
+image: "/media/articles/photography/commons-e97ab451035e02.webp"
+imageAlt: "Участники совместной рабочей сессии"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-e97ab451035e02.webp"
+coverImageAlt: "Участники совместной рабочей сессии"
 excerpt: "ИИ делает коммуникацию дешевле и масштабнее, а живой человеческий контакт, доверие и личное общение становятся ценнее."
 readingTime: 1
 relatedArticles: []
@@ -26,6 +26,13 @@ status: "published"
 translatedFrom: "en"
 originalSlug: "2026-08-31-human-contact-is-becoming-a-premium-product"
 translationKey: "2026-08-31-human-contact-is-becoming-a-premium-product"
+imageCaption: "Участники совместной рабочей сессии."
+imageCredit: "Leo Jiménez · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Collaborative_work_2.jpg"
+imageLicense: "CC BY 4.0"
+imageWidth: "1280"
+imageHeight: "719"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/4.0/"
 ---
 
 ИИ многое автоматизирует. Но, очевидно, не заменит всё.

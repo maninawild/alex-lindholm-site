@@ -11,11 +11,11 @@ source: "Alex Lindholm"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/2026-03-24-using-ai.svg"
-imageAlt: "Редакционная иллюстрация об ИИ, ориентированном на человека: Использование ИИ"
-imageType: "editorial"
-coverImage: "/media/articles/editorial/2026-03-24-using-ai.svg"
-coverImageAlt: "Редакционная иллюстрация об ИИ, ориентированном на человека: Использование ИИ"
+image: "/media/articles/photography/commons-e97ab451035e02.webp"
+imageAlt: "Участники совместной рабочей сессии"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-e97ab451035e02.webp"
+coverImageAlt: "Участники совместной рабочей сессии"
 excerpt: "Выгорание основателей реально. И нет, «привлечь энергию», как инвестиционный раунд, нельзя 😅 Иногда основателю просто нужен человеческий разговор."
 readingTime: 1
 relatedArticles: []
@@ -27,6 +27,13 @@ robots: "index"
 translatedFrom: "en"
 originalSlug: "2026-03-24-using-ai"
 translationKey: "2026-03-24-using-ai"
+imageCaption: "Участники совместной рабочей сессии."
+imageCredit: "Leo Jiménez · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Collaborative_work_2.jpg"
+imageLicense: "CC BY 4.0"
+imageWidth: "1280"
+imageHeight: "719"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/4.0/"
 ---
 
 Выгорание основателей реально. И нет, «привлечь энергию», как инвестиционный раунд, нельзя 😅

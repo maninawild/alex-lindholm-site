@@ -11,11 +11,11 @@ source: "Alex Lindholm"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/2026-04-08-everyone-talks-about-fundraising-like-it-s-step-one.svg"
-imageAlt: "Редакционная иллюстрация на тему «Человекоцентричный ИИ»: Все говорят о привлечении инвестиций так, будто это первый шаг."
-imageType: "editorial"
-coverImage: "/media/articles/editorial/2026-04-08-everyone-talks-about-fundraising-like-it-s-step-one.svg"
-coverImageAlt: "Редакционная иллюстрация на тему «Человекоцентричный ИИ»: Все говорят о привлечении инвестиций так, будто это первый шаг."
+image: "/media/articles/photography/commons-46d58e287f184e.webp"
+imageAlt: "Участники HackUTD VIII показывают проект"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-46d58e287f184e.webp"
+coverImageAlt: "Участники HackUTD VIII показывают проект"
 excerpt: "Все говорят о привлечении инвестиций так, будто это первый шаг. Будто нужно разрешение, прежде чем создавать что-то настоящее. Но посмотрите: Zoho — $1,4 млрд…"
 readingTime: 2
 relatedArticles: []
@@ -27,6 +27,13 @@ robots: "index"
 translatedFrom: "en"
 originalSlug: "2026-04-08-everyone-talks-about-fundraising-like-it-s-step-one"
 translationKey: "2026-04-08-everyone-talks-about-fundraising-like-it-s-step-one"
+imageCaption: "Участники HackUTD VIII показывают проект."
+imageCredit: "PascalCase-abrupt-kebab · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:HackUTD_VIII_Participants_Presenting_a_Project.jpg"
+imageLicense: "CC BY-SA 4.0"
+imageWidth: "1280"
+imageHeight: "853"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
 Все говорят о привлечении инвестиций так, будто это первый шаг.

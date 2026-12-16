@@ -17,6 +17,16 @@ openGraphTitle: "Top 10 things founders say… and what they actually mean 👇"
 openGraphDescription: "Top 10 things founders say… and what they actually mean 👇 “We built proprietary AI” → we’re calling an API “We grew 200% last month” → from 3 users to 9 “..."
 relatedArticles: []
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
+image: "/media/articles/photography/commons-e97ab451035e02.webp"
+imageType: "photo"
+imageAlt: "Participants in a collaborative working session"
+imageCaption: "Participants in a collaborative working session."
+imageCredit: "Leo Jiménez · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Collaborative_work_2.jpg"
+imageLicense: "CC BY 4.0"
+imageWidth: "1280"
+imageHeight: "719"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/4.0/"
 ---
 
 Top 10 things founders say… and what they actually mean 👇

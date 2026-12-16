@@ -17,6 +17,16 @@ openGraphTitle: "Zuckerberg"
 openGraphDescription: "Something big just happened… as usual quietly. @Chan Zuckerberg Initiative is committing $500M into AI + biology. Not a grant, not a side experiment. A ser..."
 relatedArticles: []
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
+image: "/media/articles/photography/commons-58f6d382ca80f9.webp"
+imageType: "photo"
+imageAlt: "The Chan Zuckerberg Biohub building in San Francisco"
+imageCaption: "The Chan Zuckerberg Biohub building in San Francisco."
+imageCredit: "9yz · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:499_Illinois_St.,_San_Francisco_-_Facade_1.jpg"
+imageLicense: "CC BY 4.0"
+imageWidth: "1280"
+imageHeight: "854"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/4.0/"
 ---
 
 Something big just happened… as usual quietly.

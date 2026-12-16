@@ -17,6 +17,16 @@ openGraphTitle: "founders’ mistakes"
 openGraphDescription: "Paul Graham’s “18 Mistakes That Kill Startups” should be mandatory reading for every founder. Not because it tells you how to build a startup. But because..."
 relatedArticles: []
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
+image: "/media/articles/photography/commons-7bf60775e1d067.webp"
+imageType: "photo"
+imageAlt: "A researcher and participant during an interface usability test"
+imageCaption: "A researcher and participant during an interface usability test."
+imageCredit: "Samuel Mann · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Project_User_Experience_Testing_%289719939867%29.jpg"
+imageLicense: "CC BY 2.0"
+imageWidth: "1280"
+imageHeight: "857"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
 Paul Graham’s “18 Mistakes That Kill Startups” should be mandatory reading for every founder.

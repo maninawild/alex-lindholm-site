@@ -11,11 +11,18 @@ originalSlug: "2026-11-11-grok-startup-program"
 translationKey: "2026-11-11-grok-startup-program"
 source: "Alex Lindholm — Google Docs"
 sourceUrl: "https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit"
-image: "/media/articles/editorial/2026-11-11-grok-startup-program.svg"
-imageAlt: "Минималистичная иллюстрация runway стартапа, поддержанного AI-кредитами"
-imageType: "editorial"
+image: "/media/articles/photography/commons-1d977784bbca54.webp"
+imageAlt: "Серверные стойки в дата-центре"
+imageType: "photo"
 metaDescription: "Что основателям ранних стартапов стоит знать о бесплатных AI-кредитах Grok Startup Program."
 relatedArticles: []
+imageCaption: "Серверные стойки в дата-центре."
+imageCredit: "Marshallcochran · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Inside_Data_Center.jpg"
+imageLicense: "CC BY-SA 4.0"
+imageWidth: "625"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
 > Перевод с английского выполнен с помощью AI и вычитан. [Оригинал на английском](/articles/2026-11-11-grok-startup-program). [Исходный документ автора](https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit).

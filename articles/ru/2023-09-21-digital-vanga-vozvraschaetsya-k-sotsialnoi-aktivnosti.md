@@ -22,6 +22,16 @@ openGraphTitle: "Digital Ванга возвращается к социальн
 openGraphDescription: "Digital Ванга возвращается к социальной активности. У автора канала в жизни в очередной раз поменялось чуть больше, чем всё. Да и у вас всех, знаю. Каждый..."
 relatedArticles: []
 status: "published"
+image: "/media/articles/photography/commons-66cff99720dfab.webp"
+imageType: "photo"
+imageAlt: "Руки за печатной машинкой"
+imageCaption: "Руки за печатной машинкой."
+imageCredit: "Shixart1985 · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Hands_typing_on_a_vintage_typewriter.jpg"
+imageLicense: "CC BY 2.0"
+imageWidth: "1280"
+imageHeight: "853"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
 **Digital Ванга возвращается к социальной активности.**

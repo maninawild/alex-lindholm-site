@@ -11,11 +11,11 @@ source: "Alex Lindholm"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/2026-04-03-something-subtle-just-changed-in-fintech.svg"
-imageAlt: "Редакционная иллюстрация на тему человекоцентричного ИИ: В финтехе только что произошло едва заметное изменение."
-imageType: "editorial"
-coverImage: "/media/articles/editorial/2026-04-03-something-subtle-just-changed-in-fintech.svg"
-coverImageAlt: "Редакционная иллюстрация на тему человекоцентричного ИИ: В финтехе только что произошло едва заметное изменение."
+image: "/media/articles/photography/commons-e06fcdff29bd13.webp"
+imageAlt: "Бесконтактная оплата через терминал"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-e06fcdff29bd13.webp"
+coverImageAlt: "Бесконтактная оплата через терминал"
 excerpt: "В финтехе только что произошло едва заметное изменение. Но оно больше, чем кажется. ИИ теперь может перемещать деньги. Проблема? Никто толком не готов ему это доверить. Поэтому крупнейшие игроки…"
 readingTime: 1
 relatedArticles: []
@@ -27,6 +27,13 @@ robots: "index"
 translatedFrom: "en"
 originalSlug: "2026-04-03-something-subtle-just-changed-in-fintech"
 translationKey: "2026-04-03-something-subtle-just-changed-in-fintech"
+imageCaption: "Бесконтактная оплата через терминал."
+imageCredit: "SirRuddy · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Contactless-payment.jpg"
+imageLicense: "CC BY-SA 4.0"
+imageWidth: "1267"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
 В финтехе только что произошло едва заметное изменение.

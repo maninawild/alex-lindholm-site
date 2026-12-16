@@ -11,11 +11,11 @@ source: "LinkedIn"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/default.svg"
-imageAlt: "Редакционная иллюстрация на тему «Будущее труда»: У следующей крупной профессии в ИИ, возможно, ещё нет названия"
-imageType: "editorial"
-coverImage: "/media/articles/editorial/default.svg"
-coverImageAlt: "Редакционная иллюстрация на тему «Будущее труда»: У следующей крупной профессии в ИИ, возможно, ещё нет названия"
+image: "/media/articles/photography/commons-53c3febc0b558b.webp"
+imageAlt: "Команда за совместной работой"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-53c3febc0b558b.webp"
+coverImageAlt: "Команда за совместной работой"
 excerpt: "Специалисты по внедрению ИИ могут стать следующей крупной категорией услуг для миллионов компаний, осваивающих уже существующие инструменты."
 readingTime: 1
 relatedArticles: []
@@ -26,6 +26,13 @@ status: "published"
 translatedFrom: "en"
 originalSlug: "2026-08-10-the-next-major-ai-job-may-not-have-a-name-yet"
 translationKey: "2026-08-10-the-next-major-ai-job-may-not-have-a-name-yet"
+imageCaption: "Команда за совместной работой."
+imageCredit: "Ericjem · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Working_as_a_team.jpg"
+imageLicense: "CC BY-SA 4.0"
+imageWidth: "1280"
+imageHeight: "720"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
 У следующей крупной профессии в ИИ, возможно, ещё нет названия.

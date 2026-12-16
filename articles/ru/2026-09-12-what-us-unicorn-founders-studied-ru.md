@@ -9,13 +9,20 @@ contentSource: "original_en"
 translatedFrom: "en"
 originalSlug: "2026-09-12-what-us-unicorn-founders-studied"
 translationKey: "2026-09-12-what-us-unicorn-founders-studied"
-imageType: "editorial"
-imageAlt: "Диаграмма направлений образования основателей американских единорогов."
-image: "/media/articles/editorial/2026-09-12-unicorn-founders-education.png"
+imageType: "photo"
+imageAlt: "Занятие в бизнес-школе Стэнфорда"
+image: "/media/articles/photography/commons-ac2113cb3cac32.webp"
 source: "LinkedIn"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 metaDescription: "Почти 30% основателей американских единорогов изучали Computer Science, но 42,7% пришли не из STEM."
 relatedArticles: []
+imageCaption: "Занятие в бизнес-школе Стэнфорда."
+imageCredit: "Skiracheng · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Lars_Dalgaard_teaching_class_at_Stanford_University,_GSB.JPG"
+imageLicense: "CC BY-SA 3.0"
+imageWidth: "712"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/"
 ---
 
 > Перевод с английского выполнен с помощью AI. [Оригинал на английском](/articles/2026-09-12-what-us-unicorn-founders-studied). Если вы заметили неточность в переводе, пожалуйста, свяжитесь с автором.
@@ -29,6 +36,8 @@ relatedArticles: []
 - Computer Science - 29%.
 - Economics, Business and Finance - 23,8%.
 - Engineering без CS - 11,5%.
+
+![Образование основателей американских единорогов: информатика 29%, бизнес и экономика 23,8%, инженерия 11,5%](/media/articles/editorial/2026-09-12-unicorn-founders-education.png)
 
 Если объединить CS, Engineering, Sciences и Math, STEM даёт 57,3%.
 

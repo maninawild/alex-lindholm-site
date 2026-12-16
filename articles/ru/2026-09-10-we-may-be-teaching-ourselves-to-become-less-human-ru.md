@@ -11,11 +11,18 @@ originalSlug: "2026-09-10-we-may-be-teaching-ourselves-to-become-less-human"
 translationKey: "2026-09-10-we-may-be-teaching-ourselves-to-become-less-human"
 source: "LinkedIn"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
-image: "/media/articles/editorial/2026-09-10-human-ai-verification.webp"
-imageAlt: "Иллюстрация о том, как похожий на человека AI меняет восприятие человеческого поведения"
-imageType: "editorial"
+image: "/media/articles/photography/commons-3525dff912ea40.webp"
+imageAlt: "Люди идут по улице со смартфонами"
+imageType: "photo"
 metaDescription: "По мере того как AI становится более похожим на человека, он может менять и наше представление о нормальном человеческом поведении."
 relatedArticles: []
+imageCaption: "Люди идут по улице со смартфонами."
+imageCredit: "Rawpixel Ltd · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:PhonesWhilstWalking.jpg"
+imageLicense: "CC BY 2.0"
+imageWidth: "1280"
+imageHeight: "854"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
 > Перевод с английского выполнен с помощью AI. [Оригинал на английском](/articles/2026-09-10-we-may-be-teaching-ourselves-to-become-less-human). Если вы заметили неточность в переводе, пожалуйста, свяжитесь с автором.

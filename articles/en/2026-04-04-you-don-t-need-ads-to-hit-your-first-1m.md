@@ -17,6 +17,16 @@ openGraphTitle: "You don’t need ads to hit your first $1M."
 openGraphDescription: "You don’t need ads to hit your first $1M. You need distribution. And one of the most underrated places to build it? Reddit. No budgets. No influencers. No..."
 relatedArticles: []
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
+image: "/media/articles/photography/commons-28ed213a3df7cb.webp"
+imageType: "photo"
+imageAlt: "Reddit co-founder Alexis Ohanian at SXSW"
+imageCaption: "Reddit co-founder Alexis Ohanian at SXSW."
+imageCredit: "Ståle Grut / NRKbeta · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Reddit%27s_Alexis_Ohanian_%40_SXSW_2017_%2833419978745%29.jpg"
+imageLicense: "CC BY-SA 2.0"
+imageWidth: "1280"
+imageHeight: "853"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/"
 ---
 
 You don’t need ads to hit your first $1M.

@@ -17,6 +17,16 @@ openGraphTitle: "Nebius investment"
 openGraphDescription: "From “toxic legacy” to $27B deals. Nebius is scaling fast – but to earn trust is a bit different story. Nebius (ex-Yandex N.V.) just signed a $27B AI infra..."
 relatedArticles: []
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
+image: "/media/articles/photography/commons-0cc3922394deaf.webp"
+imageType: "photo"
+imageAlt: "A BalticServers server room"
+imageCaption: "A BalticServers server room."
+imageCredit: "BalticServers.com · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg"
+imageLicense: "CC BY-SA 3.0"
+imageWidth: "1280"
+imageHeight: "850"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/"
 ---
 
 From “toxic legacy” to $27B deals.

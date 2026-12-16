@@ -11,11 +11,11 @@ source: "Alex Lindholm"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/2026-04-04-you-don-t-need-ads-to-hit-your-first-1m.svg"
-imageAlt: "Редакционная иллюстрация об психологии основателей: Для первого $1 млн вам не нужна реклама."
-imageType: "editorial"
-coverImage: "/media/articles/editorial/2026-04-04-you-don-t-need-ads-to-hit-your-first-1m.svg"
-coverImageAlt: "Редакционная иллюстрация об психологии основателей: Для первого $1 млн вам не нужна реклама."
+image: "/media/articles/photography/commons-28ed213a3df7cb.webp"
+imageAlt: "Алексис Оганян, сооснователь Reddit, на SXSW"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-28ed213a3df7cb.webp"
+coverImageAlt: "Алексис Оганян, сооснователь Reddit, на SXSW"
 excerpt: "Чтобы дойти до первого $1 млн, вам нужна дистрибуция. Одно из самых недооценённых мест для неё — Reddit: внимание и доверие без рекламного бюджета."
 readingTime: 2
 relatedArticles: []
@@ -27,6 +27,13 @@ robots: "index"
 translatedFrom: "en"
 originalSlug: "2026-04-04-you-don-t-need-ads-to-hit-your-first-1m"
 translationKey: "2026-04-04-you-don-t-need-ads-to-hit-your-first-1m"
+imageCaption: "Алексис Оганян, сооснователь Reddit, на SXSW."
+imageCredit: "Ståle Grut / NRKbeta · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Reddit%27s_Alexis_Ohanian_%40_SXSW_2017_%2833419978745%29.jpg"
+imageLicense: "CC BY-SA 2.0"
+imageWidth: "1280"
+imageHeight: "853"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/"
 ---
 
 Для первого $1 млн вам не нужна реклама.

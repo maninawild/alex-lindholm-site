@@ -11,11 +11,11 @@ source: "Alex Lindholm"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/2026-04-13-funny-how-building-software-changed.svg"
-imageAlt: "Редакционная иллюстрация об ИИ, ориентированном на человека: Забавно, как изменилась разработка ПО."
-imageType: "editorial"
-coverImage: "/media/articles/editorial/2026-04-13-funny-how-building-software-changed.svg"
-coverImageAlt: "Редакционная иллюстрация об ИИ, ориентированном на человека: Забавно, как изменилась разработка ПО."
+image: "/media/articles/photography/commons-859471a458a65d.webp"
+imageAlt: "Код на экране ноутбука"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-859471a458a65d.webp"
+coverImageAlt: "Код на экране ноутбука"
 excerpt: "Забавно, как изменилась разработка ПО. Цель та же, хаос совсем другой 😅 1 — Waterfall: планируем на 12–18 месяцев и выпускаем то, что имело смысл… год назад."
 readingTime: 9
 relatedArticles: []
@@ -27,6 +27,13 @@ robots: "index"
 translatedFrom: "en"
 originalSlug: "2026-04-13-funny-how-building-software-changed"
 translationKey: "2026-04-13-funny-how-building-software-changed"
+imageCaption: "Код на экране ноутбука."
+imageCredit: "Negative Space · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Laptop_Programmcode.jpg"
+imageLicense: "CC0 1.0"
+imageWidth: "1280"
+imageHeight: "853"
+imageLicenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
 Забавно, как изменилась разработка ПО.

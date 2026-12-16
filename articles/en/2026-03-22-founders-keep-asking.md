@@ -17,6 +17,16 @@ openGraphTitle: "Founders keep asking:"
 openGraphDescription: "Founders keep asking: “Where do you actually learn how startups work?” 🤔 Not from one book. Not from one mentor. But by consistently following people who..."
 relatedArticles: []
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
+image: "/media/articles/photography/commons-af646039357e22.webp"
+imageType: "photo"
+imageAlt: "A person reading a newspaper"
+imageCaption: "A person reading a newspaper."
+imageCredit: "Alaskan Dude · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Reading_newspaper.jpg"
+imageLicense: "CC BY 2.0"
+imageWidth: "557"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
 Founders keep asking:

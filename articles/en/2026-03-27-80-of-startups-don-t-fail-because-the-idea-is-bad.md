@@ -17,6 +17,16 @@ openGraphTitle: "80% of startups don’t fail because the idea is bad."
 openGraphDescription: "80% of startups don’t fail because the idea is bad. They fail before they ever get to their first dollar. No traction. No distribution. No clear playbook...."
 relatedArticles: []
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
+image: "/media/articles/photography/commons-bec349f70c7152.webp"
+imageType: "photo"
+imageAlt: "Testing a paper prototype"
+imageCaption: "Testing a paper prototype."
+imageCredit: "Samuel Mann · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:ELivingCampus_Paper_Prototype.jpg"
+imageLicense: "CC BY 2.0"
+imageWidth: "660"
+imageHeight: "513"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
 80% of startups don’t fail because the idea is bad.

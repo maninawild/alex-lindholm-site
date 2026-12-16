@@ -17,6 +17,16 @@ openGraphTitle: "Something interesting is happening around The Hague and South H
 openGraphDescription: "Something interesting is happening around The Hague and South Holland. And at the same time, something is clearly missing. We have strong universities. Ser..."
 relatedArticles: []
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
+image: "/media/articles/photography/commons-cbb468de63b675.webp"
+imageType: "photo"
+imageAlt: "The Hague Central railway station"
+imageCaption: "The Hague Central railway station."
+imageCredit: "Vincent van Zeijst · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Netherlands,_The_Hague_%28Den_Haag%29,_Central_Station_01.jpg"
+imageLicense: "CC BY-SA 3.0"
+imageWidth: "1280"
+imageHeight: "918"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/"
 ---
 
 Something interesting is happening around The Hague and South Holland.

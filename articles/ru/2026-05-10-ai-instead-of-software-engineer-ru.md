@@ -11,11 +11,11 @@ source: "Alex Lindholm"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/2026-05-10-ai-instead-of-software-engineer.svg"
-imageAlt: "Редакционная иллюстрация на тему человекоцентричного ИИ: ИИ вместо инженера-программиста"
-imageType: "editorial"
-coverImage: "/media/articles/editorial/2026-05-10-ai-instead-of-software-engineer.svg"
-coverImageAlt: "Редакционная иллюстрация на тему человекоцентричного ИИ: ИИ вместо инженера-программиста"
+image: "/media/articles/photography/commons-04e023ada8a0e9.webp"
+imageAlt: "Разработчик за отладкой кода"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-04e023ada8a0e9.webp"
+coverImageAlt: "Разработчик за отладкой кода"
 excerpt: "Услышав «инженер-программист», люди всё ещё представляют большие технологические компании. Приложения. Продуктовые команды. Выпуск новых функций. Теперь это кажется немного устаревшим. ИИ-агенты незаметно…"
 readingTime: 2
 relatedArticles: []
@@ -27,6 +27,13 @@ robots: "index"
 translatedFrom: "en"
 originalSlug: "2026-05-10-ai-instead-of-software-engineer"
 translationKey: "2026-05-10-ai-instead-of-software-engineer"
+imageCaption: "Разработчик за отладкой кода."
+imageCredit: "Kokul Jose · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Debugging_my_code.jpg"
+imageLicense: "CC BY-SA 4.0"
+imageWidth: "1267"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
 Услышав «инженер-программист», люди всё ещё представляют большие технологические компании.

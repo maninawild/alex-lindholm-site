@@ -11,11 +11,11 @@ source: "Alex Lindholm"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/2026-05-06-ai-agents.svg"
-imageAlt: "Редакционная иллюстрация на тему человекоориентированного ИИ: ИИ-агенты"
-imageType: "editorial"
-coverImage: "/media/articles/editorial/2026-05-06-ai-agents.svg"
-coverImageAlt: "Редакционная иллюстрация на тему человекоориентированного ИИ: ИИ-агенты"
+image: "/media/articles/photography/commons-2847496aae5c37.webp"
+imageAlt: "Здание Нью-Йоркской фондовой биржи"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-2847496aae5c37.webp"
+coverImageAlt: "Здание Нью-Йоркской фондовой биржи"
 excerpt: "ИИ уже не просто помогает Уолл-стрит — он начинает её заменять. Апурва Мехта запустил хедж-фонд, где портфелем управляет не человек, а рой ИИ-агентов..."
 readingTime: 2
 relatedArticles: []
@@ -27,6 +27,13 @@ robots: "index"
 translatedFrom: "en"
 originalSlug: "2026-05-06-ai-agents"
 translationKey: "2026-05-06-ai-agents"
+imageCaption: "Здание Нью-Йоркской фондовой биржи."
+imageCredit: "Ad Meskens · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:New_York_Stock_Exchange_%28NYSE%29_in_Wall_Street.jpg"
+imageLicense: "CC BY-SA 3.0"
+imageWidth: "684"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/"
 ---
 
 ИИ уже не просто помогает Уолл-стрит — он начинает её заменять.

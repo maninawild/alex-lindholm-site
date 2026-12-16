@@ -11,11 +11,11 @@ source: "Alex Lindholm"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/2026-03-21-founders-mistakes.svg"
-imageAlt: "Редакционная иллюстрация на тему «Психология основателя»: Ошибки основателей"
-imageType: "editorial"
-coverImage: "/media/articles/editorial/2026-03-21-founders-mistakes.svg"
-coverImageAlt: "Редакционная иллюстрация на тему «Психология основателя»: Ошибки основателей"
+image: "/media/articles/photography/commons-e4c21e922ad1f1.webp"
+imageAlt: "Студент за работой в библиотеке"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-e4c21e922ad1f1.webp"
+coverImageAlt: "Студент за работой в библиотеке"
 excerpt: "Основатели постоянно задают мне один вопрос: «Что мне на самом деле стоит читать?» 📚 После работы с основателями ранних стартапов по всей Европе я вижу закономерность…"
 readingTime: 1
 relatedArticles: []
@@ -26,6 +26,13 @@ status: "published"
 translatedFrom: "en"
 originalSlug: "2026-03-21-founders-mistakes"
 translationKey: "2026-03-21-founders-mistakes"
+imageCaption: "Студент за работой в библиотеке."
+imageCredit: "Bathsofm · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Student_in_library.jpg"
+imageLicense: "CC BY 3.0"
+imageWidth: "634"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/3.0/"
 ---
 
 Основатели постоянно задают мне один вопрос:

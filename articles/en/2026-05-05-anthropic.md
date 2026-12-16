@@ -16,6 +16,16 @@ openGraphTitle: "Anthropic"
 openGraphDescription: "This is worth 15 minutes. Not another AI demo. It shows what most people still miss: How to use Claude as a thinking partner… not just a chatbot. No hacks...."
 relatedArticles: []
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
+image: "/media/articles/photography/commons-c485b3cbcf9071.webp"
+imageType: "photo"
+imageAlt: "Dario Amodei at the British prime minister's residence in 2023"
+imageCaption: "Dario Amodei at the British prime minister's residence in 2023."
+imageCredit: "UK Prime Minister · resized and converted to WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Dario_Amodei_in_2023.jpg"
+imageLicense: "CC BY 2.0"
+imageWidth: "594"
+imageHeight: "950"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
 This is worth 15 minutes.

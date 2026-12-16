@@ -11,11 +11,11 @@ source: "Alex Lindholm"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/2026-03-22-being-a-startup-founder-isn-t-that-hard.svg"
-imageAlt: "Редакционная иллюстрация к статье «Быть фаундером стартапа не так уж сложно.»"
-imageType: "editorial"
-coverImage: "/media/articles/editorial/2026-03-22-being-a-startup-founder-isn-t-that-hard.svg"
-coverImageAlt: "Редакционная иллюстрация к статье «Быть фаундером стартапа не так уж сложно.»"
+image: "/media/articles/photography/commons-53c3febc0b558b.webp"
+imageAlt: "Команда за совместной работой"
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-53c3febc0b558b.webp"
+coverImageAlt: "Команда за совместной работой"
 excerpt: "Идея, продажи, команда, деньги, продукт и психическое здоровье: ироничный список того, что приходится совмещать фаундеру."
 readingTime: 1
 relatedArticles: []
@@ -27,6 +27,13 @@ robots: "index"
 translatedFrom: "en"
 originalSlug: "2026-03-22-being-a-startup-founder-isn-t-that-hard"
 translationKey: "2026-03-22-being-a-startup-founder-isn-t-that-hard"
+imageCaption: "Команда за совместной работой."
+imageCredit: "Ericjem · размер изменён, WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Working_as_a_team.jpg"
+imageLicense: "CC BY-SA 4.0"
+imageWidth: "1280"
+imageHeight: "720"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
 Быть фаундером стартапа не так уж сложно.
