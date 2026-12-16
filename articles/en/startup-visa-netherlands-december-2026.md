@@ -27,6 +27,8 @@ Founders are already seeing changes in practice. The [official RVO list of recog
 
 Your application should explain what is innovative about the project, why it is relevant to the Dutch market and how you plan to develop the business. Other business relocation routes remain available. Founders with an existing business can explore the [residence permit for self-employed persons](https://ind.nl/en/residence-permits/work/residence-permit-self-employed-person).
 
+For more detail, see the guide to [startup visa requirements and how to apply](/articles/startup-visa-netherlands-2026-complete-founder-guide).
+
 **Startups continue to move to the Netherlands. So do established businesses.** For strong, innovative projects, the startup visa remains a viable route.
 
 Planning to relocate in 2027? [Book a 15-minute discovery call](https://zcal.co/axlindholm/discovery). We can assess your project, discuss the risks and identify a suitable immigration route.
