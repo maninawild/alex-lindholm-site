@@ -44,12 +44,38 @@ function publicationErrors(articles, translations) {
   }
   return errors;
 }
+function publicPrivacyErrors() {
+  const errors = [];
+  const privateLink = /(?:docs|drive)\.google\.com|drive\.usercontent\.google\.com/i;
+  const directEmail = /mailto\s*:|[\w.+-]+@[\w.-]+\.(?:com|nl|org|net|io|ru|co|eu|me|edu|info|dev)(?![\w.-])/i;
+  const textFile = /\.(?:tsx?|[cm]?js|mdx?|json|html|xml|txt|svg|vcf)$/i;
+
+  function checkDirectory(directory) {
+    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+      const file = path.join(directory, entry.name);
+      if (entry.isDirectory()) {
+        checkDirectory(file);
+      } else if (textFile.test(file) && file !== path.join('app', 'api', 'contact', 'route.ts')) {
+        const content = fs.readFileSync(file, 'utf8').replace(/&(?:#64|#x40|commat);|%40/gi, '@');
+        if (privateLink.test(content) || directEmail.test(content)) {
+          errors.push(file + ': remove private source links or direct email contact before publishing');
+        }
+      }
+    }
+  }
+
+  for (const directory of ['articles', 'app', 'components', 'data', 'lib', 'public']) {
+    checkDirectory(directory);
+  }
+  return errors;
+}
+
 function main() {
   const { getAllArticles, getArticleTranslations } = loadSource('lib/articles.ts');
   const { publicLocaleRoutes, localizedHref, localeAlternates } = loadSource('lib/i18n/index.ts');
   const articles = getAllArticles();
   const translations = article => getArticleTranslations(article, articles);
-  const errors = publicationErrors(articles, translations);
+  const errors = [...publicationErrors(articles, translations), ...publicPrivacyErrors()];
   for (const route of publicLocaleRoutes) {
     const ru = localizedHref(route, 'ru');
     for (const url of [route, ru]) {
