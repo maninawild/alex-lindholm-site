@@ -9,8 +9,7 @@ contentSource: "original_en"
 translatedFrom: "en"
 originalSlug: "2026-11-19-startup-growth-and-fundraising-stack"
 translationKey: "2026-11-19-startup-growth-and-fundraising-stack"
-source: "Alex Lindholm — Google Docs"
-sourceUrl: "https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit"
+source: "Alex Lindholm"
 image: "/media/articles/photography/commons-1775fac0849ccd.webp"
 imageAlt: "Выступление на Startup TNT Pitch Night в Эдмонтоне"
 imageType: "photo"
@@ -25,7 +24,7 @@ imageHeight: "853"
 imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/"
 ---
 
-> Перевод с английского выполнен с помощью AI и вычитан. [Оригинал на английском](/articles/2026-11-19-startup-growth-and-fundraising-stack). [Исходный документ автора](https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit).
+> Перевод с английского выполнен с помощью AI и вычитан. [Оригинал на английском](/articles/2026-11-19-startup-growth-and-fundraising-stack).
 
 Поиск пользователей и инвесторов в США, Великобритании, ЕС и странах GCC быстро превращается в отдельную работу. Современный программный стек может взять на себя тяжёлую часть.
 

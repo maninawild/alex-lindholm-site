@@ -9,8 +9,7 @@ contentSource: "original_en"
 translatedFrom: "en"
 originalSlug: "2026-11-10-google-ai-agents-technical-playbook"
 translationKey: "2026-11-10-google-ai-agents-technical-playbook"
-source: "Alex Lindholm — Google Docs"
-sourceUrl: "https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit"
+source: "Alex Lindholm"
 image: "/media/articles/photography/commons-893f0c775b529b.webp"
 imageAlt: "Внутренний двор Googleplex"
 imageType: "photo"
@@ -25,7 +24,7 @@ imageHeight: "950"
 imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
-> Перевод с английского выполнен с помощью AI и вычитан. [Оригинал на английском](/articles/2026-11-10-google-ai-agents-technical-playbook). [Исходный документ автора](https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit).
+> Перевод с английского выполнен с помощью AI и вычитан. [Оригинал на английском](/articles/2026-11-10-google-ai-agents-technical-playbook).
 
 Google выпустил отличный бесплатный ресурс для основателей стартапов: 50-страничный технический плейбук о том, как создавать, развёртывать и масштабировать production-ready AI-агентов.
 

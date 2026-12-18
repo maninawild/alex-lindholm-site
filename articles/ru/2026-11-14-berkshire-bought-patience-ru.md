@@ -9,8 +9,7 @@ contentSource: "original_en"
 translatedFrom: "en"
 originalSlug: "2026-11-14-berkshire-bought-patience"
 translationKey: "2026-11-14-berkshire-bought-patience"
-source: "Alex Lindholm — Google Docs"
-sourceUrl: "https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit"
+source: "Alex Lindholm"
 image: "/media/articles/photography/commons-e2bd79df374f2d.webp"
 imageAlt: "Баффетт и Мангер на собрании Berkshire Hathaway"
 imageType: "photo"
@@ -25,7 +24,7 @@ imageHeight: "480"
 imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
-> Перевод с английского выполнен с помощью AI и вычитан. [Оригинал на английском](/articles/2026-11-14-berkshire-bought-patience). [Исходный документ автора](https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit).
+> Перевод с английского выполнен с помощью AI и вычитан. [Оригинал на английском](/articles/2026-11-14-berkshire-bought-patience).
 
 Berkshire Hathaway держит $365 млрд наличными.
 

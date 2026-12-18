@@ -25,6 +25,10 @@ status: published
 The article archive and the homepage **Latest from Alex** widget then update automatically on the next deployment.
 
 
+## Public-source privacy
+
+Never include private source files, Google Docs or Drive URLs, or Alex’s email addresses in published copy, metadata, structured data, public assets or repository documentation. Use the public article counterpart or a verified public source. If there is no public source URL, credit the author in plain text. Keep links to drafts and source files in private editorial storage. Offer WhatsApp, the website form or a booking link for contact. Prefer the paid strategy session where a consultation fits.
+
 ## Publishing an article
 
 1. Confirm the source and verify the facts and outgoing links. Preserve the author’s original and prepare the translation. Keep source dates and reciprocal links between real language versions.

@@ -9,8 +9,7 @@ contentSource: "original_en"
 translatedFrom: "en"
 originalSlug: "2026-11-12-apple-owns-the-road"
 translationKey: "2026-11-12-apple-owns-the-road"
-source: "Alex Lindholm — Google Docs"
-sourceUrl: "https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit"
+source: "Alex Lindholm"
 image: "/media/articles/photography/commons-e84a0de3fc70be.webp"
 imageAlt: "Кампус Apple Park с воздуха"
 imageType: "photo"
@@ -25,7 +24,7 @@ imageHeight: "950"
 imageLicenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
-> Перевод с английского выполнен с помощью AI и вычитан. [Оригинал на английском](/articles/2026-11-12-apple-owns-the-road). [Исходный документ автора](https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit).
+> Перевод с английского выполнен с помощью AI и вычитан. [Оригинал на английском](/articles/2026-11-12-apple-owns-the-road).
 
 Возможно, Apple нашла самый забавный способ победить в AI-гонке: просто не вести себя как все остальные.
 

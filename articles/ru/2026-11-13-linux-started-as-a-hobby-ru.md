@@ -9,8 +9,7 @@ contentSource: "original_en"
 translatedFrom: "en"
 originalSlug: "2026-11-13-linux-started-as-a-hobby"
 translationKey: "2026-11-13-linux-started-as-a-hobby"
-source: "Alex Lindholm — Google Docs"
-sourceUrl: "https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit"
+source: "Alex Lindholm"
 image: "/media/articles/photography/commons-7ba4860b9bccef.webp"
 imageAlt: "Линус Торвальдс и Джим Землин на LinuxCon"
 imageType: "photo"
@@ -25,7 +24,7 @@ imageHeight: "800"
 imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
-> Перевод с английского выполнен с помощью AI и вычитан. [Оригинал на английском](/articles/2026-11-13-linux-started-as-a-hobby). [Исходный документ автора](https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit).
+> Перевод с английского выполнен с помощью AI и вычитан. [Оригинал на английском](/articles/2026-11-13-linux-started-as-a-hobby).
 
 Удивительно вспоминать, что Линус Торвальдс создал Linux всего в 21 год — задолго до Claude, современных AI-ассистентов и любых автоматизированных инструментов.
 

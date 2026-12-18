@@ -30,7 +30,6 @@ import { YouTubeVideoCard } from "@/components/youtube-video-card";
 import { videos } from "@/data/videos";
 
 const socialLinks = {
-  email: "mailto:alex@inspirexchange.nl",
   linkedin: "https://www.linkedin.com/in/axlindholm/",
   telegram: "https://t.me/alexinspirexchange",
   whatsapp: "https://wa.me/message/4OIGQ3FHUZQSD1",
@@ -1075,7 +1074,7 @@ function Contact() {
             {t("A few lines are enough to start. Tell me what needs to happen.")}</p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <ArrowLink href={socialLinks.strategicSession} label={t("Book a €100 Strategic Session")} />
-            <ArrowLink href={socialLinks.email} label={t("Email Alex")} variant="lineDark" />
+            <ArrowLink href={socialLinks.whatsapp} label={t("WhatsApp")} variant="lineDark" />
           </div>
           <p className="mt-5 text-sm leading-6 text-graphite/70">{t("No presentation required. Unfinished thoughts welcome.")}</p>
           <div className="mt-5 flex flex-wrap gap-x-5 gap-y-3">
@@ -1094,7 +1093,9 @@ function Contact() {
           </div>
           <SocialContactLinks />
         </div>
-        <ContactNoteForm metricsEnabled={process.env.SITE_METRICS_ENABLED === "true"} locale={locale} directSend={process.env.CONTACT_PROVIDER === "resend" && Boolean(process.env.RESEND_API_KEY && process.env.CONTACT_FROM && process.env.CONTACT_RATE_SECRET && siteStoreCredentials().url && siteStoreCredentials().token)} />
+        {process.env.CONTACT_PROVIDER === "resend" && Boolean(process.env.RESEND_API_KEY && process.env.CONTACT_FROM && process.env.CONTACT_RATE_SECRET && siteStoreCredentials().url && siteStoreCredentials().token) ? (
+          <ContactNoteForm metricsEnabled={process.env.SITE_METRICS_ENABLED === "true"} locale={locale} />
+        ) : null}
       </div>
     </section>
   ));
@@ -1357,11 +1358,11 @@ function Footer() {
               {t("Media")}</a>
           </div>
           <a
-            href={socialLinks.email}
+            href={socialLinks.whatsapp}
             className="font-medium text-ink underline decoration-ink/25 underline-offset-8 transition hover:decoration-ink"
-            aria-label={t("Email Alex Lindholm at alex@inspirexchange.nl")}
+            aria-label={t("WhatsApp")}
           >
-            {t("Email Alex")}</a>
+            {t("WhatsApp")}</a>
           <a
             href={socialLinks.linkedin}
             target="_blank"
