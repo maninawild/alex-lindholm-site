@@ -9,8 +9,7 @@ contentSource: "original_en"
 translatedFrom: "en"
 originalSlug: "2026-11-17-natwest-return-to-office"
 translationKey: "2026-11-17-natwest-return-to-office"
-source: "Alex Lindholm — Google Docs"
-sourceUrl: "https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit"
+source: "Alex Lindholm"
 image: "/media/articles/photography/commons-d328e486dba42a.webp"
 imageAlt: "Лондонская штаб-квартира NatWest"
 imageType: "photo"
@@ -25,7 +24,7 @@ imageHeight: "853"
 imageLicenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
-> Перевод с английского выполнен с помощью AI и вычитан. [Оригинал на английском](/articles/2026-11-17-natwest-return-to-office). [Исходный документ автора](https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit).
+> Перевод с английского выполнен с помощью AI и вычитан. [Оригинал на английском](/articles/2026-11-17-natwest-return-to-office).
 
 С февраля 13 000 сотрудников NatWest должны перейти от двух офисных дней в месяц к двум дням каждую неделю. Неудивительно, что профсоюз возражает.
 

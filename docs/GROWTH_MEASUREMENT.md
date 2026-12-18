@@ -12,7 +12,7 @@ Run `node --env-file=.env.local scripts/report-growth.mjs YYYY-MM-DD YYYY-MM-DD`
 
 ## Contact delivery
 
-Existing `/api/contact` requires CONTACT_PROVIDER=resend, RESEND_API_KEY, CONTACT_FROM, CONTACT_RATE_SECRET and the dedicated SITE_DATA store credentials. The owner approved mail.axlindholm.nl sender verification and changed the form destination to axlindholm@gmail.com on 28 November 2026. Provider key/sender are not currently connected. The form continues honestly opening an email draft until all requirements exist. No dummy success is shown. No real email is sent by the readiness checks.
+Existing `/api/contact` requires CONTACT_PROVIDER=resend, RESEND_API_KEY, CONTACT_FROM, CONTACT_RATE_SECRET and the dedicated SITE_DATA store credentials. The owner approved mail.axlindholm.nl sender verification and changed the form destination to the site contact inbox on 28 November 2026. Provider key/sender are not currently connected. The form continues honestly opening an email draft until all requirements exist. No dummy success is shown. No real email is sent by the readiness checks.
 
 A browser cannot claim `contact_provider_accepted`: the server records it only after the email provider returns a successful ID. This means accepted by the provider, not delivered to an inbox. Metrics errors cannot turn an accepted email into a failed-send response. Preserve an accessible direct email fallback. Connect and verify the sender through the owner’s authenticated account; never paste credentials into chat. Owner approval is still needed for DNS changes or new agreements.
 

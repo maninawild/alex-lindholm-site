@@ -31,7 +31,7 @@ import {
   insightTopicHref,
 } from "@/lib/insights";
 
-const linkedinUrl = "https://www.linkedin.com/in/axlindholm/";
+const whatsappUrl = "https://wa.me/message/4OIGQ3FHUZQSD1";
 const consultationUrl = "/strategy-session";
 
 type ArticlePageProps = {
@@ -548,11 +548,11 @@ function CtaBlock({ locale }: { locale: Locale }) {
     <section className="rounded-md border border-blue-100 bg-blue-50 p-5 text-ink">
       <p className="text-xs uppercase tracking-[0.16em] text-graphite/52">{locale === "ru" ? "Продолжим разговор" : "Continue the conversation"}</p>
       <div className="mt-4 grid gap-2">
-        <a className="rounded-md bg-white px-4 py-3 text-center text-sm font-medium text-ink transition hover:bg-white/90" href={linkedinUrl} target="_blank" rel="noopener noreferrer me">
-          {locale === "ru" ? "Связаться в LinkedIn" : "Connect on LinkedIn"}
+        <a className="rounded-md bg-white px-4 py-3 text-center text-sm font-medium text-graphite transition hover:bg-white/90" href={localizedHref(consultationUrl, locale)}>
+          {locale === "ru" ? "Платная стратегическая сессия" : "Book a paid Strategy Session"}
         </a>
-        <a className="rounded-md border border-electric/25 px-4 py-3 text-center text-sm font-medium text-graphite transition hover:border-electric" href={localizedHref(consultationUrl, locale)}>
-          {locale === "ru" ? "Платная стратегическая сессия" : "View the paid Strategy Session"}
+        <a className="rounded-md border border-electric/25 px-4 py-3 text-center text-sm font-medium text-ink transition hover:border-electric" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+          {locale === "ru" ? "Написать в WhatsApp" : "Message on WhatsApp"}
         </a>
       </div>
       <div className="mt-4">

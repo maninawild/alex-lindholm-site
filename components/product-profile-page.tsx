@@ -133,7 +133,7 @@ const profileJsonLd = {
             {t("I help teams test product ideas, build ventures and run startup programmes. 10+ years across startups, product discovery and business development. Based in the Netherlands.")}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a
-              href="mailto:alex@inspirexchange.nl?subject=Role%20or%20project%20for%20Alex"
+              href={href("/#contact")}
               className="inline-flex min-h-12 items-center justify-center rounded-md border border-electric bg-electric px-6 text-sm font-medium text-white transition hover:bg-blue-700"
             >
               {t("Discuss a role or project")}</a>
@@ -234,10 +234,10 @@ const profileJsonLd = {
               {t("Looking for product, venture or innovation leadership?")}</h2>
           </div>
           <a
-            href="mailto:alex@inspirexchange.nl?subject=Role%20or%20project%20for%20Alex"
+            href={href("/#contact")}
             className="inline-flex min-h-12 items-center justify-center rounded-md border border-ink/20 bg-white px-6 text-sm font-medium text-ink transition hover:bg-bone"
           >
-            {t("Email Alex")}</a>
+            {t("Contact")}</a>
         </div>
       </section>
     </main>

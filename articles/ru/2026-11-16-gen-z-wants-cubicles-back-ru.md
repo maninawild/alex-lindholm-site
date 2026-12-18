@@ -9,8 +9,7 @@ contentSource: "original_en"
 translatedFrom: "en"
 originalSlug: "2026-11-16-gen-z-wants-cubicles-back"
 translationKey: "2026-11-16-gen-z-wants-cubicles-back"
-source: "Alex Lindholm — Google Docs"
-sourceUrl: "https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit"
+source: "Alex Lindholm"
 image: "/media/articles/photography/commons-7ef2e90852266e.webp"
 imageAlt: "Офис с рабочими кабинками"
 imageType: "photo"
@@ -25,7 +24,7 @@ imageHeight: "950"
 imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/"
 ---
 
-> Перевод с английского выполнен с помощью AI и вычитан. [Оригинал на английском](/articles/2026-11-16-gen-z-wants-cubicles-back). [Исходный документ автора](https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit).
+> Перевод с английского выполнен с помощью AI и вычитан. [Оригинал на английском](/articles/2026-11-16-gen-z-wants-cubicles-back).
 
 Похоже, поколение Z хочет вернуть офисные кубиклы.
 

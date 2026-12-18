@@ -9,8 +9,7 @@ contentSource: "original_en"
 translatedFrom: "en"
 originalSlug: "2026-11-20-founders-measure-progress"
 translationKey: "2026-11-20-founders-measure-progress"
-source: "Alex Lindholm — Google Docs"
-sourceUrl: "https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit"
+source: "Alex Lindholm"
 image: "/media/articles/photography/commons-1ef550ecbc7a16.webp"
 imageAlt: "Доска с заметками с рабочего семинара"
 imageType: "photo"
@@ -25,7 +24,7 @@ imageHeight: "950"
 imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
-> Перевод с английского выполнен с помощью AI и вычитан. [Оригинал на английском](/articles/2026-11-20-founders-measure-progress). [Исходный документ автора](https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit).
+> Перевод с английского выполнен с помощью AI и вычитан. [Оригинал на английском](/articles/2026-11-20-founders-measure-progress).
 
 «Я ещё ничего не добился».
 

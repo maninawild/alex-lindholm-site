@@ -9,8 +9,7 @@ contentSource: "original_en"
 translatedFrom: "en"
 originalSlug: "2026-11-22-ai-native-startups-and-incumbents"
 translationKey: "2026-11-22-ai-native-startups-and-incumbents"
-source: "Alex Lindholm — Google Docs"
-sourceUrl: "https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit"
+source: "Alex Lindholm"
 image: "/media/articles/photography/commons-8cbf62a5c07ef7.webp"
 imageAlt: "Четыре NVIDIA H100 в узле суперкомпьютера TSUBAME 4.0"
 imageType: "photo"
@@ -25,7 +24,7 @@ imageHeight: "950"
 imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
 ---
 
-> Перевод с английского выполнен с помощью AI и вычитан. [Оригинал на английском](/articles/2026-11-22-ai-native-startups-and-incumbents). [Исходный документ автора](https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit).
+> Перевод с английского выполнен с помощью AI и вычитан. [Оригинал на английском](/articles/2026-11-22-ai-native-startups-and-incumbents).
 
 Марк Андриссен недавно отметил нечто важное: разрыв между тем, что AI-native стартапы и традиционные компании считают возможным с помощью искусственного интеллекта, сейчас больше, чем когда-либо в технологиях.
 

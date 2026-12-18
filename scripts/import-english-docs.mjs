@@ -7,13 +7,9 @@ const outputDir = path.join(projectRoot, "articles", "en");
 const sources = [
   {
     file: "/private/tmp/alex_doc_may_2026.txt",
-    sourceUrl:
-      "https://docs.google.com/document/d/15bah8HCEKXEnATr9w_hWrCwSfC5eK2pItrCnUSZXLfg/edit?usp=sharing",
   },
   {
     file: "/private/tmp/alex_doc_q1_q2_2026.txt",
-    sourceUrl:
-      "https://docs.google.com/document/d/1U3NPtGkMS2MRiuN3qBY95BdCBuVxc7t_v-3N2W_0Mds/edit?tab=t.xe4dgo9p4egz",
   },
 ];
 
@@ -44,7 +40,6 @@ const categoryPriority = [
 ];
 
 fs.mkdirSync(outputDir, { recursive: true });
-clearPriorImports();
 
 let imported = 0;
 const usedSlugs = new Set();
@@ -59,7 +54,7 @@ for (const source of sources) {
   const entries = splitEntries(text);
 
   for (const entry of entries) {
-    const article = toArticle(entry, source.sourceUrl);
+    const article = toArticle(entry);
     if (!article) continue;
 
     const slug = uniqueSlug(article.slug);
@@ -102,21 +97,7 @@ function splitEntries(text) {
   });
 }
 
-function clearPriorImports() {
-  const sourceUrls = new Set(sources.map((source) => source.sourceUrl));
-
-  for (const fileName of fs.readdirSync(outputDir)) {
-    if (!fileName.endsWith(".md")) continue;
-    const filePath = path.join(outputDir, fileName);
-    const text = fs.readFileSync(filePath, "utf8");
-    const match = text.match(/^sourceUrl:\s*"([^"]+)"/m);
-    if (match && sourceUrls.has(match[1])) {
-      fs.unlinkSync(filePath);
-    }
-  }
-}
-
-function toArticle(entry, sourceUrl) {
+function toArticle(entry) {
   const body = normalizeBody(entry.body);
   if (!body || body.length < 180) return undefined;
 
@@ -130,7 +111,7 @@ function toArticle(entry, sourceUrl) {
 
   return {
     slug,
-    markdown: `---\ntitle: ${yamlString(title)}\nslug: ${yamlString(slug)}\ndate: ${yamlString(date)}\ntags:\n${tags.map((tag) => `  - ${yamlString(tag)}`).join("\n")}\ncategory: ${yamlString(category)}\nlanguage: "en"\ncontentSource: "original_en"\nsource: "Alex Lindholm"\nmetaDescription: ${yamlString(metaDescription)}\nopenGraphTitle: ${yamlString(title)}\nopenGraphDescription: ${yamlString(metaDescription)}\nrelatedArticles: []\nsourceUrl: ${yamlString(sourceUrl)}\n---\n\n${body}\n`,
+    markdown: `---\ntitle: ${yamlString(title)}\nslug: ${yamlString(slug)}\ndate: ${yamlString(date)}\ntags:\n${tags.map((tag) => `  - ${yamlString(tag)}`).join("\n")}\ncategory: ${yamlString(category)}\nlanguage: "en"\ncontentSource: "original_en"\nsource: "Alex Lindholm"\nmetaDescription: ${yamlString(metaDescription)}\nopenGraphTitle: ${yamlString(title)}\nopenGraphDescription: ${yamlString(metaDescription)}\nrelatedArticles: []\nstatus: "draft"\n---\n\n${body}\n`,
   };
 }
 

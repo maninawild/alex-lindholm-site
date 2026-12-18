@@ -9,8 +9,7 @@ contentSource: "original_en"
 translatedFrom: "en"
 originalSlug: "2026-11-18-b2b-startups-found-users-without-ads"
 translationKey: "2026-11-18-b2b-startups-found-users-without-ads"
-source: "Alex Lindholm — Google Docs"
-sourceUrl: "https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit"
+source: "Alex Lindholm"
 image: "/media/articles/photography/commons-ad8c56571a4456.webp"
 imageAlt: "Доклад о проектах на GitHub на фестивале свободного ПО"
 imageType: "photo"
@@ -25,7 +24,7 @@ imageHeight: "950"
 imageLicenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
 ---
 
-> Перевод с английского выполнен с помощью AI и вычитан. [Оригинал на английском](/articles/2026-11-18-b2b-startups-found-users-without-ads). [Исходный документ автора](https://docs.google.com/document/d/11V6-cRBZTgoY6nSi7xjJY5KHq0fJMuZlogT1jVmBaWo/edit).
+> Перевод с английского выполнен с помощью AI и вычитан. [Оригинал на английском](/articles/2026-11-18-b2b-startups-found-users-without-ads).
 
 B2B-стартапы Supabase, Cal.com и Daytona масштабировались без платной рекламы: они нашли тысячи первых пользователей и затем привлекли многомиллионные seed-раунды, придя туда, где уже находились их разработчики и покупатели.
 
