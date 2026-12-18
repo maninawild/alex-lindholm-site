@@ -21,7 +21,7 @@ export async function POST(request: Request) {
   const key = process.env.RESEND_API_KEY, from = process.env.CONTACT_FROM;
   const { url, token } = siteStoreCredentials();
   const salt = process.env.CONTACT_RATE_SECRET;
-  if (process.env.CONTACT_PROVIDER !== "resend" || !key || !from || !url || !token || !salt) return reply("Sending is unavailable. Please email Alex directly.", 503);
+  if (process.env.CONTACT_PROVIDER !== "resend" || !key || !from || !url || !token || !salt) return reply("Sending is unavailable. Please use WhatsApp or try again later.", 503);
   try {
     const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
     const bucket = Math.floor(Date.now() / 900000);
@@ -36,7 +36,7 @@ export async function POST(request: Request) {
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json", "Idempotency-Key": id },
       body: JSON.stringify({ from, to: ["axlindholm@gmail.com"], reply_to: parsed.email, subject: `Website: ${parsed.intent}`, text: `${parsed.message}\n\nFrom: ${parsed.name}\nReply to: ${parsed.email}\nReference: ${id}` }),
     });
-    if (!response.ok) return reply("Sending failed. Please retry or email Alex directly.", 502);
+    if (!response.ok) return reply("Sending failed. Please try again or use WhatsApp.", 502);
     const result = await response.json();
     if (typeof result.id !== "string") return reply("Sending could not be confirmed.", 502);
     await incrementMetric({ event: "contact_provider_accepted", page: "home", placement: "contact" }).catch(() => false);
