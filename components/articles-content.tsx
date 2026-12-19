@@ -23,9 +23,11 @@ export function ArticlesContent({ locale = "en", page = 1 }: { locale?: Locale; 
   const tags = [...new Set(articles.flatMap((article) => [article.category, ...article.tags]))]
     .sort((a, b) => t(a).localeCompare(t(b), locale));
   const years = [...new Set(articles.map(articleYear).filter(Boolean))].sort().reverse();
+  const featuredKeys = ["startup-visa-netherlands-2026-complete-founder-guide", "reachd-ai-investment-notes", "ai-thinking-is-a-muscle"];
+  const featured = featuredKeys.flatMap((key) => localArticles.filter((article) => article.translationKey === key));
   const pageLabel = locale === "ru" ? "Страницы архива" : "Archive pages";
   const categories = getInsightCategories().map(c=>({...c,articleCount:articles.filter(a=>a.language===locale&&a.category===c.name).length}));
-  const topics = getInsightTopics().map(topic=>({...topic,articleCount:getArticlesForTopic(topic.slug,articles).filter(a=>a.language===locale).length}));
+  const topics = getInsightTopics().map(topic=>({...topic,articleCount:getArticlesForTopic(topic.slug,localArticles).filter(a=>a.robots === "index").length}));
 
   return linkBrandMentions((
     <main lang={locale} className="bg-bone pt-20 text-ink sm:pt-24">
@@ -38,20 +40,38 @@ export function ArticlesContent({ locale = "en", page = 1 }: { locale?: Locale; 
         type="application/ld+json"
       />
       <SiteHeader transparentAtTop={false} contentLanguage={locale} />
-      <section className="mx-auto max-w-7xl px-5 pb-12 pt-8 sm:px-8 lg:pb-16 lg:pt-12">
+      <section className="mx-auto max-w-7xl px-5 pb-5 pt-5 sm:px-8 sm:pb-7 sm:pt-7">
         <Breadcrumbs locale={locale} items={[{ label: locale === "ru" ? "Статьи" : "Insights" }]} />
-        <p className="mt-8 text-[0.72rem] font-medium uppercase tracking-[0.18em] text-copper">
-          {t("Article Library")}</p>
-        <div className="mt-5 grid gap-6 lg:grid-cols-[0.9fr_0.55fr] lg:items-end">
-          <h1 className="max-w-4xl font-serif text-5xl font-medium leading-[0.98] tracking-[-0.02em] text-balance sm:text-6xl lg:text-7xl">
-            {t("Essays, field notes, and long-form thinking.")}</h1>
-          <p className="max-w-xl text-base leading-7 text-graphite/72 lg:pb-2">
-            {t("A clean archive for Alex Lindholm's writing in English and Russian. Every piece remains in its original language, with source dates, links, and formatting preserved where reasonable.")}</p>
+        <div className="mt-4 flex flex-wrap items-end justify-between gap-3">
+          <h1 className="font-serif text-4xl font-medium leading-tight text-ink sm:text-5xl">
+            {locale === "ru" ? "Статьи" : "Articles"}
+          </h1>
+          <a href="#topics" className="inline-flex min-h-11 items-center text-sm font-medium text-electric underline underline-offset-4">
+            {locale === "ru" ? "К темам" : "Browse topics"}
+          </a>
         </div>
       </section>
-      <InsightsDirectory categories={categories} topics={topics} locale={locale} />
       <ArticleLibrary locale={locale} tags={tags} years={years}>
-        <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        {page === 1 && featured.length > 0 ? (
+          <section aria-labelledby="archive-featured" className="mt-6">
+            <h2 id="archive-featured" className="font-serif text-2xl font-medium">
+              {locale === "ru" ? "С чего начать" : "Start here"}
+            </h2>
+            <ul className="mt-3 grid gap-2 sm:grid-cols-3">
+              {featured.map((article) => (
+                <li key={article.slug}>
+                  <a href={article.href} className="flex min-h-11 items-center rounded-md border border-ink/10 bg-white px-3 py-2 text-sm font-medium leading-snug text-ink hover:border-electric/40 hover:text-electric">
+                    {article.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+        <h2 className="mt-7 font-serif text-2xl font-medium">
+          {locale === "ru" ? "Все статьи" : "All articles"}
+        </h2>
+        <div className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {cards.map((article) => <ArticleCard key={article.slug} article={article} locale={locale} />)}
         </div>
         {totalPages > 1 && (
@@ -71,6 +91,7 @@ export function ArticlesContent({ locale = "en", page = 1 }: { locale?: Locale; 
           </nav>
         )}
       </ArticleLibrary>
+      <InsightsDirectory categories={categories} topics={topics} locale={locale} />
     </main>
   ));
 }

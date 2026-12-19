@@ -36,6 +36,7 @@ export function ArticleLibrary({
   const t = translator(locale);
   const ru = locale === "ru";
   const [query, setQuery] = useState("");
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [language, setLanguage] = useState<SearchLanguage>(locale);
   const [tag, setTag] = useState("");
   const [year, setYear] = useState("");
@@ -65,20 +66,29 @@ export function ArticleLibrary({
   }, [filtering, language, attempt]);
 
   const entries = data[language];
+  const topicOptions = [...new Set(tags.map((value) => t(value)))];
+  const filtersActive = tag || year || language !== locale;
   const matches = useMemo(() => {
     if (!entries) return [];
     const translate = translator(locale);
     const words = normalizedQuery ? normalizedQuery.split(" ") : [];
-    return entries.filter((article) => {
-      if (year && articleYear(article) !== year) return false;
-      if (tag && article.category !== tag && !article.tags.includes(tag)) return false;
-      if (words.length === 0) return true;
-      const metadata = normalizeSearch([
-        article.title, article.excerpt, article.category, translate(article.category), article.source,
-        ...article.tags, ...article.tags.map(translate),
-      ].join(" "));
-      return words.every((word) => metadata.includes(word) || article.bodyText.includes(word));
-    });
+    return entries.flatMap((article) => {
+      if (year && articleYear(article) !== year) return [];
+      const topics = [article.category, ...article.tags];
+      if (tag && !topics.some((topic) => translate(topic) === tag)) return [];
+      if (words.length === 0) return [{ article, rank: 0 }];
+
+      const title = normalizeSearch(article.title);
+      const topicText = normalizeSearch([...topics, ...topics.map(translate)].join(" "));
+      const excerpt = normalizeSearch(article.excerpt);
+      const searchable = `${title} ${topicText} ${excerpt} ${article.bodyText}`;
+      if (!words.every((word) => searchable.includes(word))) return [];
+
+      const rank = (title.includes(normalizedQuery) ? 16 : 0) +
+        words.reduce((score, word) => score + (title.includes(word) ? 8 :
+          topicText.includes(word) ? 5 : excerpt.includes(word) ? 2 : 0), 0);
+      return [{ article, rank }];
+    }).sort((a, b) => b.rank - a.rank).map(({ article }) => article);
   }, [entries, normalizedQuery, tag, year, locale]);
 
   const control = "min-h-11 w-full rounded-md border border-ink/15 bg-white px-3 text-sm text-ink focus:border-electric";
@@ -89,13 +99,19 @@ export function ArticleLibrary({
   return (
     <section className="bg-bone pb-20 text-ink">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="grid gap-3 border-y border-ink/10 bg-white py-5 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1.25fr_0.75fr]">
+        <div className="grid gap-3 border-y border-ink/10 py-3 sm:grid-cols-[1.4fr_2fr]">
           <div className="grid gap-1 text-sm">
             <label htmlFor="archive-search">{t("Search articles")}</label>
             <input id="archive-search" type="search" value={query} className={control}
               placeholder={ru ? "Заголовок или текст статьи" : "Title or article text"}
               onChange={(event) => { setQuery(event.target.value); setPage(1); }} />
           </div>
+          <button type="button" aria-controls="archive-filters" aria-expanded={filtersOpen}
+            className="min-h-11 justify-self-start rounded-md border border-ink/15 px-3 text-sm sm:hidden"
+            onClick={() => setFiltersOpen((open) => !open)}>
+            {ru ? "Фильтры" : "Filters"}{filtersActive ? " •" : ""}
+          </button>
+          <div id="archive-filters" className={`${filtersOpen ? "grid" : "hidden"} gap-3 sm:grid sm:grid-cols-3`}>
           <div className="grid gap-1 text-sm">
             <label htmlFor="archive-language">{ru ? "Язык" : "Language"}</label>
             <select id="archive-language" className={control} value={language}
@@ -110,7 +126,7 @@ export function ArticleLibrary({
             <select id="archive-topic" className={control} value={tag}
               onChange={(event) => { setTag(event.target.value); setPage(1); }}>
               <option value="">{t("All topics")}</option>
-              {tags.map((topic) => <option key={topic} value={topic}>{t(topic)}</option>)}
+              {topicOptions.map((topic) => <option key={topic} value={topic}>{topic}</option>)}
             </select>
           </div>
           <div className="grid gap-1 text-sm">
@@ -120,6 +136,7 @@ export function ArticleLibrary({
               <option value="">{ru ? "Все годы" : "All years"}</option>
               {years.map((option) => <option key={option}>{option}</option>)}
             </select>
+          </div>
           </div>
         </div>
 

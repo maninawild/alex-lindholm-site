@@ -21,7 +21,7 @@ export function InsightsDirectory({
             {t("Knowledge paths")}</p>
           <h2 className="mt-4 font-serif text-4xl leading-tight">{t("Explore topic clusters")}</h2>
           <div className="mt-7 grid gap-3 sm:grid-cols-2">
-            {topics.map((topic) => (
+            {topics.filter((topic) => topic.articleCount > 0).map((topic) => (
               <Link
                 className="rounded-md border border-ink/10 p-4 transition hover:border-electric/45 hover:shadow-quiet"
                 href={localizedHref(`/articles/topics/${topic.slug}`,locale)}

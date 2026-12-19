@@ -6,12 +6,14 @@ import { events } from "@/data/events";
 import { baseUrl, seoPages } from "@/data/seo-pages";
 import { articleModifiedDate, getArticleTranslations, getIndexableArticles } from "@/lib/articles";
 import {
+  getArticlesForTopic,
   getInsightCategories,
   getInsightTopics,
   insightAuthorHref,
 } from "@/lib/insights";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const indexable = getIndexableArticles();
   const routes = Array.from(new Set([
     "",
     ...publicLocaleRoutes,
@@ -33,7 +35,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       .filter((category) => category.articleCount > 0)
       .map((category) => `/articles/categories/${category.slug}`),
     ...getInsightTopics()
-      .filter((topic) => topic.articleCount > 0)
+      .filter((topic) => new Set(getArticlesForTopic(topic.slug, indexable).map((article) => article.language)).size === 2)
       .map((topic) => `/articles/topics/${topic.slug}`),
     insightAuthorHref(),
     ...events.map((event) => `/events/${event.slug}`),
@@ -48,7 +50,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: route === "" ? 1 : 0.75,
   }));
 
-  const indexable = getIndexableArticles();
   const articles: MetadataRoute.Sitemap = indexable.map((article) => {
     const translations = getArticleTranslations(article,indexable);
     const languages = Object.fromEntries(

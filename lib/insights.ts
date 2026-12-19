@@ -10,6 +10,7 @@ import {
   type ArticleSummary,
 } from "@/lib/articles";
 import { absoluteUrl } from "@/lib/site";
+import { normalizeSearch } from "@/lib/article-archive-types";
 
 export type InsightCategory = {
   name: string;
@@ -271,10 +272,10 @@ function articleMatchesCluster(
   article: ArticleSummary | Article,
   cluster: InsightCluster,
 ) {
-  const searchableTitle = `${article.title} ${article.metaDescription}`.toLowerCase();
-  const matchesTag = article.tags.some((tag) => cluster.tags.includes(tag));
+  const searchableTitle = normalizeSearch(`${article.title} ${article.metaDescription}`);
+  const matchesTag = article.tags.some((tag) => cluster.tags.some((term) => normalizeSearch(term) === normalizeSearch(tag)));
   const matchesTitle = Boolean(
-    cluster.titleTerms?.some((term) => searchableTitle.includes(term.toLowerCase())),
+    cluster.titleTerms?.some((term) => searchableTitle.includes(normalizeSearch(term))),
   );
 
   if (cluster.focused) {
@@ -292,11 +293,11 @@ function clusterScore(
   article: ArticleSummary | Article,
   cluster: InsightCluster,
 ) {
-  const searchableTitle = `${article.title} ${article.metaDescription}`.toLowerCase();
+  const searchableTitle = normalizeSearch(`${article.title} ${article.metaDescription}`);
   return (
     (cluster.categories.includes(article.category) ? 4 : 0) +
-    article.tags.filter((tag) => cluster.tags.includes(tag)).length * 2 +
-    (cluster.titleTerms?.some((term) => searchableTitle.includes(term.toLowerCase()))
+    article.tags.filter((tag) => cluster.tags.some((term) => normalizeSearch(term) === normalizeSearch(tag))).length * 2 +
+    (cluster.titleTerms?.some((term) => searchableTitle.includes(normalizeSearch(term)))
       ? 6
       : 0)
   );
