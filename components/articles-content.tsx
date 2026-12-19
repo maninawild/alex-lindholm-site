@@ -24,7 +24,7 @@ export function ArticlesContent({ locale = "en", page = 1 }: { locale?: Locale; 
     .sort((a, b) => t(a).localeCompare(t(b), locale));
   const years = [...new Set(articles.map(articleYear).filter(Boolean))].sort().reverse();
   const featuredKeys = ["startup-visa-netherlands-2026-complete-founder-guide", "reachd-ai-investment-notes", "ai-thinking-is-a-muscle"];
-  const featured = featuredKeys.flatMap((key) => localArticles.filter((article) => article.translationKey === key));
+  const featured = featuredKeys.flatMap((key) => localArticles.filter((article) => (article.translationKey || article.slug) === key));
   const pageLabel = locale === "ru" ? "Страницы архива" : "Archive pages";
   const categories = getInsightCategories().map(c=>({...c,articleCount:articles.filter(a=>a.language===locale&&a.category===c.name).length}));
   const topics = getInsightTopics().map(topic=>({...topic,articleCount:getArticlesForTopic(topic.slug,localArticles).filter(a=>a.robots === "index").length}));
