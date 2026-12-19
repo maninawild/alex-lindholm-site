@@ -55,6 +55,12 @@ Never include private source files, Google Docs or Drive URLs, or Alex’s email
 
 Пока корпус формируется, при публикации английского авторского оригинала сохраняйте его лексику и интонацию. При переводе с русского проверяйте английскую версию по подтверждённому русскому исходнику и вычитывайте английские фразы на естественность. Отмечайте в записи о публикации, какой источник использован.
 
+## Topic publishing and indexing
+
+- Before adding or changing a topic, verify its published articles on both locale pages. Match localized titles, descriptions and tags, including punctuation and spelling variants. A topic displayed in the directory must contain at least one indexable article in that language.
+- The publication validator checks every configured topic in both languages. A missing locale result fails the build. Empty or entirely noindex topic locales receive `noindex`, and the sitemap includes topic pairs only when both have indexable articles.
+- After deployment, check the topic URL, visible list and count, canonical and reciprocal alternates in EN and RU. Check that the topic pair appears in the sitemap and has no `noindex` directive. Keep intentional article-level `noindex` decisions intact.
+
 ## Indexing and image provenance
 
 - Published EN/RU versions are indexable by default. For an editorially approved exception, use explicit `robots: noindex` in the relevant file and document the reason and review trigger with the decision. Verify the resulting robots directive and sitemap after release. When reconsidering an exception, compare the source, substantial overlap and completeness across both versions.

@@ -73,9 +73,17 @@ function publicPrivacyErrors() {
 function main() {
   const { getAllArticles, getArticleTranslations } = loadSource('lib/articles.ts');
   const { publicLocaleRoutes, localizedHref, localeAlternates } = loadSource('lib/i18n/index.ts');
+  const { getArticlesForTopic, getInsightTopics } = loadSource('lib/insights.ts');
   const articles = getAllArticles();
   const translations = article => getArticleTranslations(article, articles);
   const errors = [...publicationErrors(articles, translations), ...publicPrivacyErrors()];
+  const indexable = articles.filter(article => article.robots === 'index');
+  for (const topic of getInsightTopics()) {
+    const matches = getArticlesForTopic(topic.slug, indexable);
+    for (const locale of ['en', 'ru']) {
+      if (!matches.some(article => article.language === locale)) errors.push(`Topic ${topic.slug}: no indexable ${locale} articles`);
+    }
+  }
   for (const route of publicLocaleRoutes) {
     const ru = localizedHref(route, 'ru');
     for (const url of [route, ru]) {

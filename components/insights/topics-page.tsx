@@ -32,6 +32,7 @@ export async function generateMetadata({
   const path = `/articles/topics/${topic.slug}`;
   return {
     title: t(topic.name),
+    robots: { index: getArticlesForTopic(slug).some((article) => article.language === locale && article.robots === "index"), follow: true },
     description: t(topic.description),
     alternates: { canonical: path },
     openGraph: {
@@ -51,6 +52,7 @@ export async function TopicPage({ params, locale = "en" }: TopicPageProps & {loc
   if (!topic) notFound();
 
   const articles = getArticlesForTopic(slug).filter(a => a.language === locale);
+  const ruCounts: Record<string, string> = { one: "статья", few: "статьи", many: "статей" };
   const breadcrumbs = [
     { name: "Insights", href: href("/articles") },
     { name: "Topics", href: href("/articles#topics") },
@@ -75,7 +77,7 @@ export async function TopicPage({ params, locale = "en" }: TopicPageProps & {loc
         ]}
         description={t(topic.description)}
         eyebrow={t("Knowledge path")}
-        meta={`${articles.length} ${locale === "ru" ? "статей" : articles.length === 1 ? "article" : "articles"}`}
+        meta={`${articles.length} ${locale === "ru" ? (ruCounts[new Intl.PluralRules("ru").select(articles.length)] ?? "статей") : articles.length === 1 ? "article" : "articles"}`}
         title={t(topic.name)}
       />
       <section className="mx-auto max-w-7xl px-5 pb-20 sm:px-8">

@@ -100,8 +100,8 @@ export const insightClusters: InsightCluster[] = [
     name: "Startup Visa Netherlands",
     description: "Founder guidance on the Dutch Startup Visa, facilitators, eligibility, preparation, and the wider Netherlands startup ecosystem.",
     categories: ["Startup Ecosystems"],
-    tags: ["Startup Visa", "Dutch Startup Visa", "Netherlands", "Facilitators"],
-    titleTerms: ["startup visa", "netherlands", "dutch startup", "facilitator", "the hague", "south holland"],
+    tags: ["Startup Visa", "Dutch Startup Visa", "Startup Visa Netherlands", "Facilitators", "Стартап-виза", "Стартап-виза в Нидерланды", "Фасилитаторы"],
+    titleTerms: ["startup visa", "start up visa", "startup facilitator", "стартап виз", "фасилитатор"],
     focused: true,
   },
   {
