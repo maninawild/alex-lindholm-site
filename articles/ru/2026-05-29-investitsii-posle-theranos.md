@@ -17,12 +17,19 @@ sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 metaDescription: "Новому поколению стартап-инвесторов нужны техническая компетентность, близость к основателям и практический due diligence."
 openGraphTitle: "Стартап-инвестиции после Theranos"
 openGraphDescription: "Новому поколению стартап-инвесторов нужны техническая компетентность, близость к основателям и практический due diligence."
-coverImage: "/media/articles/editorial/2026-05-29-startup-investing-after-theranos.webp"
-coverImageAlt: "Инвестор изучает пробирку для анализа через увеличительное стекло."
-image: "/media/articles/editorial/2026-05-29-startup-investing-after-theranos.webp"
-imageAlt: "Инвестор изучает пробирку для анализа через увеличительное стекло."
-imageType: "editorial"
+coverImage: "/media/articles/photography/commons-theranos-holmes-techcrunch.webp"
+coverImageAlt: "Элизабет Холмс на сцене TechCrunch Disrupt беседует с ведущим."
+image: "/media/articles/photography/commons-theranos-holmes-techcrunch.webp"
+imageAlt: "Элизабет Холмс на сцене TechCrunch Disrupt беседует с ведущим."
+imageType: "photo"
 relatedArticles: []
+imageCaption: "Основательница Theranos Элизабет Холмс на TechCrunch Disrupt в Сан-Франциско, 2014 год."
+imageCredit: "Kevin Krejci (уменьшено и конвертировано в WebP)"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Elizabeth_Holmes_of_Theranos_(15186113882).jpg"
+imageLicense: "CC BY 2.0"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
+imageWidth: 1440
+imageHeight: 958
 ---
 
 Элизабет Холмс.

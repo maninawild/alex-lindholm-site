@@ -15,12 +15,19 @@ sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 metaDescription: "Research challenges the myth of the 22-year-old founder and raises a better question about generational strengths."
 openGraphTitle: "Why Experienced Founders Often Win"
 openGraphDescription: "Research challenges the myth of the 22-year-old founder and raises a better question about generational strengths."
-coverImage: "/media/articles/editorial/2026-05-29-experienced-founders.webp"
-coverImageAlt: "Experienced founder and younger colleague work together on a prototype."
-image: "/media/articles/editorial/2026-05-29-experienced-founders.webp"
-imageAlt: "Experienced founder and younger colleague work together on a prototype."
-imageType: "editorial"
+coverImage: "/media/articles/photography/commons-steve-blank-web-summit.webp"
+coverImageAlt: "Steve Blank and Eric Schurenberg seated on the Startup University stage."
+image: "/media/articles/photography/commons-steve-blank-web-summit.webp"
+imageAlt: "Steve Blank and Eric Schurenberg seated on the Startup University stage."
+imageType: "photo"
 relatedArticles: []
+imageCaption: "Entrepreneur Steve Blank in conversation with Eric Schurenberg at Web Summit, Lisbon, 2017."
+imageCredit: "Sam Barnes / Web Summit / Sportsfile (resized and converted to WebP)"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Web_Summit_2017_-_Startup_University_SAM_5201_(38263982751).jpg"
+imageLicense: "CC BY 2.0"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
+imageWidth: 1440
+imageHeight: 960
 ---
 
 Old man post 😅
