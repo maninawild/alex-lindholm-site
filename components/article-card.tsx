@@ -7,20 +7,23 @@ import type { ArticleCardData } from "@/lib/article-archive-types";
 export function ArticleCard({ article, locale }: { article: ArticleCardData; locale: Locale }) {
  const t=translator(locale);
   const languageLabel = articleLanguages[article.language];
+  const showCover = article.coverImage && !/^\/media\/articles\/editorial\/[^/]+\.svg$/i.test(article.coverImage);
 
   return linkBrandMentions((
     <article lang={article.language} className="group flex min-h-[420px] flex-col overflow-hidden rounded-md border border-ink/10 bg-white transition duration-300 hover:-translate-y-1 hover:border-electric/40 hover:shadow-quiet">
-      <a href={article.href} className="flex aspect-[16/10] items-center justify-center overflow-hidden border-b border-ink/8 bg-bone">
-          <Image
-            src={article.coverImage}
-            alt={article.coverImageAlt} lang={article.language}
-            width={800}
-            height={500}
-            sizes="(min-width: 1280px) 25rem, (min-width: 768px) 45vw, 92vw"
-            loading="lazy"
-            className="h-full w-full object-cover"
-          />
-      </a>
+      {showCover ? (
+        <a href={article.href} className="flex aspect-[16/10] items-center justify-center overflow-hidden border-b border-ink/8 bg-bone">
+            <Image
+              src={article.coverImage}
+              alt={article.coverImageAlt} lang={article.language}
+              width={800}
+              height={500}
+              sizes="(min-width: 1280px) 25rem, (min-width: 768px) 45vw, 92vw"
+              loading="lazy"
+              className="h-full w-full object-cover"
+            />
+        </a>
+      ) : null}
 
       <div className="flex flex-1 flex-col justify-between p-6">
         <div>

@@ -11,11 +11,11 @@ source: "LinkedIn"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/2026-08-06-seven-lessons-from-sam-altman-for-founders.webp"
-imageAlt: "Редакционная иллюстрация на тему «Entrepreneurship»: Семь уроков Сэма Альтмана для основателей"
-imageType: "editorial"
-coverImage: "/media/articles/editorial/2026-08-06-seven-lessons-from-sam-altman-for-founders.webp"
-coverImageAlt: "Редакционная иллюстрация на тему «Entrepreneurship»: Семь уроков Сэма Альтмана для основателей"
+image: "/media/articles/photography/sam-altman-techcrunch-disrupt-2019.webp"
+imageAlt: "Сэм Альтман на сцене конференции TechCrunch Disrupt в Сан-Франциско."
+imageType: "photo"
+coverImage: "/media/articles/photography/sam-altman-techcrunch-disrupt-2019.webp"
+coverImageAlt: "Сэм Альтман на сцене конференции TechCrunch Disrupt в Сан-Франциско."
 excerpt: "Семь уроков Сэма Альтмана для основателей: убеждённость, выбор момента, амбиции, эксперименты и понимание клиентов."
 readingTime: 2
 relatedArticles: []
@@ -27,6 +27,13 @@ robots: "index"
 translatedFrom: "en"
 originalSlug: "2026-08-06-seven-lessons-from-sam-altman-for-founders"
 translationKey: "2026-08-06-seven-lessons-from-sam-altman-for-founders"
+imageCaption: "Сэм Альтман на конференции TechCrunch Disrupt в Сан-Франциско, октябрь 2019 года."
+imageCredit: "Steve Jennings / Getty Images для TechCrunch (размер изменён, конвертировано в WebP)"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Disrupt_SF_TechCrunch_Disrupt_San_Francisco_2019_-_Day_2_(48838377432).jpg"
+imageLicense: "CC BY 2.0"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
+imageWidth: 1440
+imageHeight: 960
 ---
 
 Сэм Альтман недавно назвал 2026 год лучшим временем в истории для создания компании. В его выступлении на YC AI Startup School было семь мыслей, которые стоит сохранить.
