@@ -9,11 +9,19 @@ contentSource: "original_en"
 source: "LinkedIn"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 metaDescription: "Seven lessons for founders from Sam Altman on conviction, timing, ambition, experimentation and customer understanding."
-coverImage: "/media/articles/editorial/2026-08-06-seven-lessons-from-sam-altman-for-founders.webp"
-coverImageAlt: "Conference speaker on stage with an audience member taking notes."
-image: "/media/articles/editorial/2026-08-06-seven-lessons-from-sam-altman-for-founders.webp"
-imageAlt: "Conference speaker on stage with an audience member taking notes."
+coverImage: "/media/articles/photography/sam-altman-techcrunch-disrupt-2019.webp"
+coverImageAlt: "Sam Altman seated onstage at TechCrunch Disrupt in San Francisco."
+image: "/media/articles/photography/sam-altman-techcrunch-disrupt-2019.webp"
+imageAlt: "Sam Altman seated onstage at TechCrunch Disrupt in San Francisco."
 relatedArticles: []
+imageType: "photo"
+imageCaption: "Sam Altman at TechCrunch Disrupt San Francisco, October 2019."
+imageCredit: "Steve Jennings / Getty Images for TechCrunch (resized, converted to WebP)"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Disrupt_SF_TechCrunch_Disrupt_San_Francisco_2019_-_Day_2_(48838377432).jpg"
+imageLicense: "CC BY 2.0"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
+imageWidth: 1440
+imageHeight: 960
 ---
 
 Sam Altman recently called 2026 the best time in history to start a company. His YC AI Startup School talk had seven points worth keeping.
