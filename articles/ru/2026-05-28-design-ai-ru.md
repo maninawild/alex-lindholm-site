@@ -11,11 +11,11 @@ source: "Alex Lindholm"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/2026-05-28-design-ai.webp"
-imageAlt: "Отражения диско-шара падают на эскизы интерфейсов на столе дизайнера."
-imageType: "editorial"
-coverImage: "/media/articles/editorial/2026-05-28-design-ai.webp"
-coverImageAlt: "Отражения диско-шара падают на эскизы интерфейсов на столе дизайнера."
+image: "/media/articles/photography/commons-design-thinking-prototypes.webp"
+imageAlt: "Нарисованные от руки бумажные прототипы интерфейсов для телефона и компьютера."
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-design-thinking-prototypes.webp"
+coverImageAlt: "Нарисованные от руки бумажные прототипы интерфейсов для телефона и компьютера."
 excerpt: "Каждый логотип стартапа вдруг стал похож на вывеску ночного клуба 1970-х 🪩 Ох, как же я от этого устал 😅 Spotify превращает иконку в диско-шар для одной кампании..."
 readingTime: 2
 relatedArticles: []
@@ -27,6 +27,13 @@ robots: "index"
 translatedFrom: "en"
 originalSlug: "2026-05-28-design-ai"
 translationKey: "2026-05-28-design-ai"
+imageCaption: "Бумажные прототипы интерфейсов с воркшопа по дизайн-мышлению."
+imageCredit: "Corinna Schuster (WMDE) (уменьшено и конвертировано в WebP)"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Design_Thinking_Workshop_WMDE_Prototypen.jpg"
+imageLicense: "CC BY-SA 4.0"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
+imageWidth: 1440
+imageHeight: 1073
 ---
 
 Каждый логотип стартапа вдруг стал похож на вывеску ночного клуба 1970-х 🪩

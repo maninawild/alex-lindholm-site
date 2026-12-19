@@ -11,11 +11,11 @@ source: "Alex Lindholm"
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 contentSource: "original_en"
 updateHistory: []
-image: "/media/articles/editorial/2026-05-26-leopold-aschenbrenner.webp"
-imageAlt: "Техник проверяет оборудование электропитания и охлаждения в дата-центре."
-imageType: "editorial"
-coverImage: "/media/articles/editorial/2026-05-26-leopold-aschenbrenner.webp"
-coverImageAlt: "Техник проверяет оборудование электропитания и охлаждения в дата-центре."
+image: "/media/articles/photography/commons-electrical-substation-sunset.webp"
+imageAlt: "Силуэт высоковольтной подстанции на закате."
+imageType: "photo"
+coverImage: "/media/articles/photography/commons-electrical-substation-sunset.webp"
+coverImageAlt: "Силуэт высоковольтной подстанции на закате."
 excerpt: "Все хотят инвестировать в «революцию ИИ». Мало кто хочет инвестировать в трансформаторы, системы охлаждения и электричество 😅 И именно поэтому…"
 readingTime: 2
 relatedArticles: []
@@ -27,6 +27,13 @@ robots: "index"
 translatedFrom: "en"
 originalSlug: "2026-05-26-leopold-aschenbrenner"
 translationKey: "2026-05-26-leopold-aschenbrenner"
+imageCaption: "Высоковольтная подстанция на закате."
+imageCredit: "Salth Vader (уменьшено и конвертировано в WebP)"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Substation_at_sunset_2017.jpg"
+imageLicense: "CC BY-SA 2.0"
+imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/"
+imageWidth: 1440
+imageHeight: 965
 ---
 
 Все хотят инвестировать в «революцию ИИ».

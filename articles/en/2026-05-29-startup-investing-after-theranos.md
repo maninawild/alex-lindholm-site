@@ -15,12 +15,19 @@ sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 metaDescription: "The next generation of startup investing needs technical judgment, founder proximity and hands-on due diligence."
 openGraphTitle: "Startup Investing After Theranos"
 openGraphDescription: "The next generation of startup investing needs technical judgment, founder proximity and hands-on due diligence."
-coverImage: "/media/articles/editorial/2026-05-29-startup-investing-after-theranos.webp"
-coverImageAlt: "Investor examines a biotech test vial through a magnifying glass."
-image: "/media/articles/editorial/2026-05-29-startup-investing-after-theranos.webp"
-imageAlt: "Investor examines a biotech test vial through a magnifying glass."
-imageType: "editorial"
+coverImage: "/media/articles/photography/commons-theranos-holmes-techcrunch.webp"
+coverImageAlt: "Elizabeth Holmes onstage at TechCrunch Disrupt with an interviewer."
+image: "/media/articles/photography/commons-theranos-holmes-techcrunch.webp"
+imageAlt: "Elizabeth Holmes onstage at TechCrunch Disrupt with an interviewer."
+imageType: "photo"
 relatedArticles: []
+imageCaption: "Theranos founder Elizabeth Holmes at TechCrunch Disrupt San Francisco, 2014."
+imageCredit: "Kevin Krejci (resized and converted to WebP)"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Elizabeth_Holmes_of_Theranos_(15186113882).jpg"
+imageLicense: "CC BY 2.0"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
+imageWidth: 1440
+imageHeight: 958
 ---
 
 Elizabeth Holmes.

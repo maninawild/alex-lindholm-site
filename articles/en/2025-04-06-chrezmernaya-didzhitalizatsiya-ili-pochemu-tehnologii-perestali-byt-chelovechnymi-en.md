@@ -14,12 +14,11 @@ translationKey: "2025-04-06-chrezmernaya-didzhitalizatsiya-ili-pochemu-tehnologi
 telegramMessageId: "116"
 originalDate: "2025-04-06T22:28:19.000Z"
 updateHistory: []
-image: "/media/articles/cynicschool/external-f7ae4014479a76.jpg"
-imageAlt: "Editorial illustration about “Excessive digitalization, or why has technology stopped being human?”"
+image: "/media/articles/photography/commons-railway-smartphones.webp"
+imageAlt: "People looking at their phones while waiting at a railway station."
 imageType: "photo"
-coverImage: "/media/articles/cynicschool/external-f7ae4014479a76.jpg"
-coverImageAlt: "Editorial illustration about “Excessive digitalization, or why has technology stopped being human?”"
-featuredImage: "/media/articles/cynicschool/external-f7ae4014479a76.jpg"
+coverImage: "/media/articles/photography/commons-railway-smartphones.webp"
+coverImageAlt: "People looking at their phones while waiting at a railway station."
 excerpt: "Digital services increasingly replace human contact. Why we build human-centric products that care for people and preserve what already works."
 readingTime: 5
 relatedArticles: []
@@ -30,6 +29,13 @@ status: "published"
 robots: "index"
 translatedFrom: "ru"
 originalSlug: "2025-04-06-chrezmernaya-didzhitalizatsiya-ili-pochemu-tehnologii-perestali-byt-chelovechnymi"
+imageCaption: "Passengers using smartphones at a railway station."
+imageCredit: "Rawpixel.com (converted to WebP)"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Smartphone_use_at_railway_station.jpg"
+imageLicense: "CC0 1.0"
+imageLicenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
+imageWidth: 1200
+imageHeight: 800
 ---
 
 **Excessive digitalization, or why has technology stopped being human?**

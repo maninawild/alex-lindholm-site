@@ -16,13 +16,24 @@ translationKey: "2025-04-06-chrezmernaya-didzhitalizatsiya-ili-pochemu-tehnologi
 telegramMessageId: "116"
 source: "Telegram @cynicschool"
 sourceUrl: "https://t.me/cynicschool/116"
-featuredImage: "/media/articles/cynicschool/external-f7ae4014479a76.jpg"
 excerpt: "Чрезмерная диджитализация или почему технологии перестали быть человечными? Ковид ускорил технологический переход осязаемых белковых человеков к кремниевым..."
 metaDescription: "Чрезмерная диджитализация или почему технологии перестали быть человечными? Ковид ускорил технологический переход осязаемых белковых человеков к кремниевым..."
 openGraphTitle: "Чрезмерная диджитализация или почему технологии перестали быть человечными?"
 openGraphDescription: "Чрезмерная диджитализация или почему технологии перестали быть человечными? Ковид ускорил технологический переход осязаемых белковых человеков к кремниевым..."
 relatedArticles: []
 status: "published"
+image: "/media/articles/photography/commons-railway-smartphones.webp"
+coverImage: "/media/articles/photography/commons-railway-smartphones.webp"
+imageType: "photo"
+imageAlt: "Пассажиры смотрят в телефоны в ожидании поезда."
+coverImageAlt: "Пассажиры смотрят в телефоны в ожидании поезда."
+imageCaption: "Пассажиры со смартфонами на железнодорожной станции."
+imageCredit: "Rawpixel.com (конвертировано в WebP)"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Smartphone_use_at_railway_station.jpg"
+imageLicense: "CC0 1.0"
+imageLicenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
+imageWidth: 1200
+imageHeight: 800
 ---
 
 **Чрезмерная диджитализация или почему технологии перестали быть человечными?**

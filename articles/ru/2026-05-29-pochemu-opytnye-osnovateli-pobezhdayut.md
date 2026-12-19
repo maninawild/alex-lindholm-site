@@ -17,12 +17,19 @@ sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 metaDescription: "Исследования опровергают миф о 22-летнем основателе и заставляют по-новому взглянуть на сильные стороны поколений."
 openGraphTitle: "Почему опытные основатели часто побеждают"
 openGraphDescription: "Исследования опровергают миф о 22-летнем основателе и заставляют по-новому взглянуть на сильные стороны поколений."
-coverImage: "/media/articles/editorial/2026-05-29-experienced-founders.webp"
-coverImageAlt: "Опытный основатель вместе с молодым коллегой разбирают прототип."
-image: "/media/articles/editorial/2026-05-29-experienced-founders.webp"
-imageAlt: "Опытный основатель вместе с молодым коллегой разбирают прототип."
-imageType: "editorial"
+coverImage: "/media/articles/photography/commons-steve-blank-web-summit.webp"
+coverImageAlt: "Стив Бланк и Эрик Шуренберг беседуют на сцене Startup University."
+image: "/media/articles/photography/commons-steve-blank-web-summit.webp"
+imageAlt: "Стив Бланк и Эрик Шуренберг беседуют на сцене Startup University."
+imageType: "photo"
 relatedArticles: []
+imageCaption: "Предприниматель Стив Бланк в беседе с Эриком Шуренбергом на Web Summit в Лиссабоне, 2017 год."
+imageCredit: "Sam Barnes / Web Summit / Sportsfile (уменьшено и конвертировано в WebP)"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Web_Summit_2017_-_Startup_University_SAM_5201_(38263982751).jpg"
+imageLicense: "CC BY 2.0"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
+imageWidth: 1440
+imageHeight: 960
 ---
 
 Пост старика 😅
