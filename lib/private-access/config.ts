@@ -3,6 +3,12 @@ import "server-only";
 import type { PrivateAccessCode, PrivatePageDefinition, PrivatePageId } from "./types";
 
 export const privatePages: Record<string, PrivatePageDefinition> = {
+  "telegram-os": {
+    id: "telegram-os",
+    slug: "telegram-os",
+    title: "Alex Telegram OS",
+    subtitle: "Private operations console",
+  },
   jewish: {
     id: "jewish",
     slug: "jewish",

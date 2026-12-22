@@ -4,6 +4,9 @@ import { Redis } from "@upstash/redis";
 import { createHmac, randomUUID } from "node:crypto";
 import { incrementMetric } from "@/lib/metrics/server";
 import { parseContactInput } from "@/lib/contact-input";
+import { automationEnabled } from "@/lib/alex-os/config";
+import { ingestLead } from "@/lib/alex-os/db";
+import { deliverPendingLeads } from "@/lib/alex-os/worker";
 
 export async function POST(request: Request) {
   const reply = (error: string, status: number) => NextResponse.json({ error }, { status, headers: { "Cache-Control": "no-store" } });
@@ -39,6 +42,17 @@ export async function POST(request: Request) {
     if (!response.ok) return reply("Sending failed. Please try again or use WhatsApp.", 502);
     const result = await response.json();
     if (typeof result.id !== "string") return reply("Sending could not be confirmed.", 502);
+    await ingestLead({
+      source: "axlindholm-contact",
+      external_id: id,
+      project: parsed.intent === "A consultation" ? "personal-consulting" : parsed.intent === "A role or contract" ? "career" : "other",
+      name: parsed.name,
+      email: parsed.email,
+      message: parsed.message,
+      metadata: { intent: parsed.intent, provider_reference: result.id },
+    }).then(async () => {
+      if (automationEnabled()) await deliverPendingLeads(1);
+    }).catch((error) => console.error("Contact was sent but Alex OS intake failed", error));
     await incrementMetric({ event: "contact_provider_accepted", page: "home", placement: "contact" }).catch(() => false);
     return NextResponse.json({ accepted: true, reference: id }, { headers: { "Cache-Control": "no-store" } });
   } catch { return reply("Sending is unavailable. Please email Alex directly.", 503); }

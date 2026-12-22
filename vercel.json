@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "schedules": {
+    "alex-os-worker": {
+      "schedule": "*/15 * * * *",
+      "timezone": "Europe/Amsterdam",
+      "path": "/api/alex-os/schedules/worker",
+      "requestMethod": "GET"
+    },
+    "alex-os-daily-briefing": {
+      "schedule": "0 10 * * *",
+      "timezone": "Europe/Amsterdam",
+      "path": "/api/alex-os/schedules/briefing",
+      "requestMethod": "GET"
+    }
+  }
+}

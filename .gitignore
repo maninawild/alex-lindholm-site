@@ -5,6 +5,7 @@ node_modules
 .DS_Store
 .vercel
 .env*
+*.tsbuildinfo
 
 # Private operational evidence and enquiry records
 .editorial/

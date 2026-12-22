@@ -18,13 +18,17 @@
     "lint": "eslint .",
     "validate:publication": "node scripts/validate-publication.cjs",
     "validate:brand-links": "node --test scripts/brand-links.test.cjs",
-    "test:cost-guard": "node scripts/assert-static-public-rendering.mjs"
+    "test:cost-guard": "node scripts/assert-static-public-rendering.mjs",
+    "alex-os:setup-telegram": "node --env-file-if-exists=.env.local scripts/alex-os-setup-telegram.mjs",
+    "alex-os:sign-lead": "node --env-file-if-exists=.env.local scripts/alex-os-sign-lead.mjs"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.121.0",
     "@upstash/redis": "^1.38.2",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
-    "next": "latest",
+    "grammy": "^1.48.0",
+    "next": "^16.5.3",
     "react": "latest",
     "react-dom": "latest"
   },
@@ -35,6 +39,8 @@
     "autoprefixer": "latest",
     "eslint": "latest",
     "eslint-config-next": "latest",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
     "postcss": "latest",
     "tailwindcss": "^3.4.17",
     "typescript": "latest"
