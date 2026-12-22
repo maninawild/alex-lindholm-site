@@ -132,7 +132,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   const { body: renderedArticleContent, translationNote } = splitTranslationNote(preparedContent);
   const ru = article.language === "ru";
   const t = translator(article.language);
-  const originalLanguage = article.translatedFrom || (isTelegramArticle ? "ru" : "en");
+  const originalLanguage = article.translatedFrom || (isTelegramArticle || article.contentSource === "original_ru" ? "ru" : "en");
   const isTranslation = originalLanguage !== article.language;
   const counterpart = translations[0];
   const tags = [...new Map(
