@@ -17,9 +17,9 @@ export function getArchivePageCount(locale: Locale) {
 }
 
 export function toArticleCard({
-  slug, href, title, excerpt, originalDate, date, language, coverImage, coverImageAlt, source, readingTime, category, tags,
+  slug, href, title, excerpt, authorPick, originalDate, date, language, coverImage, coverImageAlt, source, readingTime, category, tags,
 }: ArticleCardData): ArticleCardData {
-  return { slug, href, title, excerpt, originalDate, date, language, coverImage, coverImageAlt, source, readingTime, category, tags };
+  return { slug, href, title, excerpt, authorPick, originalDate, date, language, coverImage, coverImageAlt, source, readingTime, category, tags };
 }
 
 export function getArticleSearchIndex(locale: Locale) {

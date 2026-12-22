@@ -7,7 +7,20 @@ type MarkdownContentProps = {
 };
 
 export function MarkdownContent({ content, actionHref }: MarkdownContentProps) {
-  const blocks = content.split(/\n{2,}/).filter((block) => block.trim());
+  const blocks: string[] = [];
+  for (const paragraph of content.split(/\n{2,}/)) {
+    const block = paragraph.trim();
+    if (!block) continue;
+    const previous = blocks.at(-1);
+    const previousNumber = previous?.split("\n").at(-1)?.match(/^(\d+)\.\s+/)?.[1];
+    const nextNumber = block.match(/^(\d+)\.\s+/)?.[1];
+    if (previous && isOrderedList(previous) && isOrderedList(block) &&
+        Number(nextNumber) === Number(previousNumber) + 1) {
+      blocks[blocks.length - 1] = previous + "\n" + block;
+    } else {
+      blocks.push(block);
+    }
+  }
   return linkBrandMentions((
     <div className="article-prose">
       {blocks.map((block, index) => renderBlock(block.trim(), index, actionHref))}
@@ -100,17 +113,27 @@ function renderBlock(block: string, key: number, actionHref?: string) {
     ));
   }
 
-  if (/^\d+\.\s+/m.test(block)) {
+  if (isOrderedList(block)) {
+    const items = block.split("\n").map((line) => {
+      const match = line.match(/^(\d+)\.\s+(.*)$/)!;
+      return { number: Number(match[1]), text: match[2] };
+    });
     return linkBrandMentions((
-      <ol key={key}>
-        {block.split(/\n/).map((line) => (
-          <li key={line}>{renderInline(line.replace(/^\d+\.\s+/, ""))}</li>
+      <ol key={key} start={items[0].number}>
+        {items.map(({ number, text }, index) => (
+          <li key={index} value={index > 0 && number !== items[index - 1].number + 1 ? number : undefined}>
+            {renderInline(text)}
+          </li>
         ))}
       </ol>
     ));
   }
 
   return <p key={key}>{renderInlineWithBreaks(block)}</p>;
+}
+
+function isOrderedList(block: string) {
+  return block.split("\n").every((line) => /^\d+\.\s+/.test(line));
 }
 
 function isMarkdownTable(block: string) {

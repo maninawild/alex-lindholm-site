@@ -4,6 +4,7 @@ import { articleCategories, type ArticleCategory, type ArticleLanguage } from "@
 import { absoluteUrl, author, siteUrl } from "@/lib/site";
 
 export type ArticleFrontmatter = {
+  authorPick?: string;
   id?: string;
   title: string;
   seoTitle?: string;
@@ -51,6 +52,7 @@ export type ContentSource = "telegram_ru" | "original_en";
 export type ArticleImageType = "editorial" | "event" | "interview" | "photo" | "abstract";
 
 export type Article = {
+  authorPick?: boolean;
   id: string;
   title: string;
   seoTitle: string;
@@ -305,6 +307,7 @@ function readArticleFile(directory: string, fileName: string, fallbackLanguage: 
     translatedFrom: frontmatter.translatedFrom,
     originalSlug: frontmatter.originalSlug,
     translationKey: frontmatter.translationKey,
+    authorPick: frontmatter.authorPick === "true",
     telegramMessageId: frontmatter.telegramMessageId,
     originalDate: frontmatter.originalDate,
     lastReviewed: frontmatter.lastReviewed,

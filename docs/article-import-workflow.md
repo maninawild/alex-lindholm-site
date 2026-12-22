@@ -55,6 +55,10 @@ Never include private source files, Google Docs or Drive URLs, or Alex’s email
 
 Пока корпус формируется, при публикации английского авторского оригинала сохраняйте его лексику и интонацию. При переводе с русского проверяйте английскую версию по подтверждённому русскому исходнику и вычитывайте английские фразы на естественность. Отмечайте в записи о публикации, какой источник использован.
 
+## Author’s picks
+
+Use `authorPick: true` in both versions for a work Alex identifies as an editorial highlight. Keep the label separate from measures of popularity. Use verified figures from the author's analytics to identify high-performing posts, and compare the same metrics over a comparable period. Public engagement figures can be cited for a visible post with an observation date.
+
 ## Topic publishing and indexing
 
 - Before adding or changing a topic, verify its published articles on both locale pages. Match localized titles, descriptions and tags, including punctuation and spelling variants. A topic displayed in the directory must contain at least one indexable article in that language.

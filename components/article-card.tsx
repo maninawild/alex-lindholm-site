@@ -1,3 +1,4 @@
+import { ArticleAuthorPick } from "@/components/article-author-pick";
 import Image from "next/image";
 import { type ArticleLanguage } from "@/data/article-taxonomy";
 import { translator, type Locale } from "@/lib/i18n";
@@ -26,6 +27,7 @@ export function ArticleCard({ article, locale }: { article: ArticleCardData; loc
 
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-graphite/65">
+          {article.authorPick ? <ArticleAuthorPick locale={locale} /> : null}
           <span>{formatCardDate(article.originalDate || article.date, locale)}</span>
           {article.language !== locale ? <span>{t(article.language === "ru" ? "Russian" : "English")}</span> : null}
           <span className="rounded bg-blue-50 px-2 py-1 text-ink">{t(article.category)}</span>

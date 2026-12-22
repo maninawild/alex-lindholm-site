@@ -23,7 +23,7 @@ export function ArticlesContent({ locale = "en", page = 1 }: { locale?: Locale; 
   const tags = [...new Set(articles.flatMap((article) => [article.category, ...article.tags]))]
     .sort((a, b) => t(a).localeCompare(t(b), locale));
   const years = [...new Set(articles.map(articleYear).filter(Boolean))].sort().reverse();
-  const featuredKeys = ["startup-visa-netherlands-2026-complete-founder-guide", "reachd-ai-investment-notes", "ai-thinking-is-a-muscle"];
+  const featuredKeys = ["startup-visa-netherlands-2026-complete-founder-guide", "reachd-ai-investment-notes", "ai-thinking-is-a-muscle", "2020-07-23-kozha-protiv-algoritmov"];
   const featured = featuredKeys.flatMap((key) => localArticles.filter((article) => (article.translationKey || article.slug) === key));
   const pageLabel = locale === "ru" ? "Страницы архива" : "Archive pages";
   const categories = getInsightCategories().map(c=>({...c,articleCount:articles.filter(a=>a.language===locale&&a.category===c.name).length}));
@@ -57,10 +57,11 @@ export function ArticlesContent({ locale = "en", page = 1 }: { locale?: Locale; 
             <h2 id="archive-featured" className="font-serif text-2xl font-medium">
               {locale === "ru" ? "С чего начать" : "Start here"}
             </h2>
-            <ul className="mt-3 grid gap-2 sm:grid-cols-3">
+            <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
               {featured.map((article) => (
                 <li key={article.slug}>
                   <a href={article.href} className="flex min-h-11 items-center rounded-md border border-ink/10 bg-white px-3 py-2 text-sm font-medium leading-snug text-ink hover:border-electric/40 hover:text-electric">
+                    {article.authorPick ? <span aria-label={locale === "ru" ? "Выбор автора" : "Author’s pick"} className="mr-2 text-amber-700">★</span> : null}
                     {article.title}
                   </a>
                 </li>
