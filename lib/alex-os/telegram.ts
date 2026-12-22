@@ -1,7 +1,7 @@
 import "server-only";
 
 import { Bot, InlineKeyboard } from "grammy";
-import { automationEnabled, containsSensitiveCategory, isAllowedProfessionalChat, projectThreads, requireEnv, telegramAdminIds } from "./config";
+import { automationEnabled, containsSensitiveCategory, isAllowedProfessionalChat, projectThreads, requireEnv, telegramAdminIds, telegramAdminUsernames } from "./config";
 import { alexOsDb, setLeadStatus, writeAudit } from "./db";
 import type { AlexOsLead, LeadStatus } from "./types";
 
@@ -44,8 +44,13 @@ export function alexOsBot() {
     }, { onConflict: "scope,external_id", ignoreDuplicates: true });
   });
 
+  bot.command("start", async (ctx) => {
+    if (!isAdmin(ctx.from)) return;
+    await ctx.reply("Alex Telegram OS подключён. Команда /status показывает состояние автоматизации.");
+  });
+
   bot.command("status", async (ctx) => {
-    if (!telegramAdminIds().has(String(ctx.from?.id))) return;
+    if (!isAdmin(ctx.from)) return;
     await ctx.reply(`Alex Telegram OS\nAutomation: ${automationEnabled() ? "ON" : "OFF"}\nAI: OFF by default`);
   });
 
@@ -73,7 +78,7 @@ export function alexOsBot() {
   });
 
   bot.callbackQuery(/^lead:([0-9a-f-]{36}):(new|contacted|qualified|won|lost|spam)$/, async (ctx) => {
-    if (!telegramAdminIds().has(String(ctx.from.id))) {
+    if (!isAdmin(ctx.from)) {
       await ctx.answerCallbackQuery({ text: "Not authorized", show_alert: true });
       return;
     }
@@ -132,4 +137,11 @@ function scoreOpportunity(text: string) {
 
 function escapeHtml(value: string) {
   return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+}
+
+function isAdmin(user: { id: number; username?: string } | undefined) {
+  return Boolean(user) && (
+    telegramAdminIds().has(String(user!.id)) ||
+    Boolean(user!.username && telegramAdminUsernames().has(user!.username.toLocaleLowerCase()))
+  );
 }

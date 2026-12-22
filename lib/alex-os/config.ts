@@ -23,6 +23,10 @@ export function telegramAdminIds() {
   return parseIdList(process.env.ALEX_OS_TELEGRAM_ADMIN_IDS);
 }
 
+export function telegramAdminUsernames() {
+  return parseIdList(process.env.ALEX_OS_TELEGRAM_ADMIN_USERNAMES?.toLocaleLowerCase());
+}
+
 export function allowedProfessionalChatIds() {
   return parseIdList(process.env.ALEX_OS_ALLOWED_CHAT_IDS);
 }
