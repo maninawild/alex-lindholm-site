@@ -15,12 +15,6 @@ authorPick: true
 telegramMessageId: "68"
 originalDate: "2020-07-23T14:29:37.000Z"
 updateHistory: []
-image: "/media/articles/cynicschool/external-135f3ff105b2b8.jpg"
-imageAlt: "Illustration for “Flesh versus algorithms.”"
-imageType: "photo"
-coverImage: "/media/articles/cynicschool/external-135f3ff105b2b8.jpg"
-coverImageAlt: "Illustration for “Flesh versus algorithms.”"
-featuredImage: "/media/articles/cynicschool/external-135f3ff105b2b8.jpg"
 excerpt: "A lot of frightening things happened in 2020: for example, the arrival of GPT-3, a new super-smart text-generation algorithm from California’s OpenAI lab."
 readingTime: 3
 relatedArticles: []
@@ -31,6 +25,19 @@ status: "published"
 robots: "index"
 translatedFrom: "ru"
 originalSlug: "2020-07-23-kozha-protiv-algoritmov"
+image: "/media/articles/cynicschool/hong-kong-smart-lamppost-2019.webp"
+imageAlt: "A toppled smart lamppost on Sheung Yuet Road in Hong Kong"
+imageType: "photo"
+coverImage: "/media/articles/cynicschool/hong-kong-smart-lamppost-2019.webp"
+coverImageAlt: "A toppled smart lamppost on Sheung Yuet Road in Hong Kong"
+featuredImage: "/media/articles/cynicschool/hong-kong-smart-lamppost-2019.webp"
+imageCaption: "Hong Kong, 24 August 2019. Protesters toppled a smart lamppost on Sheung Yuet Road amid concerns that the devices could be used for surveillance."
+imageCredit: "Photo: Wpcpey, Wikimedia Commons (resized and converted to WebP)"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Sheung_Yuet_Road_lamppost_after_protesters_destroy_20190824.jpg"
+imageLicense: "CC BY 4.0"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/4.0/"
+imageWidth: "1500"
+imageHeight: "1000"
 ---
 
 ​​**Flesh versus algorithms.**
