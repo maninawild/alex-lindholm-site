@@ -1,0 +1,110 @@
+import type { Metadata } from "next";
+import { PrivateAccessGate } from "@/components/private/private-access-gate";
+import { aiEnabled, automationEnabled } from "@/lib/alex-os/config";
+import { alexOsDb } from "@/lib/alex-os/db";
+import { getPrivateAdminSession } from "@/lib/private-access/session";
+import { approveDraftAction, createDraftAction, createReminderAction, updateLeadStatusAction } from "./actions";
+
+export const dynamic = "force-dynamic";
+export const metadata: Metadata = { title: "Alex Telegram OS", robots: { index: false, follow: false } };
+
+export default async function AlexTelegramOsPage() {
+  const session = await getPrivateAdminSession("telegram-os");
+  if (!session) return <PrivateAccessGate pageSlug="telegram-os" returnPath="/private/telegram-os" />;
+
+  let data: Awaited<ReturnType<typeof loadDashboard>> | null = null;
+  let configurationError = "";
+  try { data = await loadDashboard(); } catch (error) { configurationError = error instanceof Error ? error.message : "Backend unavailable"; }
+  const card = "rounded-sm border border-ink/10 bg-white p-5 shadow-quiet";
+  const input = "mt-2 min-h-11 w-full rounded-md border border-ink/15 bg-white px-3 text-sm text-ink";
+
+  return (
+    <main className="min-h-screen bg-paper px-5 py-10 sm:px-8">
+      <div className="mx-auto max-w-7xl">
+        <div className="flex flex-col gap-5 border-b border-ink/10 pb-8 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-copper">Private operations</p>
+            <h1 className="mt-3 font-serif text-5xl font-medium tracking-[-0.04em]">Alex Telegram OS</h1>
+          </div>
+          <div className="flex gap-2 text-xs font-semibold">
+            <span className={`rounded-full px-3 py-2 ${automationEnabled() ? "bg-green-100 text-green-800" : "bg-amber-100 text-amber-900"}`}>Automation {automationEnabled() ? "ON" : "OFF"}</span>
+            <span className={`rounded-full px-3 py-2 ${aiEnabled() ? "bg-red-100 text-red-800" : "bg-blue-50 text-graphite"}`}>AI {aiEnabled() ? "ON" : "OFF"}</span>
+          </div>
+        </div>
+
+        {configurationError ? <div className="mt-8 rounded-md border border-amber-300 bg-amber-50 p-5 text-sm text-amber-950">Backend is not configured: {configurationError}</div> : null}
+        {data ? <>
+          <section className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <Metric label="New leads (24h)" value={data.metrics.leads} />
+            <Metric label="Unanswered" value={data.metrics.unanswered} />
+            <Metric label="Opportunities" value={data.metrics.opportunities} />
+            <Metric label="Content queue" value={data.metrics.drafts} />
+          </section>
+
+          <section className="mt-10 grid gap-6 lg:grid-cols-[1.4fr_0.8fr]">
+            <div className={card}>
+              <h2 className="text-xl font-semibold">Unified Leads Hub</h2>
+              <div className="mt-5 space-y-4">
+                {data.leads.map((lead) => <article key={lead.id} className="rounded-md border border-ink/10 p-4">
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div><p className="font-semibold">{lead.name || "Unnamed lead"}</p><p className="mt-1 text-xs text-graphite/55">{lead.project} · {lead.source} · {new Date(lead.received_at).toLocaleString("en-GB")}</p></div>
+                    <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold">{lead.status}</span>
+                  </div>
+                  {lead.message ? <p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-graphite/75">{lead.message}</p> : null}
+                  <form action={updateLeadStatusAction} className="mt-4 flex flex-wrap gap-2">
+                    <input type="hidden" name="id" value={lead.id} />
+                    <select name="status" defaultValue={lead.status} className="min-h-10 rounded-md border border-ink/15 px-3 text-sm">
+                      {["new", "contacted", "qualified", "won", "lost", "spam"].map((status) => <option key={status}>{status}</option>)}
+                    </select>
+                    <button className="min-h-10 rounded-md bg-ink px-4 text-sm font-semibold text-white">Update</button>
+                  </form>
+                </article>)}
+                {!data.leads.length ? <p className="text-sm text-graphite/55">No leads yet.</p> : null}
+              </div>
+            </div>
+
+            <div className="space-y-6">
+              <form action={createReminderAction} className={card}>
+                <h2 className="text-xl font-semibold">New reminder</h2>
+                <label className="mt-4 block text-sm font-semibold">Text<textarea name="text" required maxLength={2000} className={`${input} min-h-24 py-3`} /></label>
+                <label className="mt-4 block text-sm font-semibold">Due (Amsterdam local time)<input name="due_at" type="datetime-local" required className={input} /></label>
+                <button className="mt-4 min-h-11 rounded-md bg-electric px-4 text-sm font-semibold text-white">Save reminder</button>
+              </form>
+              <div className={card}><h2 className="text-xl font-semibold">Community opportunities</h2><ul className="mt-4 space-y-3 text-sm">{data.opportunities.map((item) => <li key={item.id} className="border-b border-ink/10 pb-3"><b>{item.kind}</b> · score {item.score}<p className="mt-1 line-clamp-3 text-graphite/65">{item.atos_messages?.[0]?.body}</p></li>)}</ul>{!data.opportunities.length ? <p className="mt-4 text-sm text-graphite/55">No matching opportunities.</p> : null}</div>
+            </div>
+          </section>
+
+          <section className="mt-10 grid gap-6 lg:grid-cols-2">
+            <form action={createDraftAction} className={card}>
+              <h2 className="text-xl font-semibold">Content OS draft</h2>
+              <label className="mt-4 block text-sm font-semibold">Target Telegram chat/channel ID<input name="target_chat_id" required className={input} /></label>
+              <label className="mt-4 block text-sm font-semibold">Draft<textarea name="text" required maxLength={10000} className={`${input} min-h-44 py-3`} /></label>
+              <label className="mt-4 block text-sm font-semibold">Optional publish time<input name="scheduled_at" type="datetime-local" className={input} /></label>
+              <button className="mt-4 min-h-11 rounded-md bg-ink px-4 text-sm font-semibold text-white">Save for approval</button>
+            </form>
+            <div className={card}><h2 className="text-xl font-semibold">Approval queue</h2><div className="mt-4 space-y-4">{data.drafts.map((draft) => <article key={draft.id} className="rounded-md border border-ink/10 p-4"><p className="whitespace-pre-wrap text-sm leading-6">{draft.text}</p><p className="mt-2 text-xs text-graphite/50">{draft.status} · target {draft.target_chat_id}</p>{draft.status === "draft" ? <form action={approveDraftAction} className="mt-3"><input type="hidden" name="id" value={draft.id} /><button className="min-h-10 rounded-md bg-green-700 px-4 text-sm font-semibold text-white">Approve & queue</button></form> : null}</article>)}</div>{!data.drafts.length ? <p className="mt-4 text-sm text-graphite/55">No drafts.</p> : null}</div>
+          </section>
+        </> : null}
+      </div>
+    </main>
+  );
+}
+
+function Metric({ label, value }: { label: string; value: number }) {
+  return <div className="rounded-sm border border-ink/10 bg-white p-5"><p className="text-xs font-semibold uppercase tracking-[0.12em] text-graphite/50">{label}</p><p className="mt-3 text-4xl font-semibold">{value}</p></div>;
+}
+
+async function loadDashboard() {
+  const since = new Date(Date.now() - 24 * 60 * 60_000).toISOString();
+  const [leads, leadCount, unanswered, opportunities, opportunityCount, drafts, draftCount] = await Promise.all([
+    alexOsDb().from("atos_leads").select("id,name,message,project,source,status,received_at").order("received_at", { ascending: false }).limit(50),
+    alexOsDb().from("atos_leads").select("id", { count: "exact", head: true }).gte("received_at", since),
+    alexOsDb().from("atos_messages").select("id", { count: "exact", head: true }).eq("needs_reply", true).is("replied_at", null),
+    alexOsDb().from("atos_opportunities").select("id,kind,score,atos_messages(body)").eq("status", "new").order("score", { ascending: false }).limit(20),
+    alexOsDb().from("atos_opportunities").select("id", { count: "exact", head: true }).eq("status", "new"),
+    alexOsDb().from("atos_content_drafts").select("id,target_chat_id,text,status,scheduled_at").in("status", ["draft", "approved", "scheduled", "failed"]).order("created_at", { ascending: false }).limit(30),
+    alexOsDb().from("atos_content_drafts").select("id", { count: "exact", head: true }).in("status", ["draft", "approved", "scheduled", "failed"]),
+  ]);
+  for (const result of [leads, leadCount, unanswered, opportunities, opportunityCount, drafts, draftCount]) if (result.error) throw result.error;
+  return { leads: leads.data ?? [], opportunities: opportunities.data ?? [], drafts: drafts.data ?? [], metrics: { leads: leadCount.count ?? 0, unanswered: unanswered.count ?? 0, opportunities: opportunityCount.count ?? 0, drafts: draftCount.count ?? 0 } };
+}
