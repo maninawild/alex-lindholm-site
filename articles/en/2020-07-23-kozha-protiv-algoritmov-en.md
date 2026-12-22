@@ -25,18 +25,18 @@ status: "published"
 robots: "index"
 translatedFrom: "ru"
 originalSlug: "2020-07-23-kozha-protiv-algoritmov"
-image: "/media/articles/photography/commons-hong-kong-smart-lamppost-2019.webp"
-imageAlt: "A toppled smart lamppost on Sheung Yuet Road in Hong Kong"
+image: "/media/articles/photography/commons-sophia-munich-2018.webp"
+imageAlt: "Sophia the robot at the Munich Security Conference podium"
 imageType: "photo"
-coverImage: "/media/articles/photography/commons-hong-kong-smart-lamppost-2019.webp"
-coverImageAlt: "A toppled smart lamppost on Sheung Yuet Road in Hong Kong"
-imageCaption: "Hong Kong, 24 August 2019. Protesters toppled a smart lamppost on Sheung Yuet Road amid concerns that the devices could be used for surveillance."
-imageCredit: "Photo: Wpcpey, Wikimedia Commons (resized and converted to WebP)"
-imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Sheung_Yuet_Road_lamppost_after_protesters_destroy_20190824.jpg"
-imageLicense: "CC BY 4.0"
-imageLicenseUrl: "https://creativecommons.org/licenses/by/4.0/"
-imageWidth: "1500"
-imageHeight: "1000"
+coverImage: "/media/articles/photography/commons-sophia-munich-2018.webp"
+coverImageAlt: "Sophia the robot at the Munich Security Conference podium"
+imageCaption: "Sophia the robot at the Munich Security Conference, 2018."
+imageCredit: "Photo: Munich Security Conference (MSC), resized WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Roboter_Sophia_MSC_2018.jpg"
+imageLicense: "CC BY 3.0 DE"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/3.0/de/"
+imageWidth: "1440"
+imageHeight: "900"
 ---
 
 ​​**Flesh versus algorithms.**
@@ -72,6 +72,9 @@ The sequence will go like this:
 3. People in that developed country take to the streets and demand restrictions or a ban on algorithms creating and distributing content independently. **A legal conflict between flesh bags and algorithms will arise.** This will be history in the making, folks.
 
 4. In some Republic of Lesotho, the flesh bags interpret the signal in their own way, demand a ban on technology altogether and start fighting digitalisation. In some other republic, AI posts provocative content and local Luddites smash every IT office or destroy every computer in the country…
+
+![A toppled smart lamppost on Sheung Yuet Road in Hong Kong](/media/articles/photography/commons-hong-kong-smart-lamppost-2019.webp)
+: Hong Kong, 24 August 2019. Protesters toppled a smart lamppost on Sheung Yuet Road amid concerns that the devices could be used for surveillance. [Photo: Wpcpey, Wikimedia Commons (resized and converted to WebP)](https://commons.wikimedia.org/wiki/File:Sheung_Yuet_Road_lamppost_after_protesters_destroy_20190824.jpg) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 Luddism is always nearby, after all. And so, by rapidly introducing untested and dangerous technologies, we will turn everyone in the IT industry into a target not just for HR but for actual headhunters.
 
