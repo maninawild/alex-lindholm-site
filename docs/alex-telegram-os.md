@@ -29,7 +29,8 @@ Never paste values into chat or commit them. Configure them as Vercel Sensitive 
 | Variable | Purpose |
 | --- | --- |
 | `ALEX_OS_SUPABASE_URL` | Existing LINDHOME Supabase project URL |
-| `ALEX_OS_SUPABASE_SERVICE_ROLE_KEY` | Server-only Supabase secret; never expose to browser code |
+| `ALEX_OS_SUPABASE_PUBLISHABLE_KEY` | Existing project publishable key |
+| `ALEX_OS_DB_GATEWAY_SECRET` | Server-only secret; only its SHA-256 digest is stored in the private database schema |
 | `ALEX_OS_TELEGRAM_BOT_TOKEN` | Existing or owner-approved Telegram bot token |
 | `ALEX_OS_TELEGRAM_WEBHOOK_SECRET` | Telegram `secret_token` header verification |
 | `ALEX_OS_TELEGRAM_ADMIN_IDS` | Comma-separated owner/admin Telegram user IDs |
@@ -79,6 +80,6 @@ Required body fields are `source`, `external_id`, and `project`. Project is one 
 ## Known blockers before production
 
 - Telegram bot identity/token, Leads HQ group ID/topic IDs, Business Bot connection and explicit chat allowlists require owner-side Telegram actions.
-- The Supabase server secret must be added through Vercel's protected environment UI; it must not be sent in chat.
+- Database access uses a server-only gateway header plus RLS; no Supabase service-role key is required by Vercel.
 - The current Vercel billing plan name could not be verified without an interactive login. The design is Hobby-safe, but the owner should confirm the displayed plan before enabling production.
 - A production Vercel environment variable name appears to contain a live restricted Stripe key. Treat it as exposed: rotate/revoke it in Stripe, then delete the misnamed variable. Do not copy the old key into another field.

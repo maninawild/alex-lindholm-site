@@ -8,9 +8,14 @@ let client: SupabaseClient | null = null;
 
 export function alexOsDb() {
   if (client) return client;
-  client = createClient(requireEnv("ALEX_OS_SUPABASE_URL"), requireEnv("ALEX_OS_SUPABASE_SERVICE_ROLE_KEY"), {
+  client = createClient(requireEnv("ALEX_OS_SUPABASE_URL"), requireEnv("ALEX_OS_SUPABASE_PUBLISHABLE_KEY"), {
     auth: { autoRefreshToken: false, persistSession: false },
-    global: { headers: { "X-Client-Info": "alex-telegram-os/1.0" } },
+    global: {
+      headers: {
+        "X-Client-Info": "alex-telegram-os/1.0",
+        "X-ATOS-Secret": requireEnv("ALEX_OS_DB_GATEWAY_SECRET"),
+      },
+    },
   });
   return client;
 }
