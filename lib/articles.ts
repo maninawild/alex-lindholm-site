@@ -48,7 +48,7 @@ export type ArticleFrontmatter = {
 
 export type ArticleStatus = "published" | "draft";
 export type ArticleRobots = "index" | "noindex";
-export type ContentSource = "telegram_ru" | "original_en";
+export type ContentSource = "telegram_ru" | "original_en" | "original_ru";
 export type ArticleImageType = "editorial" | "event" | "interview" | "photo" | "abstract";
 
 export type Article = {
@@ -493,7 +493,7 @@ function inferContentSource(language: ArticleLanguage, sourceUrl?: string): Cont
 
 function inferSource(sourceUrl: string | undefined, contentSource: ContentSource) {
   if (contentSource === "telegram_ru") return "Telegram @cynicschool";
-  if (contentSource === "original_en") return "Alex Lindholm";
+  if (contentSource === "original_en" || contentSource === "original_ru") return "Alex Lindholm";
   if (!sourceUrl) return "Original article";
   if (sourceUrl.includes("linkedin.com")) return "LinkedIn";
   return "Original source";

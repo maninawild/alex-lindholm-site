@@ -29,6 +29,14 @@ The article archive and the homepage **Latest from Alex** widget then update aut
 
 Never include private source files, Google Docs or Drive URLs, or Alex’s email addresses in published copy, metadata, structured data, public assets or repository documentation. Use the public article counterpart or a verified public source. If there is no public source URL, credit the author in plain text. Keep links to drafts and source files in private editorial storage. Offer WhatsApp, the website form or a booking link for contact. Prefer the paid strategy session where a consultation fits.
 
+## Author review and publication workflow
+
+- Draft ONE article at a time in Russian in the conversation. Do not prepare two language versions for author review. Wait for Alex's approval before translating or adding the post to the editorial calendar.
+- After approval, add only the approved single-language post, its three hashtags and its embedded approved visual to the publishing Google Doc. Group planned publication dates in dated tabs, using the existing editorial document as the layout reference. No process commentary, alternative wording, internal notes or duplicate translation for Alex to edit. Keep internal draft links private.
+- On the website, publish the approved Russian original and the English translation together. Use `contentSource: original_ru` and set `translatedFrom: ru` and `originalSlug` on the English counterpart. Preserve the author's voice and edits; avoid paraphrasing approved text. Include exactly three relevant hashtags in every LinkedIn draft; use short hyphens (-), never em or en dashes.
+- One idea, a sharp opening grounded in a concrete observation, evidence, a human consequence and one natural question or CTA. Prioritize a thoughtful, lightly ironic, direct author voice, not marketing copy or generic AI language.
+- Use one strong, relevant editorial visual. Prefer a real, verifiably reusable photograph; check date, source, permission, credit, caption and alt text. No generic robots, startup rockets, handshakes or decorative charts. Where no appropriate photo exists, propose a distinctive concept, obtain approval, and label generated illustrations accurately. Embed the actual approved image in the publishing document and use the same local optimized image on the two site pages.
+
 ## Publishing an article
 
 1. Confirm the source and verify the facts and outgoing links. Preserve the author’s original and prepare the translation. Keep source dates and reciprocal links between real language versions.
