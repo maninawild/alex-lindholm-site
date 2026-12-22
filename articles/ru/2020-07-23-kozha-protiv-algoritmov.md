@@ -17,13 +17,25 @@ authorPick: true
 telegramMessageId: "68"
 source: "Telegram @cynicschool"
 sourceUrl: "https://t.me/cynicschool/68"
-featuredImage: "/media/articles/cynicschool/external-135f3ff105b2b8.jpg"
 excerpt: "​​ Кожа против алгоритмов. В 2020 ом случилось много пугающих вещей: например, появился новый супер умный алгоритм по генерации текста GPT 3 . Выпустила ег..."
 metaDescription: "​​ Кожа против алгоритмов. В 2020 ом случилось много пугающих вещей: например, появился новый супер умный алгоритм по генерации текста GPT 3 . Выпустила ег..."
 openGraphTitle: "Кожа против алгоритмов."
 openGraphDescription: "​​ Кожа против алгоритмов. В 2020 ом случилось много пугающих вещей: например, появился новый супер умный алгоритм по генерации текста GPT 3 . Выпустила ег..."
 relatedArticles: []
 status: "published"
+image: "/media/articles/cynicschool/hong-kong-smart-lamppost-2019.webp"
+imageAlt: "Поваленный «умный» фонарь на улице Шёнъют-роуд в Гонконге"
+imageType: "photo"
+coverImage: "/media/articles/cynicschool/hong-kong-smart-lamppost-2019.webp"
+coverImageAlt: "Поваленный «умный» фонарь на улице Шёнъют-роуд в Гонконге"
+featuredImage: "/media/articles/cynicschool/hong-kong-smart-lamppost-2019.webp"
+imageCaption: "Гонконг, 24 августа 2019 года. Во время протестов участники повалили «умный» фонарь на улице Шёнъют-роуд, опасаясь, что такие устройства могут использоваться для слежки."
+imageCredit: "Фото: Wpcpey, Wikimedia Commons (размер уменьшен, формат WebP)"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Sheung_Yuet_Road_lamppost_after_protesters_destroy_20190824.jpg"
+imageLicense: "CC BY 4.0"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/4.0/"
+imageWidth: "1500"
+imageHeight: "1000"
 ---
 
 ​​**Кожа против алгоритмов.**
