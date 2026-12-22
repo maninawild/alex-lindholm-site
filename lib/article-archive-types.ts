@@ -4,7 +4,7 @@ export const archivePageSize = 24;
 
 export type ArticleCardData = Pick<ArticleSummary,
   "slug" | "href" | "title" | "excerpt" | "originalDate" | "date" | "language" |
-  "coverImage" | "coverImageAlt" | "source" | "readingTime" | "category" | "tags"
+  "authorPick" | "coverImage" | "coverImageAlt" | "source" | "readingTime" | "category" | "tags"
 >;
 
 export type ArticleSearchEntry = ArticleCardData & { bodyText: string };

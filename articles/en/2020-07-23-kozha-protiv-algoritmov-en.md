@@ -11,6 +11,7 @@ source: "Telegram @cynicschool"
 sourceUrl: "https://t.me/cynicschool/68"
 contentSource: "telegram_ru"
 translationKey: "2020-07-23-kozha-protiv-algoritmov"
+authorPick: true
 telegramMessageId: "68"
 originalDate: "2020-07-23T14:29:37.000Z"
 updateHistory: []

@@ -13,6 +13,7 @@ category: "Human-Centered AI"
 language: "ru"
 contentSource: "telegram_ru"
 translationKey: "2020-07-23-kozha-protiv-algoritmov"
+authorPick: true
 telegramMessageId: "68"
 source: "Telegram @cynicschool"
 sourceUrl: "https://t.me/cynicschool/68"

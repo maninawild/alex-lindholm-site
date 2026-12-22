@@ -1,3 +1,4 @@
+import { ArticleAuthorPick } from "@/components/article-author-pick";
 import { linkBrandMentions } from "@/lib/brand-links";
 import Image from "next/image";
 import { translator, localizedHref, type Locale } from "@/lib/i18n";
@@ -177,6 +178,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             <span aria-hidden="true">/</span>
             <Link className="inline-flex min-h-11 items-center transition hover:text-electric" href={localizedHref(categoryHref, article.language)}>{t(article.category)}</Link>
           </nav>
+          {article.authorPick ? <div className="mt-2"><ArticleAuthorPick locale={article.language} /></div> : null}
           <h1 className="mt-3 font-serif text-[2rem] font-medium leading-[1.08] tracking-[-0.02em] text-balance sm:text-[2.75rem] lg:text-[3.25rem]">
             {article.title}
           </h1>

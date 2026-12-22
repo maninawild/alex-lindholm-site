@@ -36,6 +36,7 @@ function publicationErrors(articles, translations) {
       continue;
     }
     const other = counterparts[0];
+    if (Boolean(article.authorPick) !== Boolean(other.authorPick)) errors.push(`${article.slug}: author’s pick must match its translation`);
     if (!translations(other).some(item => item.slug === article.slug)) errors.push(`${article.slug}: non-reciprocal translation`);
     if (article.translatedFrom && !article.originalSlug) errors.push(`${article.slug}: translation missing originalSlug`);
     if (!article.content?.trim() || !article.title?.trim() || !article.metaDescription?.trim() || !article.imageAlt?.trim()) errors.push(`${article.slug}: incomplete body or localized metadata`);
