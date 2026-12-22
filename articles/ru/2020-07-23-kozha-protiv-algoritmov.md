@@ -23,18 +23,18 @@ openGraphTitle: "Кожа против алгоритмов."
 openGraphDescription: "​​ Кожа против алгоритмов. В 2020 ом случилось много пугающих вещей: например, появился новый супер умный алгоритм по генерации текста GPT 3 . Выпустила ег..."
 relatedArticles: []
 status: "published"
-image: "/media/articles/photography/commons-hong-kong-smart-lamppost-2019.webp"
-imageAlt: "Поваленный «умный» фонарь на улице Шёнъют-роуд в Гонконге"
+image: "/media/articles/photography/commons-sophia-munich-2018.webp"
+imageAlt: "Робот София за трибуной Мюнхенской конференции"
 imageType: "photo"
-coverImage: "/media/articles/photography/commons-hong-kong-smart-lamppost-2019.webp"
-coverImageAlt: "Поваленный «умный» фонарь на улице Шёнъют-роуд в Гонконге"
-imageCaption: "Гонконг, 24 августа 2019 года. Во время протестов участники повалили «умный» фонарь на улице Шёнъют-роуд, опасаясь, что такие устройства могут использоваться для слежки."
-imageCredit: "Фото: Wpcpey, Wikimedia Commons (размер уменьшен, формат WebP)"
-imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Sheung_Yuet_Road_lamppost_after_protesters_destroy_20190824.jpg"
-imageLicense: "CC BY 4.0"
-imageLicenseUrl: "https://creativecommons.org/licenses/by/4.0/"
-imageWidth: "1500"
-imageHeight: "1000"
+coverImage: "/media/articles/photography/commons-sophia-munich-2018.webp"
+coverImageAlt: "Робот София за трибуной Мюнхенской конференции"
+imageCaption: "Робот София на Мюнхенской конференции по безопасности, 2018 год."
+imageCredit: "Фото: Munich Security Conference (MSC), уменьшенная копия в WebP"
+imageSourceUrl: "https://commons.wikimedia.org/wiki/File:Roboter_Sophia_MSC_2018.jpg"
+imageLicense: "CC BY 3.0 DE"
+imageLicenseUrl: "https://creativecommons.org/licenses/by/3.0/de/"
+imageWidth: "1440"
+imageHeight: "900"
 ---
 
 ​​**Кожа против алгоритмов.**
@@ -70,6 +70,9 @@ GPT-3 легко может заменить человека, например,
 3. Люди в развитой стране выйдут на улицы и потребуют ограничений или запрета алгоритмам создавать и самостоятельно реализовывать контент. **Юридически возникнет правовой конфликт кожаных мешков и алгоритмов.** Это будет живая история, братцы.
 
 4. В какой-нибудь республике Лесото кожаные поймут сигнал по-своему и потребуют запретить технологии в принципе, начнут бороться с диджитализацией. В какой-нибудь другой республике AI разместит провоцирующий контент и местные луддиты разгромят все  IT-офисы или разобьют все компьютеры в стране...
+
+![Поваленный «умный» фонарь на улице Шёнъют-роуд в Гонконге](/media/articles/photography/commons-hong-kong-smart-lamppost-2019.webp)
+: Гонконг, 24 августа 2019 года. Во время протестов участники повалили «умный» фонарь на улице Шёнъют-роуд, опасаясь, что такие устройства могут использоваться для слежки. [Фото: Wpcpey, Wikimedia Commons (размер уменьшен, формат WebP)](https://commons.wikimedia.org/wiki/File:Sheung_Yuet_Road_lamppost_after_protesters_destroy_20190824.jpg) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 Луддизм ведь всегда где-то рядом. И вот так, быстрым проникновением неопробованных и опасных технологий, мы превратим всех сотрудников IT-индустрии в цель не только для HR, но и для реальных headhunters.
 

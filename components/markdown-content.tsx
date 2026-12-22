@@ -43,12 +43,15 @@ function renderBlock(block: string, key: number, actionHref?: string) {
     );
   }
 
-  const image = block.match(/^!\[([^\]]*)]\(([^)]+)\)$/);
+  const image = block.match(/^!\[([^\]\n]*)]\(([^)\n]+)\)(?:\n: ([^\n]+))?$/);
   if (image) {
-    const [, alt, src] = image;
+    const [, alt, src, caption] = image;
     return linkBrandMentions((
       <figure key={key}>
         <img src={src} alt={alt} loading="lazy" />
+        {caption ? (
+          <figcaption className="mt-2 text-sm leading-6 text-graphite/75">{renderInline(caption)}</figcaption>
+        ) : null}
       </figure>
     ));
   }
