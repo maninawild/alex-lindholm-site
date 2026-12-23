@@ -25,10 +25,11 @@ export async function sendDailyBriefing() {
     `<b>Unanswered business messages:</b> ${messages.count ?? 0}`,
     `<b>New opportunities:</b> ${opportunities.count ?? 0}${opportunities.data?.length ? ` · top: ${opportunities.data.map((item) => `${item.kind} ${item.score}`).join(", ")}` : ""}`,
     `<b>Content queue:</b> ${drafts.count ?? 0}`,
-    "AI processing: OFF",
+    "Paid AI API: OFF · local rules: ON",
   ].join("\n");
   try {
-    const sent = await alexOsBot().api.sendMessage(requireEnv("ALEX_OS_OWNER_CHAT_ID"), text, { parse_mode: "HTML" });
+    const ownerChatId = process.env.ALEX_OS_OWNER_CHAT_ID || await activeOwnerChatId();
+    const sent = await alexOsBot().api.sendMessage(ownerChatId, text, { parse_mode: "HTML" });
     const summary = { new_leads: leads.count ?? 0, unanswered: messages.count ?? 0, opportunities: opportunities.count ?? 0, drafts: drafts.count ?? 0 };
     await alexOsDb().from("atos_briefing_runs").update({ status: "sent", telegram_message_id: sent.message_id, summary, updated_at: new Date().toISOString() }).eq("briefing_date", date);
     await writeAudit("briefing.sent", "scheduler", { date, ...summary });
@@ -37,4 +38,15 @@ export async function sendDailyBriefing() {
     await alexOsDb().from("atos_briefing_runs").update({ status: "failed", last_error: error instanceof Error ? error.message.slice(0, 500) : "Unknown error", updated_at: new Date().toISOString() }).eq("briefing_date", date);
     throw error;
   }
+}
+
+async function activeOwnerChatId() {
+  const { data, error } = await alexOsDb().from("atos_business_connections")
+    .select("user_chat_id")
+    .eq("enabled", true)
+    .order("updated_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (error || !data?.user_chat_id) return requireEnv("ALEX_OS_OWNER_CHAT_ID");
+  return data.user_chat_id;
 }
