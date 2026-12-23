@@ -40,6 +40,10 @@ export function isAllowedProfessionalChat(chatId: string | number) {
   return allowedProfessionalChatIds().has(id) && !excludedChatIds().has(id);
 }
 
+export function isBusinessChatAllowed(chatId: string | number) {
+  return !excludedChatIds().has(String(chatId));
+}
+
 export function projectThreads(): Partial<Record<AlexOsProject, number>> {
   const raw = process.env.ALEX_OS_LEADS_TOPIC_IDS;
   if (!raw) return {};

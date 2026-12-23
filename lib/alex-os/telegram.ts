@@ -1,8 +1,9 @@
 import "server-only";
 
 import { Bot, InlineKeyboard } from "grammy";
-import { automationEnabled, containsSensitiveCategory, isAllowedProfessionalChat, projectThreads, requireEnv, telegramAdminIds, telegramAdminUsernames } from "./config";
+import { automationEnabled, containsSensitiveCategory, isAllowedProfessionalChat, isBusinessChatAllowed, projectThreads, requireEnv, telegramAdminIds, telegramAdminUsernames } from "./config";
 import { alexOsDb, setLeadStatus, writeAudit } from "./db";
+import { triageMessage } from "./triage";
 import type { AlexOsLead, LeadStatus } from "./types";
 
 let bot: Bot | null = null;
@@ -22,16 +23,33 @@ export function alexOsBot() {
       updated_at: new Date().toISOString(),
     });
     await writeAudit("telegram.business_connection", `telegram:${connection.user.id}`, { enabled: connection.is_enabled });
+    if (connection.is_enabled) {
+      await ctx.api.sendMessage(connection.user_chat_id, "✅ Alex Telegram OS подключён бесплатно. Автоматический контроль разрешённых чатов активируется командой /status.").catch(() => undefined);
+    }
   });
 
   bot.on("business_message", async (ctx) => {
     const message = ctx.update.business_message;
     const chatId = String(message.chat.id);
     const body = message.text ?? message.caption ?? "";
-    if (!automationEnabled() || !isAllowedProfessionalChat(chatId) || !body || containsSensitiveCategory(body)) return;
+    if (!automationEnabled() || !isBusinessChatAllowed(chatId) || !body || containsSensitiveCategory(body)) return;
     const senderId = message.from?.id;
-    const ownerIds = telegramAdminIds();
-    await alexOsDb().from("atos_messages").upsert({
+    const connection = await alexOsDb().from("atos_business_connections")
+      .select("telegram_user_id,user_chat_id,enabled")
+      .eq("id", message.business_connection_id)
+      .maybeSingle();
+    if (!connection.data?.enabled) return;
+    const outgoing = senderId === connection.data.telegram_user_id;
+
+    if (outgoing) {
+      await alexOsDb().from("atos_messages").update({
+        needs_reply: false,
+        replied_at: new Date().toISOString(),
+      }).eq("scope", "business").eq("chat_id", message.chat.id).eq("needs_reply", true).is("replied_at", null);
+    }
+
+    const triage = triageMessage(body);
+    const inserted = await alexOsDb().from("atos_messages").upsert({
       scope: "business",
       external_id: `${message.business_connection_id}:${message.chat.id}:${message.message_id}`,
       chat_id: message.chat.id,
@@ -39,9 +57,29 @@ export function alexOsBot() {
       sender_id: senderId,
       business_connection_id: message.business_connection_id,
       body,
-      needs_reply: senderId ? !ownerIds.has(String(senderId)) : false,
-      metadata: { chat_type: message.chat.type },
-    }, { onConflict: "scope,external_id", ignoreDuplicates: true });
+      needs_reply: !outgoing && triage.needsReply,
+      metadata: {
+        chat_type: message.chat.type,
+        direction: outgoing ? "outgoing" : "incoming",
+        sender_name: senderName(message.from),
+        priority: triage.priority,
+        next_step: triage.nextStep,
+        suggested_reply: triage.suggestedReply,
+      },
+    }, { onConflict: "scope,external_id", ignoreDuplicates: true }).select("id").maybeSingle();
+
+    if (outgoing || !inserted.data) return;
+    if (triage.score > 0) {
+      await alexOsDb().from("atos_opportunities").upsert({
+        message_id: inserted.data.id,
+        kind: triage.kind,
+        score: triage.score,
+        matched_keywords: triage.matchedKeywords,
+      }, { onConflict: "message_id" });
+    }
+    if (triage.needsReply) {
+      await sendTriageAlert(connection.data.user_chat_id, inserted.data.id, senderName(message.from), body, triage).catch(() => undefined);
+    }
   });
 
   bot.command("start", async (ctx) => {
@@ -51,7 +89,33 @@ export function alexOsBot() {
 
   bot.command("status", async (ctx) => {
     if (!isAdmin(ctx.from)) return;
-    await ctx.reply(`Alex Telegram OS\nAutomation: ${automationEnabled() ? "ON" : "OFF"}\nAI: OFF by default`);
+    const [connections, unanswered, opportunities] = await Promise.all([
+      alexOsDb().from("atos_business_connections").select("id", { count: "exact", head: true }).eq("enabled", true),
+      alexOsDb().from("atos_messages").select("id", { count: "exact", head: true }).eq("needs_reply", true).is("replied_at", null),
+      alexOsDb().from("atos_opportunities").select("id", { count: "exact", head: true }).eq("status", "new"),
+    ]);
+    await ctx.reply([
+      "Alex Telegram OS",
+      `Automation: ${automationEnabled() ? "ON" : "OFF"}`,
+      `Connected account: ${(connections.count ?? 0) > 0 ? "YES" : "NO"}`,
+      `Needs reply: ${unanswered.count ?? 0}`,
+      `Opportunities: ${opportunities.count ?? 0}`,
+      "Paid AI API: OFF",
+    ].join("\n"));
+  });
+
+  bot.command("today", async (ctx) => {
+    if (!isAdmin(ctx.from)) return;
+    const [unanswered, opportunities] = await Promise.all([
+      alexOsDb().from("atos_messages").select("id", { count: "exact", head: true }).eq("needs_reply", true).is("replied_at", null),
+      alexOsDb().from("atos_opportunities").select("kind,score").eq("status", "new").order("score", { ascending: false }).limit(5),
+    ]);
+    await ctx.reply([
+      "📋 Сегодня",
+      `Требуют ответа: ${unanswered.count ?? 0}`,
+      `Возможности: ${opportunities.data?.length ?? 0}`,
+      ...(opportunities.data ?? []).map((item) => `• ${item.kind} · ${item.score}`),
+    ].join("\n"));
   });
 
   bot.on(["message:text", "channel_post:text"], async (ctx) => {
@@ -71,10 +135,36 @@ export function alexOsBot() {
       metadata: { title: "title" in message.chat ? message.chat.title : undefined },
     }, { onConflict: "scope,external_id" }).select("id").single();
     if (error || !data) return;
-    const match = scoreOpportunity(message.text);
+    const match = triageMessage(message.text);
     if (match.score > 0) {
-      await alexOsDb().from("atos_opportunities").upsert({ message_id: data.id, ...match }, { onConflict: "message_id" });
+      await alexOsDb().from("atos_opportunities").upsert({
+        message_id: data.id,
+        kind: match.kind,
+        score: match.score,
+        matched_keywords: match.matchedKeywords,
+      }, { onConflict: "message_id" });
     }
+  });
+
+  bot.callbackQuery(/^triage:([0-9a-f-]{36}):(done|remind)$/, async (ctx) => {
+    if (!isAdmin(ctx.from)) {
+      await ctx.answerCallbackQuery({ text: "Not authorized", show_alert: true });
+      return;
+    }
+    const [, messageId, action] = ctx.match;
+    if (action === "done") {
+      await alexOsDb().from("atos_messages").update({ needs_reply: false, replied_at: new Date().toISOString() }).eq("id", messageId);
+      await alexOsDb().from("atos_opportunities").update({ status: "actioned", updated_at: new Date().toISOString() }).eq("message_id", messageId);
+      await ctx.answerCallbackQuery({ text: "Закрыто" });
+      await ctx.editMessageReplyMarkup({ reply_markup: new InlineKeyboard().text("✓ Закрыто", "noop") }).catch(() => undefined);
+      return;
+    }
+    await alexOsDb().from("atos_reminders").insert({
+      chat_id: ctx.from.id,
+      text: "Проверить сообщение, отложенное из Alex Telegram OS.",
+      due_at: new Date(Date.now() + 24 * 60 * 60_000).toISOString(),
+    });
+    await ctx.answerCallbackQuery({ text: "Напомню через 24 часа" });
   });
 
   bot.callbackQuery(/^lead:([0-9a-f-]{36}):(new|contacted|qualified|won|lost|spam)$/, async (ctx) => {
@@ -120,23 +210,35 @@ export async function sendLead(lead: AlexOsLead) {
   });
 }
 
-function scoreOpportunity(text: string) {
-  const groups = {
-    job: ["hiring", "vacancy", "job", "role", "вакансия", "ищем сотрудника"],
-    lead: ["consultant", "advisor", "startup visa", "relocation", "консультац", "релокац"],
-    partnership: ["partner", "collaboration", "partnership", "партнер", "сотруднич"],
-    speaking: ["speaker", "panel", "conference", "спикер", "конференц"],
-  } as const;
-  const normalized = text.toLocaleLowerCase();
-  for (const [kind, keywords] of Object.entries(groups)) {
-    const matched = keywords.filter((keyword) => normalized.includes(keyword));
-    if (matched.length) return { kind, score: Math.min(100, 25 + matched.length * 20), matched_keywords: matched };
-  }
-  return { kind: "other", score: 0, matched_keywords: [] as string[] };
-}
-
 function escapeHtml(value: string) {
   return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+}
+
+function senderName(user: { first_name: string; last_name?: string; username?: string } | undefined) {
+  if (!user) return "Unknown sender";
+  return [user.first_name, user.last_name].filter(Boolean).join(" ") || (user.username ? `@${user.username}` : "Telegram user");
+}
+
+async function sendTriageAlert(
+  ownerChatId: number,
+  storedMessageId: string,
+  from: string,
+  body: string,
+  triage: ReturnType<typeof triageMessage>,
+) {
+  const icon = triage.priority === "high" ? "🔴" : "🟡";
+  const text = [
+    `${icon} <b>Требует внимания</b>`,
+    `<b>От:</b> ${escapeHtml(from)}`,
+    `<b>Тип:</b> ${escapeHtml(triage.kind)} · ${triage.score}`,
+    `<b>Сообщение:</b> ${escapeHtml(body.slice(0, 900))}`,
+    `<b>Следующий шаг:</b> ${escapeHtml(triage.nextStep)}`,
+    triage.suggestedReply ? `<b>Черновик:</b> ${escapeHtml(triage.suggestedReply)}` : "",
+  ].filter(Boolean).join("\n\n");
+  const keyboard = new InlineKeyboard()
+    .text("✅ Сделано", `triage:${storedMessageId}:done`)
+    .text("⏰ Через 24ч", `triage:${storedMessageId}:remind`);
+  await alexOsBot().api.sendMessage(ownerChatId, text, { parse_mode: "HTML", reply_markup: keyboard, link_preview_options: { is_disabled: true } });
 }
 
 function isAdmin(user: { id: number; username?: string } | undefined) {
