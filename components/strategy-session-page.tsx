@@ -79,7 +79,7 @@ export function StrategySessionPage({ locale = "en" }: { locale?: Locale }) {
           <div className="mt-6">
             <ArrowLink href={profileLinks.consultation} label={t("Book & pay for the session")} />
           </div>
-          <p className="mt-4 text-xs leading-5 text-graphite/55">
+          <p className="mt-4 text-xs leading-5 text-graphite/75">
             {t("The session offers strategic perspective, not legal, tax or regulated investment advice.")}</p>
         </aside>
       </section>
@@ -126,7 +126,7 @@ export function StrategySessionPage({ locale = "en" }: { locale?: Locale }) {
       <section className="bg-blue-50 px-5 py-14 text-graphite sm:px-8">
         <div className="mx-auto flex max-w-4xl flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
           <div>
-            <p className="text-sm font-medium text-graphite/55">{t("60 minutes · €100 · paid before the call")}</p>
+            <p className="text-sm font-medium text-graphite/75">{t("60 minutes · €100 · paid before the call")}</p>
             <h2 className="mt-2 text-3xl font-medium tracking-[-0.02em]">{t("Bring the decision that matters now.")}</h2>
           </div>
           <ArrowLink href={profileLinks.consultation} label={t("Book & pay")} variant="light" />

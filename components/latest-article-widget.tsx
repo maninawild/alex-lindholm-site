@@ -1,41 +1,12 @@
-"use client";
-import {linkBrandMentions} from "@/lib/brand-links";
-
-import { usePathname } from "next/navigation";
-import { translator, localizedHref } from "@/lib/i18n";
-import { useEffect, useState } from "react";
-import { createPortal } from "react-dom";
 import Image from "next/image";
+import { getArticleSummaries } from "@/lib/articles";
+import { linkBrandMentions } from "@/lib/brand-links";
+import { translator, localizedHref, type Locale } from "@/lib/i18n";
 
-type LatestArticle = {
-  language?: string;
-  title: string;
-  href: string;
-  date?: string;
-  excerpt: string;
-  coverImage: string;
-  coverImageAlt: string;
-  source: string;
-};
-
-export function LatestArticleWidget() {
-  const pathname=usePathname();
-  const locale=pathname === "/ru" || pathname.startsWith("/ru/") ? "ru" : "en";
-  const t=translator(locale);
-  const [article, setArticle] = useState<LatestArticle | null>(null);
-  const [target, setTarget] = useState<Element | null>(null);
-
-  useEffect(() => {
-    setTarget(document.querySelector("#strategic-session")?.parentElement ?? null);
-    const controller = new AbortController();
-    fetch(`/api/articles/latest?lang=${locale}`, {signal:controller.signal})
-      .then((response) => (response.ok ? response.json() : null))
-      .then((data) => setArticle(data?.article ?? null))
-      .catch(error => {if(error.name!=="AbortError")setArticle(null);});
-    return () => controller.abort();
-  }, [locale]);
-
-  if (!target || !article) return null;
+export function LatestArticleWidget({ locale }: { locale: Locale }) {
+  const t = translator(locale);
+  const article = getArticleSummaries().find((item) => item.language === locale);
+  if (!article) return null;
 
   const published = article.date
     ? new Intl.DateTimeFormat(locale === "ru" ? "ru-RU" : "en-GB", {
@@ -45,8 +16,8 @@ export function LatestArticleWidget() {
       }).format(new Date(article.date))
     : null;
 
-  return createPortal(
-    linkBrandMentions(<section className="bg-bone py-10 text-ink sm:py-14" aria-labelledby="latest-writing-heading">
+  return linkBrandMentions(
+    <section className="bg-bone py-10 text-ink sm:py-14" aria-labelledby="latest-writing-heading">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid overflow-hidden rounded-sm border border-ink/10 bg-paper shadow-quiet lg:grid-cols-[0.82fr_1.18fr]">
           <div className="relative min-h-[260px] overflow-hidden bg-bone lg:min-h-full">
@@ -56,7 +27,6 @@ export function LatestArticleWidget() {
               fill
               sizes="(min-width: 1024px) 42vw, 100vw"
               className="absolute inset-0 h-full w-full object-cover"
-              priority
             />
           </div>
           <div className="p-6 sm:p-8">
@@ -66,7 +36,7 @@ export function LatestArticleWidget() {
             <h2 lang={article.language} id="latest-writing-heading" className="mt-4 max-w-3xl text-3xl font-medium leading-tight tracking-[-0.025em] text-balance sm:text-4xl">
               {article.title}
             </h2>
-            <p className="mt-3 text-sm text-graphite/58">
+            <p className="mt-3 text-sm text-graphite/75">
               {[published, article.source].filter(Boolean).join(" · ")}
             </p>
             <p className="mt-5 max-w-3xl text-base leading-7 text-graphite/74">
@@ -91,7 +61,6 @@ export function LatestArticleWidget() {
           </div>
         </div>
       </div>
-    </section>),
-    target,
+    </section>,
   );
 }

@@ -38,7 +38,7 @@ export function MediaPageContent({locale="en"}:{locale?:Locale}) {
       <section className="mx-auto max-w-7xl px-5 pb-10 sm:px-8 sm:pb-12">
         <div className="flex flex-col gap-6 rounded-sm border border-ink/10 bg-blue-50 px-6 py-7 text-graphite sm:px-8 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-graphite/52">{locale === "ru" ? "Курс на русском" : "Russian-language course"}</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-graphite/75">{locale === "ru" ? "Курс на русском" : "Russian-language course"}</p>
             <h2 className="mt-3 text-2xl font-medium tracking-[-0.025em] sm:text-3xl">{locale === "ru" ? "Безопасные инвестиции для начинающих" : "Safer Investing for Beginners"}</h2>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-graphite/68">{locale === "ru" ? "Три базовых урока о рынках, инструментах и рисках. Первый урок доступен бесплатно." : "Three introductory lessons on markets, instruments and risks. The first lesson is free."}</p>
           </div>
@@ -56,7 +56,7 @@ export function MediaPageContent({locale="en"}:{locale?:Locale}) {
             <YouTubeVideoCard key={video.youtubeId} video={video} locale={locale} />
           ))}
         </div>
-        <p className="mt-8 text-sm leading-6 text-graphite/65">
+        <p className="mt-8 text-sm leading-6 text-graphite/75">
           {t("Explore Alex’s")}<a href={href("/startup-mentor")} className="font-medium text-ink underline decoration-ink/20 underline-offset-4 hover:decoration-ink">{t("startup mentoring")}</a> {t(" and ")}<a href={href("/lectures-and-speaking")} className="font-medium text-ink underline decoration-ink/20 underline-offset-4 hover:decoration-ink">{t("speaking work")}</a>.
         </p>
       </section>

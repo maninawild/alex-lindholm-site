@@ -1,3 +1,4 @@
+import { sitePreview } from "@/lib/i18n/metadata";
 import {courseSchema, freeVideoSchema} from "@/lib/safe-investing-content";
 import { localeAlternates } from "@/lib/i18n";
 import type { Metadata } from "next";
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
   description,
   alternates: localeAlternates("/ru/courses/safe-investing"),
   openGraph: {
+    images: [sitePreview("ru")],
     title,
     description,
     url: "/ru/courses/safe-investing",

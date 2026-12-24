@@ -105,7 +105,17 @@ const articlesRoot = path.join(process.cwd(), "articles");
 const fallbackCategory = "Innovation";
 export const defaultArticleCoverImage = "/media/articles/editorial/default.svg";
 
+// Published Markdown is immutable within a deployment. Each build worker can
+// reuse the parsed files, while dev and editorial tools still see file edits.
+let publishedArticles: Article[] | undefined;
+
 export function getAllArticles(): Article[] {
+  if (process.env.NODE_ENV !== "production") return readPublishedArticles();
+  publishedArticles ??= readPublishedArticles();
+  return publishedArticles.slice();
+}
+
+function readPublishedArticles(): Article[] {
   return (["en", "ru"] as ArticleLanguage[])
     .flatMap((language) => readLanguageArticles(language))
     .filter((article) => article.status === "published")

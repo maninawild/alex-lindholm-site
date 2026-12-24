@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     canonical: `${siteUrl}/ru/trips`,
     languages: { en: `${siteUrl}/trips`, ru: `${siteUrl}/ru/trips` },
   },
-  openGraph: { title: "Поездки с еврейским акцентом", description, url: "/ru/trips", type: "website" },
+  openGraph: { images: [{ url: "/media/alex/alex-travel-01.jpg", alt: "Поездки с Алексом Линдхольмом" }], title: "Поездки с еврейским акцентом", description, url: "/ru/trips", type: "website" },
 };
 
 export default function RussianTrips() {

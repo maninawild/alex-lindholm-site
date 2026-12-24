@@ -1,3 +1,4 @@
+import { sitePreview } from "@/lib/i18n/metadata";
 import { notFound, permanentRedirect } from "next/navigation";
 import { ArticlesContent } from "@/components/articles-content";
 import { archiveHref } from "@/lib/article-archive-types";
@@ -17,12 +18,25 @@ export function articleArchivePage(locale: Locale) {
   }
 
   return {
+    generateStaticParams() {
+      return Array.from({ length: getArchivePageCount(locale) - 1 }, (_, index) => ({
+        page: String(index + 2),
+      }));
+    },
     async generateMetadata(props: PageProps) {
       const page = await getPage(props);
       const path = archiveHref(locale, page);
       const paired = page <= getArchivePageCount("en") && page <= getArchivePageCount("ru");
+      const title = locale === "ru" ? `Статьи — страница ${page}` : `Articles — page ${page}`;
+      const description = locale === "ru"
+        ? `Страница ${page} архива Алекса Линдхольма. Статьи о стартапах, технологиях, культуре и обществе.`
+        : `Page ${page} of Alex Lindholm’s archive of articles on startups, technology, culture and society.`;
+      const images = [sitePreview(locale)];
       return {
-        title: locale === "ru" ? `Статьи — страница ${page}` : `Articles — page ${page}`,
+        title,
+        description,
+        openGraph: { title, description, images, url: path, locale: locale === "ru" ? "ru_RU" : "en_US" },
+        twitter: { title, description, images },
         alternates: {
           canonical: path,
           ...(paired ? { languages: { en: archiveHref("en", page), ru: archiveHref("ru", page) } } : {}),

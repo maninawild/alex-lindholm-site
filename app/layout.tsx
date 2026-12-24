@@ -1,3 +1,4 @@
+import { sitePreview } from "@/lib/i18n/metadata";
 import { ConversionEvents } from "@/components/conversion-events";
 import type { Metadata } from "next";
 import { Inter, Newsreader } from "next/font/google";
@@ -52,14 +53,7 @@ export const metadata: Metadata = {
       "Product and venture leadership across startup incubation, product discovery, venture building, portfolio analysis and business development.",
     url: siteUrl,
     siteName: "Alex Lindholm",
-    images: [
-      {
-        url: "/placeholders/og-alex-lindholm.svg",
-        width: 1200,
-        height: 630,
-        alt: "Alex Lindholm personal platform",
-      },
-    ],
+    images: [sitePreview("en")],
     locale: "en_US",
     type: "website",
   },

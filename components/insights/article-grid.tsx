@@ -44,7 +44,7 @@ export function InsightArticleGrid({
           </Link>
           <div className="flex flex-1 flex-col justify-between p-6">
             <div>
-              <div className="flex flex-wrap gap-2 text-xs uppercase tracking-[0.14em] text-graphite/52">
+              <div className="flex flex-wrap gap-2 text-xs uppercase tracking-[0.14em] text-graphite/75">
                 <span>{articleLanguages[article.language]}</span>
                 <span>/</span>
                 <span>
