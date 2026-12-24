@@ -53,6 +53,12 @@ test('linking preserves navigation, citations, code, buttons and forms without n
   assert.ok(html.includes('<form action="/submit">Stripe</form>'));
   assert.equal(renderToStaticMarkup(linkBrandMentions(linkBrandMentions(node))), html);
 });
+test('links inside emphasized JEvents passages retain their original destination', () => {
+  const content = '**См. [проект](https://vk.com/gesharim).**\n\n*См. [заметку](https://example.org/note).*';
+  const html = renderToStaticMarkup(h(MarkdownContent, { content }));
+  assert.match(html, /<strong>См\. <a href="https:\/\/vk\.com\/gesharim"/);
+  assert.match(html, /<em>См\. <a href="https:\/\/example\.org\/note"/);
+});
 test('all published EN/RU articles render registered prose mentions as links', () => {
   const { getAllArticles } = loadSource('lib/articles.ts');
   const articles = getAllArticles();

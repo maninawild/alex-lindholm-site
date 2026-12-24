@@ -167,9 +167,9 @@ function renderInline(text: string) {
     const token = match[0];
 
     if (token.startsWith("**")) {
-      parts.push(<strong key={`${token}-${match.index}`}>{token.slice(2, -2)}</strong>);
+      parts.push(<strong key={`${token}-${match.index}`}>{renderInline(token.slice(2, -2))}</strong>);
     } else if (token.startsWith("*")) {
-      parts.push(<em key={`${token}-${match.index}`}>{token.slice(1, -1)}</em>);
+      parts.push(<em key={`${token}-${match.index}`}>{renderInline(token.slice(1, -1))}</em>);
     } else if (token.startsWith("`")) {
       parts.push(<code key={`${token}-${match.index}`}>{token.slice(1, -1)}</code>);
     } else if (token.startsWith("http")) {

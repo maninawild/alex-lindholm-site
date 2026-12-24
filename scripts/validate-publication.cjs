@@ -23,6 +23,27 @@ function loadSource(file, cache = new Map()) {
   return module.exports;
 }
 function digest(raw) { return crypto.createHash('sha256').update(raw).digest('hex'); }
+
+const jeventsOriginals = new Map([
+  ['jevents-5910', '2016/intervyu-s-iroj-dobkinoj'],
+  ['jevents-6090', '2016/intervyu-s-ilej-bazarskim'],
+  ['jevents-7214', '2016/intervyu-s-arkadiem-masenzhnikom'],
+  ['jevents-11826', '2017/intervyu-s-lyonej-landa'],
+  ['jevents-14007', '2017/shvetsiya-s-evrejskim-aktsentom-chast-pervaya'],
+  ['jevents-16696', '2018/shvetsiya-s-evrejskim-aktsentom-chast-vtoraya-skandinavskij-kompromiss-stokgolma'],
+  ['jevents-22234', '2019/shvetsiya-s-evrejskim-aktsentom-chast-tretya-natsionalnyj-harakter-shvedov'],
+]);
+
+function isJEventsOriginal(article) {
+  const sourcePath = jeventsOriginals.get(article.id);
+  return Boolean(sourcePath &&
+    sourcePath.split('/')[1] === article.slug &&
+    article.language === 'ru' &&
+    article.contentSource === 'original_ru' &&
+    article.robots === 'noindex' &&
+    article.sourceUrl === `https://jevents.ru/${sourcePath}/`);
+}
+
 function publicationErrors(articles, translations) {
   const errors = [];
   const seen = new Set();
@@ -30,6 +51,12 @@ function publicationErrors(articles, translations) {
     if (seen.has(article.slug)) errors.push(`Duplicate article slug: ${article.slug}`);
     seen.add(article.slug);
     const counterparts = translations(article);
+    if (counterparts.length === 0 && isJEventsOriginal(article)) {
+      if (!article.content?.trim() || !article.title?.trim() || !article.metaDescription?.trim() || !article.imageAlt?.trim()) {
+        errors.push(`${article.slug}: incomplete archival original or metadata`);
+      }
+      continue;
+    }
     const languages = new Set([article.language, ...counterparts.map(item => item.language)]);
     if (languages.size !== 2 || counterparts.length !== 1) {
       errors.push(`${article.slug}: publish exactly one complete EN/RU pair`);
@@ -95,7 +122,7 @@ function main() {
   if (errors.length) { console.error(errors.join('\n')); process.exitCode = 1; return; }
   const unpaired = articles.filter(article => translations(article).length === 0);
   console.log(`Publication gate passed: ${articles.length} articles; ${publicLocaleRoutes.length} EN/RU page pairs.`);
-  console.log(`Unpaired published articles: ${unpaired.length}. No archive exemptions are allowed.`);
+  console.log(`Original-language JEvents reprints: ${unpaired.length}.`);
 }
-module.exports = { publicationErrors, loadSource, digest };
+module.exports = { publicationErrors, isJEventsOriginal, loadSource, digest };
 if (require.main === module) main();

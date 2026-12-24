@@ -3,7 +3,7 @@ import path from "node:path";
 
 const root = process.cwd();
 const articleDirs = ["articles/en", "articles/ru"];
-const localMediaPattern = /\/media\/articles\/[^"')\s]+?\.(?:webp|png|jpe?g|svg)/gi;
+const localMediaPattern = /\/media\/articles\/[^"')\s]+\.(?:webp|png|jpe?g|svg)(?=["')\s]|$)/gi;
 
 function isValidRaster(filePath, buffer) {
   const ext = path.extname(filePath).toLowerCase();
