@@ -15,7 +15,6 @@ import {
 export default function sitemap(): MetadataRoute.Sitemap {
   const indexable = getIndexableArticles();
   const routes = Array.from(new Set([
-    "",
     ...publicLocaleRoutes,
     "/links",
     "/strategy-session",
@@ -42,12 +41,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...Object.values(seoPages).map((page) => page.path),
   ]));
 
-  const allRoutes = Array.from(new Set([...routes,...routes.map(route => localizedHref(route || "/", "ru"))]));
+  const allRoutes = Array.from(new Set([...routes, ...routes.map(route => localizedHref(route, "ru"))]));
   const publicPages: MetadataRoute.Sitemap = allRoutes.map((route) => ({
     url: `${baseUrl}${route}`,
     ...(localizedHref(route.replace(/^\/ru(?=\/|$)/,"") || "/","ru") !== (route.replace(/^\/ru(?=\/|$)/,"") || "/") ? {alternates:{languages:{en:`${baseUrl}${route.replace(/^\/ru(?=\/|$)/,"") || "/"}`,ru:`${baseUrl}${localizedHref(route.replace(/^\/ru(?=\/|$)/,"") || "/","ru")}`}}} : {}),
-    changeFrequency: route === "" ? "weekly" : "monthly",
-    priority: route === "" ? 1 : 0.75,
+    changeFrequency: route === "/" ? "weekly" : "monthly",
+    priority: route === "/" ? 1 : 0.75,
   }));
 
   const articles: MetadataRoute.Sitemap = indexable.map((article) => {

@@ -143,7 +143,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   ).values()];
 
   return linkBrandMentions((
-    <main className="bg-bone pt-20 text-ink sm:pt-24">
+    <main lang={article.language} className="bg-bone pt-20 text-ink sm:pt-24">
       <script
         dangerouslySetInnerHTML={{
           __html: `document.documentElement.lang=${JSON.stringify(article.language)};`,
