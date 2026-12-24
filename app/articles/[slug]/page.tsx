@@ -113,6 +113,9 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   if (!article) notFound();
 
   const allArticles = getAllArticles().filter(item => item.language === article.language);
+  const swedenSeries = article.source === "JEvents Петербург" && article.slug.startsWith("shvetsiya-s-evrejskim-aktsentom-")
+    ? allArticles.filter(item => item.source === article.source && item.slug.startsWith("shvetsiya-s-evrejskim-aktsentom-")).reverse()
+    : [];
   const articleIndex = allArticles.findIndex((item) => item.slug === article.slug);
   const previousArticle = articleIndex >= 0 ? allArticles[articleIndex + 1] : undefined;
   const nextArticle = articleIndex > 0 ? allArticles[articleIndex - 1] : undefined;
@@ -183,7 +186,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             {article.title}
           </h1>
           <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm leading-6 text-graphite/70">
-            <Link className="font-medium text-ink hover:text-electric" href={localizedHref(insightAuthorHref(), article.language)}>Alex Lindholm</Link>
+            <Link className="font-medium text-ink hover:text-electric" href={localizedHref(insightAuthorHref(), article.language)}>{article.source === "JEvents Петербург" ? "Алекс Линдхольм" : "Alex Lindholm"}</Link>
             <span aria-hidden="true">·</span>
             <time dateTime={article.originalDate || article.date}>{formatArticleDate(article.originalDate || article.date, article.language)}</time>
             <span aria-hidden="true">·</span>
@@ -213,6 +216,15 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
           <footer className="mt-10 space-y-6 border-t border-ink/10 pt-6">
             <ContentSourceNotice article={article} translationNote={translationNote} />
+            {swedenSeries.length > 1 ? (
+              <nav aria-label="Швеция с еврейским акцентом" className="flex flex-wrap gap-4 text-sm">
+                {swedenSeries.map((part, index) => (
+                  part.slug === article.slug
+                    ? <span key={part.slug} aria-current="page">Часть {index + 1}</span>
+                    : <Link key={part.slug} href={part.href} className="text-electric underline underline-offset-4">Часть {index + 1}</Link>
+                ))}
+              </nav>
+            ) : null}
             <div className="text-sm leading-7 text-graphite/70">
               <p>
                 <span className="font-medium text-ink">{ru ? "По теме: " : "Explore: "}</span>
@@ -435,7 +447,7 @@ function ContentSourceNotice({ article, translationNote }: { article: ArticleSum
     <section className="article-source text-sm leading-6 text-graphite/70" aria-label={ru ? "Источник и перевод" : "Source and translation"}>
       {translationNote ? <MarkdownContent content={translationNote.replace(/^>\s?/gm, "")} /> : null}
       <p className={translationNote ? "mt-3" : ""}>
-        <span className="font-medium text-ink">{ru ? "Источник: " : "Source: "}</span>
+        <span className="font-medium text-ink">{article.source === "JEvents Петербург" ? "Впервые опубликовано на " : ru ? "Источник: " : "Source: "}</span>
         {article.sourceUrl ? (
           <a href={article.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-electric underline decoration-electric/25 underline-offset-4">{article.source}</a>
         ) : article.source}

@@ -10,6 +10,7 @@ import rabbiLecturePhoto from "@/public/media/speaking/ai-rabbi-lecture.jpg";
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import { ArrowLink } from "@/components/arrow-link";
+import { HistoricalSpeaking } from "@/components/historical-speaking";
 import { SectionHeader } from "@/components/section-header";
 import { SiteHeader } from "@/components/site-header";
 import { TestimonialsSection } from "@/components/testimonials-section";
@@ -716,6 +717,7 @@ function SpeakingPhoto({ src, alt, sizes, priority = false, caption }: {
       <SwipeIsDeadHighlight />
       <TopicClusters />
       <FeaturedSessions />
+      <HistoricalSpeaking locale={locale} />
       <TestimonialsSection locale={locale} />
       <InviteCta />
       <WhatsAppCta />
