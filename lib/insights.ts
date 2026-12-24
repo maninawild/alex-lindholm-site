@@ -77,7 +77,16 @@ export function getArticlesForCategory(slug: string) {
   return getArticleSummaries().filter((article) => article.category === category.name);
 }
 
+// Topic counts depend only on the published archive, not on the reader.
+let publishedTopics: InsightTopic[] | undefined;
+
 export function getInsightTopics(): InsightTopic[] {
+  if (process.env.NODE_ENV !== "production") return countTopicArticles();
+  publishedTopics ??= countTopicArticles();
+  return publishedTopics.slice();
+}
+
+function countTopicArticles(): InsightTopic[] {
   const articles = getArticleSummaries();
 
   return insightClusters.map((cluster) => ({
