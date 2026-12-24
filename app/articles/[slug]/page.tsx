@@ -171,7 +171,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
       <article lang={article.language} className="article-reading">
         <header className="mx-auto max-w-[52rem] px-5 pb-6 pt-5 sm:px-8 sm:pt-8">
-          <nav aria-label={ru ? "Навигация статьи" : "Article navigation"} className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-graphite/65">
+          <nav aria-label={ru ? "Навигация статьи" : "Article navigation"} className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-graphite/75">
             <Link className="inline-flex min-h-11 items-center transition hover:text-electric" href={localizedHref("/articles", article.language)}>
               {ru ? "← Все статьи" : "← Articles"}
             </Link>
@@ -189,7 +189,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             <span aria-hidden="true">·</span>
             <span>{article.readingTime} {ru ? "мин чтения" : "min read"}</span>
           </div>
-          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-graphite/65">
+          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-graphite/75">
             <span>{ru ? "Русский" : "English"}{isTranslation ? (ru ? " · перевод с английского" : " · translated from Russian") : (ru ? " · оригинал" : " · original")}</span>
             <LanguageSwitcher currentArticle={article} translations={translations} />
           </div>
@@ -257,7 +257,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
               {related.map((item) => (
                 <a key={item.slug} href={item.href} className="rounded-md border border-ink/10 p-5 transition hover:border-electric/45 hover:shadow-quiet">
-                  <p className="text-xs uppercase tracking-[0.14em] text-graphite/50">{t(item.category)}</p>
+                  <p className="text-xs uppercase tracking-[0.14em] text-graphite/75">{t(item.category)}</p>
                   <h2 className="mt-3 font-serif text-2xl leading-tight">{item.title}</h2>
                   <p className="mt-4 text-sm leading-6 text-graphite/70">{item.metaDescription}</p>
                 </a>
@@ -280,7 +280,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                   href={item.href}
                   key={item.slug}
                 >
-                  <p className="text-xs uppercase tracking-[0.14em] text-graphite/50">
+                  <p className="text-xs uppercase tracking-[0.14em] text-graphite/75">
                     {item.category}
                   </p>
                   <h2 className="mt-3 font-serif text-2xl leading-tight">{item.title}</h2>
@@ -404,7 +404,7 @@ function RelatedImageSection({ images, locale }: { images: ArticleImage[]; local
               className="max-h-[620px] w-full rounded-[3px] object-contain"
             />
             {image.alt ? (
-              <figcaption className="mt-3 text-xs leading-5 text-graphite/56">
+              <figcaption className="mt-3 text-xs leading-5 text-graphite/75">
                 {image.alt}
               </figcaption>
             ) : null}
@@ -469,7 +469,7 @@ function ArticleNavigation({
       <div className="mx-auto grid max-w-6xl gap-4 px-5 sm:px-8 md:grid-cols-2">
         {previousArticle ? (
           <a href={previousArticle.href} className="rounded-md border border-ink/10 bg-white p-5 transition hover:border-electric/45 hover:shadow-quiet">
-            <p className="text-xs uppercase tracking-[0.16em] text-graphite/50">{locale === "ru" ? "Предыдущая статья" : "Previous article"}</p>
+            <p className="text-xs uppercase tracking-[0.16em] text-graphite/75">{locale === "ru" ? "Предыдущая статья" : "Previous article"}</p>
             <h2 className="mt-3 font-serif text-2xl leading-tight">{previousArticle.title}</h2>
             <p className="mt-3 text-sm leading-6 text-graphite/70">{formatArticleDate(previousArticle.originalDate || previousArticle.date, previousArticle.language)}</p>
           </a>
@@ -479,7 +479,7 @@ function ArticleNavigation({
 
         {nextArticle ? (
           <a href={nextArticle.href} className="rounded-md border border-ink/10 bg-white p-5 text-left transition hover:border-electric/45 hover:shadow-quiet md:text-right">
-            <p className="text-xs uppercase tracking-[0.16em] text-graphite/50">{locale === "ru" ? "Следующая статья" : "Next article"}</p>
+            <p className="text-xs uppercase tracking-[0.16em] text-graphite/75">{locale === "ru" ? "Следующая статья" : "Next article"}</p>
             <h2 className="mt-3 font-serif text-2xl leading-tight">{nextArticle.title}</h2>
             <p className="mt-3 text-sm leading-6 text-graphite/70">{formatArticleDate(nextArticle.originalDate || nextArticle.date, nextArticle.language)}</p>
           </a>
@@ -528,7 +528,7 @@ function AuthorBlock({ locale }: { locale: Locale }) {
   const t = translator(locale);
   return linkBrandMentions((
     <section className="rounded-md border border-ink/10 bg-white p-5">
-      <p className="text-xs uppercase tracking-[0.16em] text-graphite/52">{locale === "ru" ? "Автор" : "Author"}</p>
+      <p className="text-xs uppercase tracking-[0.16em] text-graphite/75">{locale === "ru" ? "Автор" : "Author"}</p>
       <h2 className="mt-3 text-xl font-semibold">
         <Link className="transition hover:text-electric" href={localizedHref(insightAuthorHref(), locale)}>
           Alex Lindholm
@@ -548,7 +548,7 @@ function AuthorBlock({ locale }: { locale: Locale }) {
 function CtaBlock({ locale }: { locale: Locale }) {
   return linkBrandMentions((
     <section className="rounded-md border border-blue-100 bg-blue-50 p-5 text-ink">
-      <p className="text-xs uppercase tracking-[0.16em] text-graphite/52">{locale === "ru" ? "Продолжим разговор" : "Continue the conversation"}</p>
+      <p className="text-xs uppercase tracking-[0.16em] text-graphite/75">{locale === "ru" ? "Продолжим разговор" : "Continue the conversation"}</p>
       <div className="mt-4 grid gap-2">
         <a className="rounded-md bg-white px-4 py-3 text-center text-sm font-medium text-graphite transition hover:bg-white/90" href={localizedHref(consultationUrl, locale)}>
           {locale === "ru" ? "Платная стратегическая сессия" : "Book a paid Strategy Session"}

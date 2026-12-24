@@ -54,7 +54,7 @@ function TestimonialCard({
 
         <blockquote lang={locale} className="text-[1.08rem] leading-8 text-graphite/86 sm:text-lg sm:leading-8">
           {t(testimonial.quote)}
-          {locale === "ru" ? <span className="mt-2 block text-xs text-graphite/55">Перевод опубликованного отзыва</span> : null}
+          {locale === "ru" ? <span className="mt-2 block text-xs text-graphite/75">Перевод опубликованного отзыва</span> : null}
         </blockquote>
       </div>
 
@@ -67,7 +67,7 @@ function TestimonialCard({
         </span>
         <div className="min-w-0">
           <p className="text-sm font-semibold text-ink">{testimonial.name}</p>
-          <p className="mt-1 text-sm leading-6 text-graphite/62">
+          <p className="mt-1 text-sm leading-6 text-graphite/75">
             {t(testimonial.role)}
             {testimonial.age ? `, ${testimonial.age}` : ""}
           </p>
@@ -197,7 +197,7 @@ export function TestimonialsSection({ locale = "en" }: { locale?: "en" | "ru" })
 
           <div className="flex items-center gap-3">
             <span
-              className="min-w-12 text-center text-xs tabular-nums text-graphite/55"
+              className="min-w-12 text-center text-xs tabular-nums text-graphite/75"
               aria-live="polite"
             >
               {String(activeIndex + 1).padStart(2, "0")} /{" "}

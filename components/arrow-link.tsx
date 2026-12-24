@@ -23,7 +23,7 @@ export function ArrowLink({
       href={href}
       target={isExternal ? "_blank" : undefined}
       rel={isExternal ? "noopener noreferrer" : undefined}
-      className={`inline-flex min-h-12 items-center justify-center gap-3 rounded-md border px-6 text-sm font-medium transition duration-300 ${styles[variant]}`}
+      className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-md border px-4 py-2 text-center text-sm sm:gap-3 sm:px-6 font-medium transition duration-300 ${styles[variant]}`}
     >
       <span>{label}</span>
       <span aria-hidden="true">→</span>

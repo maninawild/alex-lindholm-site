@@ -1,6 +1,7 @@
 import { linkBrandMentions } from "@/lib/brand-links";
 import { siteStoreCredentials } from "@/lib/site-store";
 import { translator, localizedHref, type Locale } from "@/lib/i18n";
+import { LatestArticleWidget } from "@/components/latest-article-widget";
 import { ContactNoteForm } from "@/components/contact-note-form";
 import { CompanyMentions } from "@/components/company-mentions";
 import { officialCompanyUrl } from "@/data/company-links";
@@ -77,24 +78,25 @@ function Hero() {
         alt={t("Alex Lindholm in an innovation workshop setting")}
         fill
         priority
+        fetchPriority="high"
         loading="eager"
         sizes="100vw"
         className="object-cover object-[64%_50%]"
       />
       <div className="absolute inset-0 bg-ink/18 backdrop-blur-[0.5px]" />
-      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(16,19,26,0.90)_0%,rgba(16,19,26,0.70)_34%,rgba(16,19,26,0.30)_58%,rgba(16,19,26,0.64)_100%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(16,19,26,0.90)_0%,rgba(16,19,26,0.70)_34%,rgba(16,19,26,0.48)_58%,rgba(16,19,26,0.64)_100%)]" />
       <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(16,19,26,0.74)_0%,rgba(16,19,26,0.05)_42%,rgba(16,19,26,0.34)_100%)]" />
 
       <SiteHeader contentLanguage={locale} languageSwitch={{href: locale === "ru" ? "/" : "/ru", label: locale === "ru" ? "EN" : "RU", ariaLabel: locale === "ru" ? "Read in English" : "Читать по-русски"}} />
 
       <div
         id="top"
-        className={`relative z-10 mx-auto grid min-h-[calc(100vh-5.5rem)] max-w-7xl items-center gap-10 px-5 pb-14 pt-24 sm:px-8 lg:grid-cols-[minmax(0,0.78fr)_minmax(380px,460px)] lg:gap-8 lg:pb-20 ${locale === "ru" ? "lg:pt-28" : "lg:pt-10"}`}
+        className="relative z-10 mx-auto grid min-h-[calc(100vh-5.5rem)] max-w-7xl items-center gap-10 px-5 pb-14 pt-24 sm:px-8 lg:grid-cols-[minmax(0,1fr)_clamp(380px,36vw,460px)] lg:gap-8 lg:pb-20 lg:pt-28"
       >
         <div className="w-full min-w-0 max-w-[21rem] sm:max-w-3xl lg:pr-8">
           <p className="mb-4 max-w-[20rem] text-[0.64rem] font-medium uppercase tracking-[0.08em] text-bone/68 sm:text-[0.72rem] sm:tracking-[0.18em]">
             {t("Venture Architect | Founder Advisor | Accelerator Program Director")}</p>
-          <h1 className="max-w-full text-[1.92rem] font-medium leading-[1.08] tracking-[-0.03em] text-balance text-bone drop-shadow-[0_1px_18px_rgba(0,0,0,0.24)] sm:text-5xl xl:text-[3.75rem]">
+          <h1 className="max-w-full text-[clamp(1.5rem,7.5vw,1.92rem)] [overflow-wrap:anywhere] font-medium leading-[1.08] tracking-[-0.03em] text-balance text-bone drop-shadow-[0_1px_18px_rgba(0,0,0,0.24)] sm:text-5xl lg:text-[clamp(2.75rem,4.6vw,3.75rem)] lg:[&:lang(ru)]:text-[clamp(2.375rem,3.75vw,3rem)]">
             {t("I help founders, investors and organizations make better decisions in uncertain markets.")}</h1>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <ArrowLink href={socialLinks.strategicSession} label={t("Book a €100 Strategic Session")} />
@@ -103,7 +105,7 @@ function Hero() {
           <a href="https://zcal.co/axlindholm/discovery" className="mt-3 inline-flex min-h-11 items-center text-sm font-medium text-bone underline decoration-bone/45 underline-offset-4 transition hover:decoration-bone focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bone">
             {t("15 min Discovery Call")}</a>
         </div>
-        <div className="w-full min-w-0 max-w-[21rem] sm:max-w-[430px] lg:ml-0 lg:max-w-[420px] lg:translate-x-32 xl:translate-x-48">
+        <div className="w-full min-w-0 max-w-[21rem] sm:max-w-[430px] lg:max-w-[420px] lg:justify-self-end">
           <HeroLinkedInCard />
         </div>
       </div>
@@ -153,7 +155,6 @@ function HeroLinkedInCard() {
         href={socialLinks.linkedin}
         target="_blank"
         rel="noopener noreferrer me"
-        aria-label={t("Connect with Alex Lindholm on LinkedIn")}
         className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-md border border-electric bg-electric px-5 text-sm font-medium text-white transition duration-300 hover:bg-blue-700"
       >
         <SocialMark type="linkedin" />
@@ -413,14 +414,13 @@ function SelectedInitiatives() {
               href={project.href}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={locale === "ru" ? `Открыть ${t(project.title)}` : `Open ${project.title}`}
               className="group grid gap-4 py-6 transition duration-300 hover:bg-ink/[0.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric focus-visible:ring-offset-2 focus-visible:ring-offset-bone md:grid-cols-[0.16fr_0.34fr_1fr]"
               key={t(project.title)}
             >
-              <div className="flex items-center justify-between text-xs uppercase tracking-[0.18em] text-graphite/46 md:block">
+              <div className="flex items-center justify-between text-xs uppercase tracking-[0.18em] text-graphite/75 md:block">
                 <span>{String(index + 1).padStart(2, "0")}</span>
               </div>
-              <div className="text-xs font-semibold uppercase tracking-[0.18em] text-graphite/44">
+              <div className="text-xs font-semibold uppercase tracking-[0.18em] text-graphite/75">
                 {t(project.type)}
               </div>
               <h3 className="text-2xl font-semibold tracking-[-0.02em]">
@@ -467,7 +467,7 @@ function Experience() {
               <div className="text-3xl font-semibold tracking-[-0.02em] text-ink sm:text-4xl">
                 {metric.value}
               </div>
-              <p className="mt-4 text-sm leading-6 text-graphite/65">
+              <p className="mt-4 text-sm leading-6 text-graphite/75">
                 {t(metric.label)}
               </p>
             </div>
@@ -572,7 +572,7 @@ function EventsWithAlex() {
             <section className="mt-8" aria-labelledby="upcoming-events">
               <h3
                 id="upcoming-events"
-                className="text-sm font-medium text-graphite/58"
+                className="text-sm font-medium text-graphite/75"
               >
                 {t("Upcoming")}</h3>
               <div className="mt-3">
@@ -603,9 +603,8 @@ function FeaturedEventCard({ event }: { event: EventItem }) {
   return linkBrandMentions((
     <article className="overflow-hidden rounded-sm border border-ink/8 bg-bone shadow-quiet">
       <a
-        href={`/events/${event.slug}`}
+        href={href(`/events/${event.slug}`)}
         className="group grid min-h-[460px] gap-0 lg:grid-cols-[1.12fr_0.88fr]"
-        aria-label={locale === "ru" ? `Как прошло событие ${event.title} (EN)` : `Read event recap for ${event.title}`}
       >
         <div className="relative min-h-[320px] overflow-hidden bg-ink lg:min-h-full">
           <Image
@@ -628,7 +627,7 @@ function FeaturedEventCard({ event }: { event: EventItem }) {
             <h3 className="mt-4 text-3xl font-medium leading-tight tracking-[-0.02em] text-balance sm:text-4xl">
               {event.title}
             </h3>
-            <p className="mt-4 text-sm font-medium text-graphite/56">
+            <p className="mt-4 text-sm font-medium text-graphite/75">
               {event.organizer} · {locale === "ru" ? eventMeta(event).split(" · ")[0] : event.displayDate}
             </p>
             <p className="mt-6 text-base leading-7 text-graphite/74">
@@ -701,9 +700,9 @@ function PastEventCard({ event }: { event: EventItem }) {
   const href =
     event.status === "upcoming" && event.eventUrl
       ? event.eventUrl
-      : `/events/${event.slug}`;
+      : localizedHref(`/events/${event.slug}`, locale);
   const isExternal = href.startsWith("http");
-  const ctaLabel = event.status === "upcoming" ? t("View event") : `${t("View recap")}${locale === "ru" ? " (EN)" : ""}`;
+  const ctaLabel = event.status === "upcoming" ? t("View event") : t("View recap");
 
   return linkBrandMentions((
     <article className="group flex h-full overflow-hidden rounded-sm border border-ink/8 bg-paper shadow-quiet transition duration-300 hover:-translate-y-0.5 hover:border-electric/30">
@@ -712,7 +711,7 @@ function PastEventCard({ event }: { event: EventItem }) {
         target={isExternal ? "_blank" : undefined}
         rel={isExternal ? "noopener noreferrer" : undefined}
         className="flex h-full w-full flex-col"
-        aria-label={`${t(ctaLabel)}: ${event.title}`}
+        data-event-card=""
       >
         <div className="relative aspect-[16/10] overflow-hidden bg-ink">
           <Image
@@ -725,13 +724,13 @@ function PastEventCard({ event }: { event: EventItem }) {
         </div>
 
         <div className="flex flex-1 flex-col p-5">
-          <p className="text-sm font-medium text-graphite/56">
+          <p className="text-sm font-medium text-graphite/75">
             {eventMeta(event)}
           </p>
           <h4 className="mt-3 text-xl font-semibold leading-tight tracking-[-0.018em] text-balance">
             {event.title}
           </h4>
-          <p className="mt-3 text-sm font-medium text-graphite/58">
+          <p className="mt-3 text-sm font-medium text-graphite/75">
             {eventPartners(event)}
           </p>
           <p className="mt-3 text-xs font-semibold uppercase tracking-[0.12em] text-copper">
@@ -846,7 +845,7 @@ function CredibilitySection() {
           <div className="space-y-6">
             {credibilityLogoGroups.map((group) => (
               <div key={t(group.title)}>
-                <h3 className="text-sm font-semibold uppercase tracking-[0.16em] text-graphite/58">
+                <h3 className="text-sm font-semibold uppercase tracking-[0.16em] text-graphite/75">
                   {t(group.title)}
                 </h3>
                 <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
@@ -900,7 +899,7 @@ function LogoCard({ item }: { item: CredibilityLogo }) {
             src={imageSrc}
             alt={locale === "ru" ? `Логотип ${item.name}` : `${item.name} logo`}
             fill
-            loading="eager"
+            loading="lazy"
             unoptimized={imageSrc.endsWith(".svg")}
             sizes="(min-width: 1280px) 220px, (min-width: 640px) 40vw, 80vw"
             className={isDark ? "object-contain brightness-0 opacity-80" : "object-contain"}
@@ -983,7 +982,7 @@ function Thinking() {
 
 function Collaborations() {
   return linkBrandMentions((
-    <section id="collaborate" className="section bg-bone text-ink">
+    <section id="collaborate" className="section bg-bone text-ink [overflow-wrap:anywhere]">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid gap-8 lg:grid-cols-[0.78fr_1.22fr] lg:items-start">
           <div className="lg:sticky lg:top-24">
@@ -1011,7 +1010,7 @@ function Collaborations() {
               <div className="mt-6 flex flex-wrap gap-2">
                 {item.tags.map((tag) => (
                   <span
-                    className="text-xs text-graphite/45"
+                    className="text-xs text-graphite/75"
                     key={t(tag)}
                   >
                     {t(tag)}
@@ -1083,8 +1082,7 @@ function Contact() {
             href={socialLinks.linkedin}
             target="_blank"
             rel="noopener noreferrer me"
-            className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-graphite/70 underline decoration-ink/20 underline-offset-8 transition hover:text-ink hover:decoration-ink"
-            aria-label={t("Connect with Alex Lindholm on LinkedIn")}
+            className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-graphite/70 underline decoration-ink/20 underline-offset-8 transition hover:text-ink hover:decoration-ink"
           >
             <SocialMark type="linkedin" />
             <span>{t("Connect on LinkedIn")}</span>
@@ -1141,13 +1139,12 @@ function InstagramFieldNotes() {
             href={socialLinks.instagram}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={t("Follow Alex Lindholm on Instagram")}
             className="mt-6 inline-flex min-h-12 items-center justify-center gap-3 rounded-md border border-ink/15 px-6 text-sm font-medium text-ink transition duration-300 hover:border-electric hover:bg-electric/5"
           >
             <span>{t("Follow on Instagram")}</span>
             <span aria-hidden="true">→</span>
           </a>
-          <p className="mt-4 text-xs leading-5 text-graphite/55"><CompanyMentions text={t("Personal notes only. For venture updates and ecosystem conversations, LinkedIn remains the main channel.")} /></p>
+          <p className="mt-4 text-xs leading-5 text-graphite/75"><CompanyMentions text={t("Personal notes only. For venture updates and ecosystem conversations, LinkedIn remains the main channel.")} /></p>
         </div>
 
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -1198,7 +1195,7 @@ function StrategicSession() {
               {t("60 minutes · €100 · Paid consultation")}</p>
             <p className="mt-5 max-w-2xl text-base leading-7 text-graphite/75">
               {t("For founders, operators, investors, and partners who need a clear external perspective, a sharp challenge to their idea, or a practical route through a complex decision.")}</p>
-            <p className="mt-5 text-sm leading-6 text-graphite/58">
+            <p className="mt-5 text-sm leading-6 text-graphite/75">
               {t("Paid consultation. Best for concrete questions, complex decisions, or early collaboration fit.")}</p>
           </div>
           <div>
@@ -1253,7 +1250,7 @@ function SocialContactLinks() {
           href={link.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="group inline-flex items-center gap-2 text-sm font-medium text-graphite transition hover:text-electric"
+          className="group inline-flex min-h-11 items-center gap-2 text-sm font-medium text-graphite transition hover:text-electric"
           key={link.name}
           aria-label={locale === "ru" ? `Связаться с Алексом Линдхольмом: ${link.name}` : `Contact Alex Lindholm on ${link.name}`}
         >
@@ -1341,20 +1338,20 @@ function Footer() {
       <div className="mx-auto flex max-w-7xl flex-col gap-5 border-t border-ink/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="text-lg font-semibold tracking-[-0.01em]">Alex Lindholm</p>
-          <p className="mt-2 text-sm text-graphite/58">
+          <p className="mt-2 text-sm text-graphite/75">
             {t("Venture architecture, human-centered innovation, and ecosystem partnerships.")}</p>
         </div>
         <div className="flex flex-col gap-3 text-sm sm:items-end">
           <div className="flex flex-wrap gap-x-4 gap-y-2 sm:justify-end">
-            <a href={href("/speaking")} className="text-graphite/55 transition hover:text-ink">
+            <a href={href("/speaking")} className="text-graphite/75 transition hover:text-ink">
               {t("Speaking")}</a>
-            <a href={href("/human-centered-ai")} className="text-graphite/55 transition hover:text-ink">
+            <a href={href("/human-centered-ai")} className="text-graphite/75 transition hover:text-ink">
               {t("Human-Centered AI")}</a>
-            <a href={href("/startup-mentor")} className="text-graphite/55 transition hover:text-ink">
+            <a href={href("/startup-mentor")} className="text-graphite/75 transition hover:text-ink">
               {t("Startup Mentor")}</a>
-            <a href={href("/consulting")} className="text-graphite/55 transition hover:text-ink">
+            <a href={href("/consulting")} className="text-graphite/75 transition hover:text-ink">
               {t("Consulting")}</a>
-            <a href={href("/media")} className="text-graphite/55 transition hover:text-ink">
+            <a href={href("/media")} className="text-graphite/75 transition hover:text-ink">
               {t("Media")}</a>
           </div>
           <a
@@ -1367,7 +1364,6 @@ function Footer() {
             href={socialLinks.linkedin}
             target="_blank"
             rel="noopener noreferrer me"
-            aria-label={t("Alex Lindholm LinkedIn profile")}
             className="font-medium text-ink underline decoration-ink/25 underline-offset-8 transition hover:decoration-ink"
           >
             {t("Connect on LinkedIn")}</a>
@@ -1375,7 +1371,7 @@ function Footer() {
             href={socialLinks.telegram}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-graphite/55 transition hover:text-ink"
+            className="text-graphite/75 transition hover:text-ink"
           >
             Telegram
           </a>
@@ -1383,7 +1379,7 @@ function Footer() {
             href={socialLinks.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-graphite/55 transition hover:text-ink"
+            className="text-graphite/75 transition hover:text-ink"
           >
             WhatsApp
           </a>
@@ -1391,7 +1387,7 @@ function Footer() {
             href={socialLinks.instagram}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-graphite/55 transition hover:text-ink"
+            className="text-graphite/75 transition hover:text-ink"
           >
             Instagram
           </a>
@@ -1420,6 +1416,7 @@ function Footer() {
       <HumanSide />
       <InstagramFieldNotes />
       <StrategicSession />
+      <LatestArticleWidget locale={locale} />
       <TestimonialsSection locale={locale} />
       <Contact />
       <Footer />

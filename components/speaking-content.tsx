@@ -195,7 +195,7 @@ function Day42Highlight() {
   const event = getEventBySlug("build-night-4-mollie-amsterdam-tech-week-2026");
   if (!event) return null;
 
-  const eventPath = `/events/${event.slug}`;
+  const eventPath = localizedHref(`/events/${event.slug}`, locale);
   const [audiencePhoto, roomPhoto, , , , , conversationPhoto, speakerPhoto] =
     event.galleryImages;
   const moments = [
@@ -244,7 +244,7 @@ function Day42Highlight() {
           <a
             href={eventPath}
             className="relative block aspect-[4/3] overflow-hidden rounded-sm bg-ink/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-electric"
-            aria-label={locale === "ru" ? `Фото и рассказ о ${event.title} (EN)` : `See the photos and recap of ${event.title}`}
+            aria-label={locale === "ru" ? `Фото и рассказ о ${event.title}` : `See the photos and recap of ${event.title}`}
           >
             <Image
               src={speakerPhoto || event.coverImage}
@@ -445,7 +445,7 @@ function SwipeIsDeadHighlight() {
               <div className="mt-5 flex flex-wrap gap-2">
                 {parallels.map((item) => (
                   <span
-                    className="rounded-full bg-ink/[0.035] px-3 py-1.5 text-xs font-medium text-graphite/64"
+                    className="rounded-full bg-ink/[0.035] px-3 py-1.5 text-xs font-medium text-graphite/75"
                     key={t(item)}
                   >
                     {t(item)}
@@ -464,7 +464,7 @@ function SwipeIsDeadHighlight() {
 
             <figure className="rounded-sm border border-ink/10 bg-blue-50 p-6 text-graphite shadow-premium">
               <div>
-                <p className="text-[0.72rem] font-medium uppercase tracking-[0.18em] text-graphite/52">
+                <p className="text-[0.72rem] font-medium uppercase tracking-[0.18em] text-graphite/75">
                   {t("Participant feedback")}</p>
                 <blockquote className="mt-4 text-2xl font-medium leading-snug tracking-[-0.02em] text-balance">
                   {t("“loooove the way and concept @alexplindholm shared his experience and business models in LoveTech”")}</blockquote>
@@ -512,7 +512,7 @@ function TopicClusters() {
                 {cluster.formats.map((format) => (
                   <span
                     key={t(format)}
-                    className="rounded-full bg-ink/[0.035] px-3 py-1.5 text-xs font-medium text-graphite/64"
+                    className="rounded-full bg-ink/[0.035] px-3 py-1.5 text-xs font-medium text-graphite/75"
                   >
                     {t(format)}
                   </span>
@@ -554,7 +554,7 @@ function FeaturedSessions() {
                   <h2 className="max-w-2xl text-xl font-semibold leading-tight tracking-[-0.015em]">
                     {t(session.title)}
                   </h2>
-                  <span className="w-fit shrink-0 rounded-full border border-ink/12 px-3 py-1.5 text-xs font-medium text-graphite/60">
+                  <span className="w-fit shrink-0 rounded-full border border-ink/12 px-3 py-1.5 text-xs font-medium text-graphite/75">
                     {t("60-90 min")}</span>
                 </div>
                 {session.subtitle ? (
@@ -570,7 +570,7 @@ function FeaturedSessions() {
                     (badge) => (
                       <span
                         key={badge}
-                        className="rounded-full bg-ink/[0.035] px-3 py-1.5 text-xs font-medium text-graphite/64"
+                        className="rounded-full bg-ink/[0.035] px-3 py-1.5 text-xs font-medium text-graphite/75"
                       >
                         {badge}
                       </span>
@@ -598,7 +598,7 @@ function InviteCta() {
             {t("Invite Alex for a lecture, salon or private session.")}</h2>
           <p className="mt-5 max-w-2xl text-base leading-7 text-graphite/75">
             {t("Best for universities, communities, cultural organizations, founder groups, innovation teams, and private rooms where people are ready for a real conversation.")}</p>
-          <p className="mt-4 text-sm leading-6 text-graphite/58">
+          <p className="mt-4 text-sm leading-6 text-graphite/75">
             {t("Formats can be adapted for university, community, private salon, or corporate sessions.")}</p>
         </div>
         <div className="flex flex-col gap-3">
@@ -616,7 +616,7 @@ function WhatsAppCta() {
       <div className="rounded-sm border border-ink/10 bg-blue-50 p-6 text-graphite shadow-premium sm:p-8 lg:p-10">
         <div className="grid gap-7 lg:grid-cols-[1fr_0.56fr] lg:items-center">
           <div>
-            <p className="text-[0.72rem] font-medium uppercase tracking-[0.18em] text-graphite/56">
+            <p className="text-[0.72rem] font-medium uppercase tracking-[0.18em] text-graphite/75">
               {t("Direct Message")}</p>
             <h2 className="mt-4 text-3xl font-medium leading-tight tracking-[-0.02em] text-balance sm:text-4xl">
               {t("Let's continue the conversation.")}
@@ -630,9 +630,7 @@ function WhatsAppCta() {
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex min-h-14 items-center justify-center gap-3 rounded-md border border-ink bg-white px-6 text-base font-semibold text-ink transition duration-300 hover:bg-white/90"
-              aria-label={t("Message Alex Lindholm on WhatsApp")}
             >
-              <span aria-hidden="true">WhatsApp</span>
               <span>{t("Message on WhatsApp")}</span>
               <span aria-hidden="true">→</span>
             </a>
