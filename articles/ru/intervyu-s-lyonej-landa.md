@@ -24,6 +24,7 @@ relatedArticles:
   - "intervyu-s-ilej-bazarskim"
   - "intervyu-s-arkadiem-masenzhnikom"
 status: "published"
+readingTimeMinutes: 27
 robots: "noindex"
 ---
 

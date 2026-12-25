@@ -27,6 +27,7 @@ export type ArticleFrontmatter = {
   coverImageAlt?: string;
   featuredImage?: string;
   excerpt?: string;
+  readingTimeMinutes?: string;
   metaDescription?: string;
   openGraphTitle?: string;
   openGraphDescription?: string;
@@ -293,6 +294,7 @@ function readArticleFile(directory: string, fileName: string, fallbackLanguage: 
   const robots = frontmatter.robots === "noindex" ? "noindex" : "index";
   const contentSource = frontmatter.contentSource || inferContentSource(language, frontmatter.sourceUrl);
   const source = frontmatter.source || inferSource(frontmatter.sourceUrl, contentSource);
+  const readingTimeOverride = Number(frontmatter.readingTimeMinutes);
   const articleImage = resolveArticleImage({
     category,
     contentSource,
@@ -340,7 +342,11 @@ function readArticleFile(directory: string, fileName: string, fallbackLanguage: 
     hashtags: hashtags.length ? hashtags : undefined,
     featuredImage: frontmatter.featuredImage,
     excerpt,
-    readingTime: calculateReadingTime(text, language),
+    readingTime:
+      typeof frontmatter.readingTimeMinutes === "string" &&
+      Number.isSafeInteger(readingTimeOverride) && readingTimeOverride > 0
+        ? readingTimeOverride
+        : calculateReadingTime(text, language),
     relatedArticles: Array.isArray(frontmatter.relatedArticles) ? frontmatter.relatedArticles : [],
     metaDescription,
     openGraphTitle: frontmatter.openGraphTitle || title,
