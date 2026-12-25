@@ -28,7 +28,7 @@ tags:
 
 Slava Slutsker had long been nudging me to write something for JEvents, instead of just turning up to [do interviews](https://jevents.ru/2016/intervyu-s-arkadiem-masenzhnikom/). And while Comrade Urgant and Mr Pozner are quietly [cooking up](http://pozneronline.ru/2017/05/18862/) a film about Scandinavia for us (yes, yes, it’s coming out over the New Year holidays), I suggest you make yourself comfortable, wrap up in an IKEA blanket, take a sip of hot, wine-based glögg and look at Swedish history from a Jewish angle.
 
-[Masha](https://jevents.ru/2017/mariya-nikitenko/) and I spent almost all of the year 5777 in one of the most beautiful cities in the world: Stockholm.
+[Masha](https://jevents.ru/author/marynikiten/) and I spent almost all of the year 5777 in one of the most beautiful cities in the world: Stockholm.
 
 What does Sweden look like if you give it a wry Jewish squint? And how does the world look from snug little Stockholm if you happen to be Jewish and have some connection to Israel as well? What are human rights, Swedish-style? What is the Swedish national character, and why is it so different from the Jewish one?
 
