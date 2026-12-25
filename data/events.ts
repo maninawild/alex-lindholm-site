@@ -1,6 +1,6 @@
 export type EventPartner = {
   name: string;
-  url?: string;
+  url: string;
 };
 
 export type EventSpeaker = {
@@ -17,12 +17,13 @@ export type EventItem = {
   status?: "past" | "upcoming";
   role: string;
   location: string;
+  address?: { streetAddress: string; postalCode: string; addressLocality: string; addressCountry: string };
   organizer: string;
   format?: string;
   partners: EventPartner[];
   shortDescription: string;
   eventUrl?: string;
-  externalUrl?: string;
+  photoReport?: { name: string; url: string };
   linkedInUrl?: string;
   coverImage: string;
   galleryImages: string[];
@@ -84,7 +85,7 @@ const eventData: EventItem[] = [
     partners: [
       {
         name: "TAG",
-        url: "https://tag.space/",
+        url: "https://www.tag.space/",
       },
       {
         name: "Amsterdam Tech Week",
@@ -126,13 +127,9 @@ const eventData: EventItem[] = [
     shortDescription:
       "A three-day Amsterdam Tech Week builder event with 500 vetted builders, startup teams, investors, sponsor tracks, and main-stage finals.",
     eventUrl: "https://luma.com/zf34oolt",
-    externalUrl: "https://megathon.xyz/",
-    coverImage: "/images/events/megathon-amsterdam/cover.jpg",
-    galleryImages: [
-      "/images/events/megathon-amsterdam/gallery-1.jpg",
-      "/images/events/megathon-amsterdam/gallery-2.jpg",
-      "/images/events/megathon-amsterdam/gallery-3.jpg",
-    ],
+    photoReport: { name: "TAG", url: "https://www.tag.space/events/megathon" },
+    coverImage: "/images/events/megathon-amsterdam/startup-track.webp",
+    galleryImages: [],
     featured: false,
     subtitle: "Part of Amsterdam Tech Week",
     keyThemes: [
@@ -227,15 +224,15 @@ const eventData: EventItem[] = [
     partners: [
       {
         name: "WeExpert",
-        url: "https://weexpert.io",
+        url: "https://weexpert.io/",
       },
       {
         name: "Fotando Global",
-        url: "https://www.fotando.global",
+        url: "https://www.fotando.global/",
       },
       {
         name: "Zubr Capital",
-        url: "https://zubrcapital.com",
+        url: "https://zubrcapital.com/",
       },
     ],
     shortDescription:
@@ -288,17 +285,24 @@ const eventData: EventItem[] = [
   },
   {
     title: "Dating is Dead. But I’m Not.",
-    slug: "dating-is-dead-locali-hub-inspirexchange",
-    date: "",
-    displayDate: "Date to confirm",
+    slug: "dating-is-dead-localie-hub-inspirexchange",
+    date: "2026-05-07",
+    displayDate: "7 May 2026",
+    eventUrl: "https://luma.com/qkijvlms",
     status: "past",
     role: "Co-host",
-    location: "Locali Hub",
-    organizer: "Locali Hub × InspireXchange",
+    location: "Localie Hub Amsterdam",
+    address: {
+      streetAddress: "Rudi van Dantzigstraat 3",
+      postalCode: "1095 PK",
+      addressLocality: "Amsterdam",
+      addressCountry: "NL",
+    },
+    organizer: "Localie Hub Amsterdam × InspireXchange",
     partners: [
       {
-        name: "Locali Hub",
-        url: "https://localie.co/",
+        name: "Localie Hub Amsterdam",
+        url: "https://hub.localie.co/amsterdam",
       },
       {
         name: "InspireXchange",
@@ -306,7 +310,7 @@ const eventData: EventItem[] = [
       },
       {
         name: "GUIDE",
-        url: "https://www.guide-dating.com/en",
+        url: "https://www.guide-match.com/en",
       },
       {
         name: "svaha",
@@ -315,13 +319,8 @@ const eventData: EventItem[] = [
     ],
     shortDescription:
       "A Russian-language community event about dating, loneliness after relocation, AI, matchmaking, and new ways people meet.",
-    coverImage: "/images/events/dating-is-dead-locali/cover.jpg",
-    galleryImages: [
-      "/images/events/dating-is-dead-locali/cover.jpg",
-      "/images/events/dating-is-dead-locali/gallery-1.jpg",
-      "/images/events/dating-is-dead-locali/gallery-2.jpg",
-      "/images/events/dating-is-dead-locali/gallery-3.jpg",
-    ],
+    coverImage: "/images/events/dating-is-dead-localie/alex-localie-talk.webp",
+    galleryImages: [],
     featured: false,
     outcome:
       "GUIDE founder Sophia Mokhar later received €25K in support and further investment commitment.",
@@ -337,7 +336,7 @@ const eventData: EventItem[] = [
     seo: {
       title: "Dating is Dead. But I’m Not.",
       description:
-        "A Locali Hub and InspireXchange community event about dating, relocation, AI, matchmaking, and new ways people meet.",
+        "A community event by Localie Hub Amsterdam and InspireXchange about dating, relocation, AI, matchmaking, and new ways people meet.",
     },
   },
 ];

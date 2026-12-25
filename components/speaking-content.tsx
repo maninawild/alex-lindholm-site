@@ -235,7 +235,7 @@ function Day42Highlight() {
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <ArrowLink
                 href={eventPath}
-                label={locale === "ru" ? `Как это было и все фото (${event.galleryImages.length}) · EN` : `Event recap & all ${event.galleryImages.length} photos`}
+                label={locale === "ru" ? `Как это было и все фото (${event.galleryImages.length})` : `Event recap & all ${event.galleryImages.length} photos`}
               />
               {event.linkedInUrl ? (
                 <ArrowLink href={event.linkedInUrl} label={t("LinkedIn recap")} variant="lineDark" />

@@ -36,7 +36,9 @@ test('official aliases, products and Cyrillic names keep correct destinations', 
   assert.equal(hits('Кейс Яндекса и Гугла').length, 2);
   assert.equal(hits('WHO')[0].url, 'https://www.who.int/');
   assert.equal(hits('Erasmus+')[0].url, 'https://erasmus-plus.ec.europa.eu/');
-  assert.equal(hits('GUIDE')[0].url, 'https://www.guide-dating.com/en');
+  assert.equal(hits('Localie Hub Amsterdam × InspireXchange')[0].url, 'https://hub.localie.co/amsterdam');
+  assert.equal(hits('Localie')[0].url, 'https://localie.co/');
+  assert.equal(hits('GUIDE')[0].url, 'https://www.guide-match.com/en');
   assert.equal(hits('OpenAIish').length, 0);
 });
 test('ordinary words and ambiguous identities do not gain guessed company links', () => {
@@ -83,11 +85,13 @@ test('all published EN/RU articles render registered prose mentions as links', (
   console.log('Audited ' + articles.length + ' article versions; ' + brandLinks + ' official brand links.');
 });
 
-test('every event partner has a verified clickable destination', () => {
+test('every event partner has a registered HTTPS destination', () => {
   const { events } = loadSource('data/events.ts');
   const { officialCompanyUrl } = load('data/company-links.ts');
   for (const event of events) for (const partner of event.partners) {
-    const href = partner.url || officialCompanyUrl(partner.name);
+    const href = partner.url;
+    const registered = officialCompanyUrl(partner.name === "Visa" ? "Visa Inc." : partner.name);
+    assert.equal(href, registered, partner.name);
     assert.ok(href, event.slug + ': ' + partner.name);
     assert.equal(new URL(href).protocol, 'https:');
   }

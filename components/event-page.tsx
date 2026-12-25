@@ -1,3 +1,6 @@
+import { eventMedia, partnerMarks } from "@/data/event-media";
+import { BrandCard } from "@/components/brand-card";
+import type { EventItem } from "@/data/events";
 import { linkBrandMentions } from "@/lib/brand-links";
 import { translator, type Locale } from "@/lib/i18n";
 import { localizeTree } from "@/lib/i18n/tree";
@@ -35,6 +38,7 @@ export async function generateMetadata({
   }
 
   const path = `/events/${event.slug}`;
+  const cover = eventMedia[event.coverImage];
 
   return {
     title: t(event.seo.title),
@@ -51,9 +55,9 @@ export async function generateMetadata({
       images: [
         {
           url: event.coverImage,
-          width: 1200,
-          height: 630,
-          alt: locale === "ru" ? `${t(event.title)} — Алекс Линдхольм` : `${event.title} with Alex Lindholm`,
+          width: cover.width,
+          height: cover.height,
+          alt: cover[locale],
         },
       ],
     },
@@ -75,7 +79,12 @@ export async function EventPage({ params, locale="en" }: EventPageProps & {local
     notFound();
   }
 
-  const jsonLd = localizedSchema(eventStructuredData(event),locale);
+  const cover = eventMedia[event.coverImage];
+  const jsonLd = localizedSchema({
+    ...eventStructuredData(event),
+    ...(locale === "ru" && event.title !== t(event.title) ? { alternateName: event.title } : {}),
+  }, locale);
+  const recap = event.recap?.filter((paragraph) => paragraph !== event.shortDescription) ?? [];
 
   if (event.status === "upcoming") {
     return linkBrandMentions(localizeTree((
@@ -110,9 +119,6 @@ export async function EventPage({ params, locale="en" }: EventPageProps & {local
               {event.eventUrl ? (
                 <ExternalButton href={event.eventUrl} label="Open event page" primary />
               ) : null}
-              {event.externalUrl ? (
-                <ExternalButton href={event.externalUrl} label="MEGATHON site" />
-              ) : null}
             </div>
           </div>
         </section>
@@ -137,24 +143,7 @@ export async function EventPage({ params, locale="en" }: EventPageProps & {local
               <p className="mt-5 inline-flex rounded-full border border-electric/25 bg-electric/5 px-4 py-2 text-sm font-medium text-electric">
                 Part of Amsterdam Tech Week
               </p>
-              <div className="mt-7 flex flex-wrap gap-2">
-                {event.partners.map((partner) =>
-                  partner.url ? (
-                    <a
-                      key={partner.name}
-                      href={partner.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="rounded-full border border-ink/12 px-4 py-2 text-sm text-graphite/78 transition hover:border-electric hover:text-electric"
-                    >{partner.name}</a>
-                  ) : (
-                    <span
-                      key={partner.name}
-                      className="rounded-full border border-ink/10 px-4 py-2 text-sm text-graphite/62"
-                    ><CompanyMentions text={partner.name} /></span>
-                  ),
-                )}
-              </div>
+              <EventPartners event={event} locale={locale} />
               <div className="mt-8 flex flex-wrap gap-3">
                 {event.eventUrl ? (
                   <ExternalButton href={event.eventUrl} label="Open event page" primary />
@@ -180,103 +169,99 @@ export async function EventPage({ params, locale="en" }: EventPageProps & {local
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <section className="relative min-h-[78vh] overflow-hidden bg-ink text-bone">
-        <Image
-          src={event.coverImage}
-          alt={locale === "ru" ? `${t(event.title)} — мероприятие` : `${event.title} event`}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-[50%_24%]"
-        />
-        <div className="absolute inset-0 bg-ink/42" />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(16,19,26,0.92)_0%,rgba(16,19,26,0.58)_48%,rgba(16,19,26,0.22)_100%)]" />
-        <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(16,19,26,0.78)_0%,rgba(16,19,26,0.10)_58%,rgba(16,19,26,0.36)_100%)]" />
-
-        <SiteHeader contentLanguage={locale} />
-
-        <div className="relative z-10 mx-auto flex min-h-[78vh] max-w-7xl flex-col justify-end px-5 pb-12 pt-28 sm:px-8 lg:pb-16">
-          <p className="text-[0.72rem] font-medium uppercase tracking-[0.18em] text-bone/70">
-            {event.organizer} · {event.displayDate}
+      <SiteHeader contentLanguage={locale} transparentAtTop={false} />
+      <section className="mx-auto grid max-w-7xl items-center gap-8 px-5 pt-28 sm:px-8 lg:grid-cols-2 lg:gap-12 lg:pt-36">
+        <div>
+          <p className="text-sm font-medium tracking-wide text-copper">
+            <time dateTime={event.date || undefined}>{event.displayDate}</time> · {event.role}
           </p>
-          <h1 className="mt-5 max-w-3xl text-4xl font-medium leading-[1.03] tracking-[-0.035em] text-balance sm:text-6xl">
+          <h1 className="mt-4 text-4xl font-medium leading-[1.06] tracking-[-0.035em] text-balance sm:text-5xl xl:text-6xl">
             {event.title}
           </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-bone/82"><CompanyMentions text={event.shortDescription} /></p>
+          <p className="mt-5 text-lg leading-8 text-graphite/85"><CompanyMentions text={event.shortDescription} /></p>
+          <p className="mt-5 font-medium text-electric [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center"><CompanyMentions text={event.organizer} /></p>
+          {locale === "ru" && event.title !== t(event.title) && (
+            <OriginalEventTitle name={event.title} />
+          )}
         </div>
-      </section>
-
-      <section className="bg-bone py-12 text-ink sm:py-14">
-        <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-8 lg:grid-cols-[0.82fr_1.18fr] lg:items-start">
-          <div>
-            <p className="text-[0.72rem] font-medium uppercase tracking-[0.18em] text-copper">
-              Event Details
-            </p>
-            <dl className="mt-6 grid gap-4 border-y border-ink/10 py-5 text-sm sm:grid-cols-2">
-              <EventFact label="Date" value={event.displayDate} />
-              <EventFact label="Location" value={event.location} />
-              <EventFact label="Role" value={event.role} />
-              <EventFact label="Organizer" value={event.organizer} />
-            </dl>
-            <div className="mt-6 flex flex-wrap gap-3">
-              {event.eventUrl ? (
-                <ExternalButton href={event.eventUrl} label="Main event link" />
-              ) : null}
-              {event.linkedInUrl ? (
-                <ExternalButton
-                  href={event.linkedInUrl}
-                  label="Read Alex's LinkedIn recap"
-                  primary
-                />
-              ) : null}
-            </div>
-          </div>
-
-          <div>
-            <p className="text-base leading-7 text-graphite/78"><CompanyMentions text={event.shortDescription} /></p>
-            {event.talkTitle ? (
-              <p className="mt-5 border-l border-electric/45 pl-4 text-base leading-7 text-graphite/72">
-                Talk: “{event.talkTitle}”
-                {event.subtitle ? <span className="block">{event.subtitle}</span> : null}
-              </p>
-            ) : null}
-            {event.outcome ? (
-              <p className="mt-5 rounded-sm border border-ink/10 bg-paper p-4 text-sm leading-6 text-graphite/72 shadow-quiet">
-                {event.outcome}
-              </p>
-            ) : null}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-bone pb-16 text-ink sm:pb-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <p className="text-[0.72rem] font-medium uppercase tracking-[0.18em] text-copper">
-            Photos
-          </p>
-          <h2 className="mt-4 text-3xl font-medium leading-tight tracking-[-0.02em] text-balance sm:text-4xl">
-            Event moments.
-          </h2>
-
-          <div className={`mt-7 grid gap-3 ${event.galleryImages.length > 1 ? "lg:grid-cols-[1.2fr_0.8fr]" : "mx-auto max-w-5xl"}`}>
-            <GalleryImage
-              src={event.galleryImages[0]}
-              alt={locale === "ru" ? `${t(event.title)} — фотография 1` : `${event.title} gallery image 1`}
-              className="min-h-[360px] lg:min-h-[580px]"
+        <figure>
+          <a className="block cursor-zoom-in" href={event.coverImage} target="_blank" rel="noopener noreferrer">
+            <Image
+              src={event.coverImage}
+              alt={cover[locale]}
+              width={cover.width}
+              height={cover.height}
+              priority
+              sizes="(min-width: 1280px) 584px, (min-width: 1024px) 46vw, 100vw"
+              className="mx-auto h-auto max-h-[34rem] w-full rounded-sm object-contain"
             />
-            {event.galleryImages.length > 1 ? <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
-              {event.galleryImages.slice(1).map((image, index) => (
-                <GalleryImage
-                  key={image}
-                  src={image}
-                  alt={locale === "ru" ? `${t(event.title)} — фотография ${index + 2}` : `${event.title} gallery image ${index + 2}`}
-                  className="min-h-[220px] lg:min-h-[184px]"
-                />
-              ))}
-            </div> : null}
-          </div>
-        </div>
+          </a>
+          {event.photoReport && (
+            <figcaption className="bg-white text-sm text-graphite">
+              <a href={event.photoReport.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 text-electric underline underline-offset-4">
+                {locale === "ru" ? "Фото и репортаж" : "Photo and full report"} · {event.photoReport.name}
+                <span aria-hidden="true">↗</span>
+              </a>
+            </figcaption>
+          )}
+        </figure>
       </section>
+
+      <section className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-12">
+        <h2 className="text-[0.72rem] font-medium uppercase tracking-[0.18em] text-copper">
+          Event Details
+        </h2>
+        <dl className="mt-4 grid grid-cols-2 gap-5 border-y border-ink/15 py-5 text-sm lg:grid-cols-4">
+          <EventFact label="Date" value={event.displayDate} />
+          <EventFact label="Location" value={event.location} />
+          <EventFact label="Role" value={event.role} />
+          <EventFact label="Organizer" value={event.organizer} />
+        </dl>
+        <EventPartners event={event} locale={locale} />
+        <div className="mt-6 flex flex-wrap gap-3">
+          {event.eventUrl && <ExternalButton href={event.eventUrl} label="Main event link" />}
+          {event.linkedInUrl && (
+            <ExternalButton href={event.linkedInUrl} label="Read Alex's LinkedIn recap" primary />
+          )}
+        </div>
+        {event.talkTitle && (
+          <p className="mt-6 border-l border-electric/45 pl-4 text-base leading-7 text-graphite/80">
+            {locale === "ru" ? `Выступление «${t(event.talkTitle)}»` : `Talk — ${event.talkTitle}`}
+            {event.subtitle ? <span className="block">{event.subtitle}</span> : null}
+          </p>
+        )}
+        {event.outcome && (
+          <p className="mt-6 rounded-sm border border-ink/10 bg-paper p-4 text-sm leading-6 text-graphite/80">
+            {event.outcome}
+          </p>
+        )}
+      </section>
+
+      {event.galleryImages.length > 0 && (
+        <section className="mx-auto max-w-7xl px-5 pb-14 sm:px-8">
+          <h2 className="text-3xl font-medium tracking-[-0.02em]">Photos</h2>
+          <div className="mt-6 grid items-start gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {event.galleryImages.map((src) => {
+              const media = eventMedia[src];
+              return (
+                <figure key={src}>
+                  <a className="block cursor-zoom-in" href={src} target="_blank" rel="noopener noreferrer">
+                    <Image
+                      src={src}
+                      alt={media[locale]}
+                      width={media.width}
+                      height={media.height}
+                      sizes="(min-width: 1280px) 392px, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, 100vw"
+                      className="h-auto w-full rounded-sm"
+                    />
+                  </a>
+                  <figcaption className="bg-white pt-2 text-sm leading-5 text-graphite/80">{media[locale]}</figcaption>
+                </figure>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       <section className="bg-bone pb-20 text-ink">
         <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-8 lg:grid-cols-[1fr_1fr]">
@@ -284,11 +269,13 @@ export async function EventPage({ params, locale="en" }: EventPageProps & {local
             <p className="text-[0.72rem] font-medium uppercase tracking-[0.18em] text-copper">
               Short Recap
             </p>
-            <div className="mt-6 space-y-5 text-base leading-7 text-graphite/78">
-              {(event.recap ?? [event.shortDescription]).map((paragraph) => (
-                <p key={paragraph}><CompanyMentions text={paragraph} /></p>
-              ))}
-            </div>
+            {recap.length > 0 && (
+              <div className="mt-6 space-y-5 text-base leading-7 text-graphite/78">
+                {recap.map((paragraph) => (
+                  <p key={paragraph}><CompanyMentions text={paragraph} /></p>
+                ))}
+              </div>
+            )}
             {event.keyThemes && event.keyThemes.length > 0 ? (
               <ul className="mt-7 grid gap-3 text-sm leading-6 text-graphite/70">
                 {event.keyThemes.slice(0, 5).map((theme) => (
@@ -302,28 +289,6 @@ export async function EventPage({ params, locale="en" }: EventPageProps & {local
           </div>
 
           <div>
-            <p className="text-[0.72rem] font-medium uppercase tracking-[0.18em] text-copper">
-              Partners
-            </p>
-            <div className="mt-6 flex flex-wrap gap-2">
-              {event.partners.map((partner) =>
-                partner.url ? (
-                  <a
-                    key={partner.name}
-                    href={partner.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rounded-full border border-ink/12 px-4 py-2 text-sm text-graphite/78 transition hover:border-electric hover:text-electric"
-                  >{partner.name}</a>
-                ) : (
-                  <span
-                    key={partner.name}
-                    className="rounded-full border border-ink/10 px-4 py-2 text-sm text-graphite/62"
-                  ><CompanyMentions text={partner.name} /></span>
-                ),
-              )}
-            </div>
-
             {event.speakers && event.speakers.length > 0 ? (
               <div className="mt-10">
                 <p className="text-[0.72rem] font-medium uppercase tracking-[0.18em] text-copper">
@@ -364,13 +329,18 @@ export async function EventPage({ params, locale="en" }: EventPageProps & {local
   ), t));
 }
 
+// Keep the original event name searchable alongside the localized headline.
+function OriginalEventTitle({ name }: { name: string }) {
+  return <p className="mt-3 text-sm text-graphite/75" lang="en">{name}</p>;
+}
+
 function EventFact({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <dt className="text-[0.68rem] font-medium uppercase tracking-[0.16em] text-graphite/48">
+      <dt className="text-[0.68rem] font-medium uppercase tracking-[0.16em] text-graphite/75">
         {label}
       </dt>
-      <dd className="mt-2 leading-6 text-graphite/84"><CompanyMentions text={value} /></dd>
+      <dd className="mt-2 leading-6 text-graphite/84 [overflow-wrap:anywhere]"><CompanyMentions text={value} /></dd>
     </div>
   );
 }
@@ -401,24 +371,29 @@ function ExternalButton({
   );
 }
 
-function GalleryImage({
-  src,
-  alt,
-  className,
-}: {
-  src: string;
-  alt: string;
-  className: string;
-}) {
+function EventPartners({ event, locale }: { event: EventItem; locale: Locale }) {
+  if (!event.partners.length) return null;
   return (
-    <div className={`relative overflow-hidden rounded-sm bg-ink shadow-quiet ${className}`}>
-      <Image
-        src={src}
-        alt={alt}
-        fill
-        sizes="(min-width: 1024px) 50vw, 100vw"
-        className="object-cover object-[50%_24%]"
-      />
-    </div>
+    <section className="mt-8" aria-labelledby="event-partners">
+      <h2 id="event-partners" className="text-xl font-medium">
+        {locale === "ru" ? "Партнёры" : "Partners"}
+      </h2>
+      <div className={`mt-4 grid grid-cols-2 gap-3 ${event.partners.length === 4 ? "md:grid-cols-4" : event.partners.length === 3 ? "md:grid-cols-3" : "sm:grid-cols-3 lg:grid-cols-5"}`}>
+        {event.partners.map(({ name, url }) => {
+          const mark = partnerMarks[name];
+          return (
+            <BrandCard
+              key={name}
+              name={name}
+              href={url}
+              src={`/media/partners/${mark.file}`}
+              dark={mark.dark}
+              locale={locale}
+              compact
+            />
+          );
+        })}
+      </div>
+    </section>
   );
 }

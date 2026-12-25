@@ -11,6 +11,27 @@ const nextConfig: NextConfig = {
       search: "?cache-buster=2025-07-18T18%3A08%3A58.501Z",
     }],
   },
+  async redirects() {
+    // Keep previously shared links working in both languages.
+    const pages = ["", "/ru"].map((prefix) => ({
+      source: `${prefix}/events/dating-is-dead-locali-hub-inspirexchange`,
+      destination: `${prefix}/events/dating-is-dead-localie-hub-inspirexchange`,
+      permanent: true,
+    }));
+    return [
+      ...pages,
+      {
+        source: "/media/trips/IMG_2678.jpeg",
+        destination: "/media/trips/hoge-veluwe-bridge.webp",
+        permanent: true,
+      },
+      {
+        source: "/images/events/dating-is-dead-locali/cover.jpg",
+        destination: "/images/events/dating-is-dead-localie/alex-localie-talk.webp",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

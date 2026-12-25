@@ -1,3 +1,5 @@
+import { BrandCard } from "@/components/brand-card";
+import { eventMedia } from "@/data/event-media";
 import { linkBrandMentions } from "@/lib/brand-links";
 import { siteStoreCredentials } from "@/lib/site-store";
 import { translator, localizedHref, type Locale } from "@/lib/i18n";
@@ -563,7 +565,7 @@ function EventsWithAlex() {
                 className="mt-5 grid items-stretch gap-4 md:grid-cols-2 xl:grid-cols-3"
                 aria-labelledby="past-events"
               >
-                {pastEvents.map((event) => (
+                {pastEvents.filter((event) => event !== featuredPastEvent).map((event) => (
                   <PastEventCard event={event} key={event.slug} />
                 ))}
               </div>
@@ -606,18 +608,14 @@ function FeaturedEventCard({ event }: { event: EventItem }) {
         href={href(`/events/${event.slug}`)}
         className="group grid min-h-[460px] gap-0 lg:grid-cols-[1.12fr_0.88fr]"
       >
-        <div className="relative min-h-[320px] overflow-hidden bg-ink lg:min-h-full">
+        <div className="relative aspect-square w-full self-center overflow-hidden bg-white">
           <Image
             src={event.coverImage}
-            alt={event.title}
+            alt={eventMedia[event.coverImage][locale]}
             fill
             sizes="(min-width: 1024px) 42vw, 100vw"
-            className="object-cover object-[50%_24%] transition duration-700 group-hover:scale-[1.03]"
+            className="object-contain"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink/54 via-transparent to-transparent" />
-          <span className="absolute left-5 top-5 rounded-sm border border-bone/24 bg-ink/42 px-3 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-bone backdrop-blur-md">
-            {t(event.role)}
-          </span>
         </div>
 
         <div className="flex flex-col justify-between p-6 sm:p-8">
@@ -625,10 +623,10 @@ function FeaturedEventCard({ event }: { event: EventItem }) {
             <p className="text-[0.72rem] font-medium uppercase tracking-[0.18em] text-copper">
               {t("Featured past event")}</p>
             <h3 className="mt-4 text-3xl font-medium leading-tight tracking-[-0.02em] text-balance sm:text-4xl">
-              {event.title}
+              {t(event.title)}
             </h3>
             <p className="mt-4 text-sm font-medium text-graphite/75">
-              {event.organizer} · {locale === "ru" ? eventMeta(event).split(" · ")[0] : event.displayDate}
+              {t(event.role)} · {eventMeta(event)}
             </p>
             <p className="mt-6 text-base leading-7 text-graphite/74">
               {t(event.shortDescription)}
@@ -641,16 +639,17 @@ function FeaturedEventCard({ event }: { event: EventItem }) {
           </div>
         </div>
       </a>
+      <EventOrganizers event={event} />
     </article>
   ));
 }
 
 function eventCity(event: EventItem) {
-  if (event.location.includes(t("Warsaw"))) {
+  if (event.location.includes("Warsaw")) {
     return t("Warsaw");
   }
 
-  if (event.location.includes(t("Amsterdam"))) {
+  if (event.location.includes("Amsterdam")) {
     return t("Amsterdam");
   }
 
@@ -668,12 +667,12 @@ function eventMeta(event: EventItem) {
   return `${date} · ${t(eventCity(event))}`;
 }
 
-function eventPartners(event: EventItem) {
-  const partners = event.partners.map((partner) => partner.name).slice(0, 2);
-
-  return partners.length > 0
-    ? `${event.organizer} · ${partners.join(", ")}`
-    : event.organizer;
+function EventOrganizers({ event }: { event: EventItem }) {
+  return (
+    <div className="flex flex-wrap items-center gap-x-1 border-t border-ink/10 px-4 py-1 text-sm font-medium text-graphite [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a:hover]:text-electric">
+      <CompanyMentions text={event.organizer} />
+    </div>
+  );
 }
 
 function InviteEventStrip() {
@@ -705,21 +704,21 @@ function PastEventCard({ event }: { event: EventItem }) {
   const ctaLabel = event.status === "upcoming" ? t("View event") : t("View recap");
 
   return linkBrandMentions((
-    <article className="group flex h-full overflow-hidden rounded-sm border border-ink/8 bg-paper shadow-quiet transition duration-300 hover:-translate-y-0.5 hover:border-electric/30">
+    <article className="group flex h-full flex-col overflow-hidden rounded-sm border border-ink/8 bg-paper shadow-quiet transition duration-300 hover:-translate-y-0.5 hover:border-electric/30">
       <a
         href={href}
         target={isExternal ? "_blank" : undefined}
         rel={isExternal ? "noopener noreferrer" : undefined}
-        className="flex h-full w-full flex-col"
+        className="flex w-full flex-1 flex-col"
         data-event-card=""
       >
-        <div className="relative aspect-[16/10] overflow-hidden bg-ink">
+        <div className="relative overflow-hidden bg-white" style={{ aspectRatio: eventMedia[event.coverImage].width / eventMedia[event.coverImage].height }}>
           <Image
             src={event.coverImage}
-            alt={event.title}
+            alt={eventMedia[event.coverImage][locale]}
             fill
             sizes="(min-width: 1280px) 18vw, (min-width: 768px) 32vw, 100vw"
-            className="object-cover object-[50%_24%] transition duration-700 group-hover:scale-[1.03]"
+            className="object-contain"
           />
         </div>
 
@@ -728,16 +727,10 @@ function PastEventCard({ event }: { event: EventItem }) {
             {eventMeta(event)}
           </p>
           <h4 className="mt-3 text-xl font-semibold leading-tight tracking-[-0.018em] text-balance">
-            {event.title}
+            {t(event.title)}
           </h4>
-          <p className="mt-3 text-sm font-medium text-graphite/75">
-            {eventPartners(event)}
-          </p>
           <p className="mt-3 text-xs font-semibold uppercase tracking-[0.12em] text-copper">
             {t(event.role)}
-          </p>
-          <p className="mt-4 max-h-12 overflow-hidden text-sm leading-6 text-graphite/70">
-            {t(event.shortDescription)}
           </p>
           <div className="mt-auto pt-5 text-sm font-semibold text-electric">
             <span>{ctaLabel}</span>
@@ -745,6 +738,7 @@ function PastEventCard({ event }: { event: EventItem }) {
           </div>
         </div>
       </a>
+      <EventOrganizers event={event} />
     </article>
   ));
 }
@@ -770,46 +764,43 @@ const credibilityCategories = [
 
 type CredibilityLogo = {
   name: string;
-  src?: string;
-  href?: string;
-  treatment?: "standard" | "wide" | "tall" | "dark";
-  logoScale?: number;
-  maxWidth?: number;
+  src: string;
+  dark?: boolean;
 };
 
 const credibilityLogoGroups: { title: string; items: CredibilityLogo[] }[] = [
   {
     title: t("Built"),
     items: [
-      { name: "InspireXchange", src: "/media/logos/inspirexchange.jpg", href: "https://www.inspirexchange.nl/", treatment: "tall", logoScale: 2.15 },
-      { name: "EVI Safety Technology", src: "/media/logos/evi-safety-technology.jpg", href: "https://evist.nl/", treatment: "tall", logoScale: 1.22 },
-      { name: "Bear Grid", href: "https://beargridsolutions.com/" },
+      { name: "InspireXchange", src: "/media/partners/inspirexchange.svg", dark: true },
+      { name: "EVI Safety Technology", src: "/media/logos/evi-safety-technology.jpg" },
+      { name: "Bear Grid", src: "/media/logos/bear-grid.svg" },
     ],
   },
   {
     title: t("Ecosystems"),
     items: [
-      { name: "YES!Delft", src: "/media/logos/yes-delft.jpg", treatment: "tall", logoScale: 1.72 },
-      { name: "The Hague Tech", src: "/media/logos/the-hague-tech.png", treatment: "dark", logoScale: 1 },
-      { name: "HSD Security Delta", src: "/media/logos/hsd-security-delta.jpg", treatment: "tall", logoScale: 1.72 },
+      { name: "YES!Delft", src: "/media/logos/yes-delft.jpg" },
+      { name: "The Hague Tech", src: "/media/logos/the-hague-tech.png", dark: true },
+      { name: "HSD Security Delta", src: "/media/logos/hsd-security-delta.jpg" },
     ],
   },
   {
     title: t("Learned & Community"),
     items: [
-      { name: "Global Jewry", src: "/media/logos/global-jewry.webp", treatment: "wide", logoScale: 0.64 },
-      { name: "Paideia", src: "/media/logos/paideia.png", treatment: "dark", logoScale: 1.04 },
-      { name: "ANU Museum of the Jewish People", src: "/media/logos/anu-museum.jpg", treatment: "wide", logoScale: 1.38 },
-      { name: "BCI / American Jewish University", src: "/media/logos/american-jewish-university.svg", treatment: "wide", logoScale: 0.84 },
-      { name: "Hillel International", src: "/media/logos/hillel-international.svg", treatment: "wide", logoScale: 0.62 },
+      { name: "Global Jewry", src: "/media/logos/global-jewry.webp" },
+      { name: "Paideia", src: "/media/logos/paideia.png", dark: true },
+      { name: "ANU Museum of the Jewish People", src: "/media/logos/anu-museum.jpg" },
+      { name: "BCI / American Jewish University", src: "/media/logos/american-jewish-university.svg" },
+      { name: "Hillel International", src: "/media/logos/hillel-international.svg" },
     ],
   },
   {
     title: t("Taught"),
     items: [
-      { name: "Saint Petersburg State University", src: "/media/logos/spbsu.svg", treatment: "dark", logoScale: 1.12 },
-      { name: "Erasmus University Rotterdam", src: "/media/logos/erasmus-university-rotterdam.svg", treatment: "wide", logoScale: 1.08 },
-      { name: "Yad Vashem", src: "/media/logos/yad-vashem.svg", treatment: "wide", logoScale: 1.06 },
+      { name: "Saint Petersburg State University", src: "/media/logos/spbsu.svg", dark: true },
+      { name: "Erasmus University Rotterdam", src: "/media/logos/erasmus-university-rotterdam.svg" },
+      { name: "Yad Vashem", src: "/media/logos/yad-vashem.svg" },
     ],
   },
 ];
@@ -863,81 +854,9 @@ function CredibilitySection() {
 }
 
 function LogoCard({ item }: { item: CredibilityLogo }) {
-  const treatment = item.treatment ?? "standard";
-  const imageSrc = item.src;
-  const officialHref = item.href || officialCompanyUrl(item.name);
-  const isLinked = Boolean(officialHref);
-
-  const isDark = treatment === "dark";
-  const logoScale = item.logoScale ?? 1;
-  const maxWidth = item.maxWidth ?? 230;
-  const imageSizeClass =
-    treatment === "wide"
-      ? "h-[88px]"
-      : treatment === "tall" || treatment === "dark"
-        ? "h-[92px]"
-        : "h-[84px]";
-
-  const cardClassName = `group relative flex min-h-[136px] items-center justify-center overflow-hidden rounded-md border px-5 py-5 shadow-quiet transition duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric focus-visible:ring-offset-2 focus-visible:ring-offset-bone ${
-    isDark
-      ? "border-blue-200 bg-blue-50 text-ink"
-      : "border-ink/8 bg-white text-ink"
-  }`;
-
-  const content = (
-    <>
-      {!imageSrc ? (
-        <p className="max-w-[13rem] text-center text-base font-semibold leading-tight tracking-[-0.01em]">
-          {item.name}
-        </p>
-      ) : (
-        <div
-          className={`relative mx-auto w-full max-w-[230px] ${imageSizeClass}`}
-          style={{ maxWidth, transform: `scale(${logoScale})` }}
-        >
-          <Image
-            src={imageSrc}
-            alt={locale === "ru" ? `Логотип ${item.name}` : `${item.name} logo`}
-            fill
-            loading="lazy"
-            unoptimized={imageSrc.endsWith(".svg")}
-            sizes="(min-width: 1280px) 220px, (min-width: 640px) 40vw, 80vw"
-            className={isDark ? "object-contain brightness-0 opacity-80" : "object-contain"}
-          />
-        </div>
-      )}
-      {isLinked ? (
-        <span
-          className={`absolute right-3 top-3 text-xs opacity-45 transition group-hover:opacity-80 ${
-            isDark ? "text-bone" : "text-ink"
-          }`}
-          aria-hidden="true"
-        >
-          ↗
-        </span>
-      ) : null}
-    </>
-  );
-
-  if (item.href) {
-    return linkBrandMentions((
-      <a
-        href={officialHref}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={locale === "ru" ? `Открыть сайт ${item.name}` : `Open ${item.name} website`}
-        className={cardClassName}
-      >
-        {content}
-      </a>
-    ));
-  }
-
-  return linkBrandMentions((
-    <article className={cardClassName}>
-      {content}
-    </article>
-  ));
+  const url = officialCompanyUrl(item.name);
+  if (!url) throw new Error(`Missing official URL for ${item.name}`);
+  return <BrandCard {...item} href={url} locale={locale} />;
 }
 
 function Thinking() {
