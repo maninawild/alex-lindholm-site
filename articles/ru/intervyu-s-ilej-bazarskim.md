@@ -23,6 +23,7 @@ relatedArticles:
   - "intervyu-s-iroj-dobkinoj"
   - "intervyu-s-arkadiem-masenzhnikom"
 status: "published"
+readingTimeMinutes: 19
 robots: "noindex"
 ---
 

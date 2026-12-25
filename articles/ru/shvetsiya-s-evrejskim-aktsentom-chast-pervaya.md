@@ -22,6 +22,7 @@ imageType: "photo"
 relatedArticles:
   - "shvetsiya-s-evrejskim-aktsentom-chast-vtoraya-skandinavskij-kompromiss-stokgolma"
 status: "published"
+readingTimeMinutes: 8
 robots: "noindex"
 ---
 

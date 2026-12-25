@@ -23,6 +23,7 @@ relatedArticles:
   - "shvetsiya-s-evrejskim-aktsentom-chast-pervaya"
   - "shvetsiya-s-evrejskim-aktsentom-chast-tretya-natsionalnyj-harakter-shvedov"
 status: "published"
+readingTimeMinutes: 8
 robots: "noindex"
 ---
 

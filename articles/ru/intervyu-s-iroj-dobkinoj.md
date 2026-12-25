@@ -23,6 +23,7 @@ relatedArticles:
   - "intervyu-s-lyonej-landa"
   - "intervyu-s-ilej-bazarskim"
 status: "published"
+readingTimeMinutes: 18
 robots: "noindex"
 ---
 
