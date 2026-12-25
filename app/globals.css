@@ -179,6 +179,26 @@ a {
   max-width: 100%;
 }
 
+.jevents-photo-essay .article-prose figure {
+  margin-block: clamp(1.75rem, 5vw, 3rem);
+}
+
+.jevents-photo-essay .article-prose figure img {
+  display: block;
+  margin-inline: auto;
+  width: auto;
+  max-height: 42rem;
+  box-shadow: none;
+}
+
+.jevents-photo-essay .article-prose figcaption {
+  max-width: 62ch;
+  margin-inline: auto;
+  padding-inline: 0.25rem;
+  text-align: center;
+  text-wrap: pretty;
+}
+
 /* Homepage event cards: keep only meta, title, role and CTA. */
 #events article > a[data-event-card] > div:last-child {
   padding: 1rem 1.25rem 1.1rem;
