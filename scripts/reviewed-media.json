@@ -1,0 +1,308 @@
+{
+  "events": {
+    "megathon-amsterdam-tech-week-2026": {
+      "cover": "/images/events/megathon-amsterdam/startup-track.webp",
+      "photos": [],
+      "partners": [
+        "TAG",
+        "Amsterdam Tech Week",
+        "OpenAI Codex",
+        "Mollie",
+        "Visa",
+        "Base44",
+        "Cognition",
+        "Peak",
+        "Miro",
+        "Netlify"
+      ]
+    },
+    "build-night-4-mollie-amsterdam-tech-week-2026": {
+      "cover": "/images/events/build-night-4/cover.jpg",
+      "photos": [
+        "/images/events/build-night-4/gallery-1.jpg",
+        "/images/events/build-night-4/gallery-2.jpg",
+        "/images/events/build-night-4/gallery-3.jpg",
+        "/images/events/build-night-4/gallery-4.jpg",
+        "/images/events/build-night-4/gallery-5.jpg",
+        "/images/events/build-night-4/gallery-6.jpg",
+        "/images/events/build-night-4/gallery-7.jpg",
+        "/images/events/build-night-4/gallery-8.jpg",
+        "/images/events/build-night-4/gallery-9.jpg"
+      ],
+      "partners": [
+        "Mollie",
+        "Amsterdam Tech Week",
+        "Consent Studio CMP",
+        "Lovable",
+        "PHAM. Creative"
+      ]
+    },
+    "sexxxess-night-digital-intimacy-dating-apps": {
+      "cover": "/images/events/sexxxess-night-warsaw/cover.jpg",
+      "photos": [
+        "/images/events/sexxxess-night-warsaw/gallery-1.jpg",
+        "/images/events/sexxxess-night-warsaw/gallery-2.jpg",
+        "/images/events/sexxxess-night-warsaw/gallery-3.jpg",
+        "/images/events/sexxxess-night-warsaw/gallery-4.jpg",
+        "/images/events/sexxxess-night-warsaw/gallery-5.jpg"
+      ],
+      "partners": [
+        "WeExpert",
+        "Fotando Global",
+        "Zubr Capital"
+      ]
+    },
+    "dating-is-dead-localie-hub-inspirexchange": {
+      "cover": "/images/events/dating-is-dead-localie/alex-localie-talk.webp",
+      "photos": [],
+      "partners": [
+        "Localie Hub Amsterdam",
+        "InspireXchange",
+        "GUIDE",
+        "svaha"
+      ]
+    }
+  },
+  "brands": {
+    "TAG": {
+      "url": "https://www.tag.space/",
+      "src": "/media/partners/tag.svg",
+      "source": "https://www.tag.space/favicon.svg"
+    },
+    "Amsterdam Tech Week": {
+      "url": "https://amstechweek.com/",
+      "src": "/media/partners/atw.png",
+      "source": "https://amstechweek.com/favicon.ico"
+    },
+    "OpenAI Codex": {
+      "url": "https://openai.com/codex/",
+      "src": "/media/partners/openai.png",
+      "source": "https://openai.com/favicon.ico"
+    },
+    "Mollie": {
+      "url": "https://www.mollie.com/",
+      "src": "/media/partners/mollie.png",
+      "source": "https://framerusercontent.com/images/qv5pP6IyH5pkUJsKlgG23E4RbBM.png"
+    },
+    "Visa": {
+      "url": "https://www.visa.com/",
+      "src": "/media/partners/visa.png",
+      "source": "https://cdn.visa.com/v2/assets/images/logos/visa/blue/logo.png"
+    },
+    "Base44": {
+      "url": "https://base44.com/",
+      "src": "/media/partners/base44.png",
+      "source": "https://media.base44.com/images/public/marketing-site-assets/branded/favicon-branded-v2.png"
+    },
+    "Cognition": {
+      "url": "https://cognition.com/",
+      "src": "/media/partners/cognition.png",
+      "source": "https://cognition.com/favicon.ico"
+    },
+    "Peak": {
+      "url": "https://peak.capital/",
+      "src": "/media/partners/peak.png",
+      "source": "https://peak.capital/wp-content/uploads/2021/06/favicon.png"
+    },
+    "Miro": {
+      "url": "https://miro.com/",
+      "src": "/media/partners/miro.png",
+      "source": "https://framerusercontent.com/images/6FBG66PBxjV2QFaDfIdUi5mi9A.png"
+    },
+    "Netlify": {
+      "url": "https://www.netlify.com/",
+      "src": "/media/partners/netlify.png",
+      "source": "https://www.netlify.com/favicon/v2/apple-touch-icon.png"
+    },
+    "Consent Studio CMP": {
+      "url": "https://consent.studio/",
+      "src": "/media/partners/consent.svg",
+      "source": "https://consent.studio/favicon.svg"
+    },
+    "Lovable": {
+      "url": "https://lovable.dev/",
+      "src": "/media/partners/lovable.png",
+      "source": "https://lovable.dev/favicon.ico"
+    },
+    "PHAM. Creative": {
+      "url": "https://phamcreative.nl/",
+      "src": "/media/partners/pham.png",
+      "source": "https://phamcreative.nl/apple-touch-icon.png"
+    },
+    "WeExpert": {
+      "url": "https://weexpert.io/",
+      "src": "/media/partners/weexpert.png",
+      "source": "https://weexpert.io/img/logo.png"
+    },
+    "Fotando Global": {
+      "url": "https://www.fotando.global/",
+      "src": "/media/partners/fotando.png",
+      "source": "https://cdn.prod.website-files.com/650b2a76fde940fccd85293f/675dd7fd1b4ebf6ebef3d685_fotando-logo-new.png"
+    },
+    "Zubr Capital": {
+      "url": "https://zubrcapital.com/",
+      "src": "/media/partners/zubr.png",
+      "source": "https://zubrcapital.com/apple-touch-icon.png"
+    },
+    "Localie Hub Amsterdam": {
+      "url": "https://hub.localie.co/amsterdam",
+      "src": "/media/partners/localie.svg",
+      "source": "https://localie.co/images/site/logos/localie-hub.svg"
+    },
+    "InspireXchange": {
+      "url": "https://www.inspirexchange.nl/",
+      "src": "/media/partners/inspirexchange.svg",
+      "source": "https://www.inspirexchange.nl/inspirexchnage-logo_dark.svg"
+    },
+    "GUIDE": {
+      "url": "https://www.guide-match.com/en",
+      "src": "/media/partners/guide.png",
+      "source": "https://www.guide-match.com/landing/logo-mark.png"
+    },
+    "svaha": {
+      "url": "https://svaha.ltd/",
+      "src": "/media/partners/svaha.svg",
+      "source": "https://svaha.ltd/favicon.svg"
+    },
+    "EVI Safety Technology": {
+      "url": "https://evist.nl/",
+      "src": "/media/logos/evi-safety-technology.jpg",
+      "source": "Existing site logo"
+    },
+    "Bear Grid": {
+      "url": "https://beargridsolutions.com/",
+      "src": "/media/logos/bear-grid.svg",
+      "source": "https://beargridsolutions.com/brand/bear-grid-logo-stacked.svg"
+    },
+    "YES!Delft": {
+      "url": "https://yesdelft.com/",
+      "src": "/media/logos/yes-delft.jpg",
+      "source": "Existing site logo"
+    },
+    "The Hague Tech": {
+      "url": "https://www.thehaguetech.com/",
+      "src": "/media/logos/the-hague-tech.png",
+      "source": "Existing site logo"
+    },
+    "HSD Security Delta": {
+      "url": "https://securitydelta.nl/",
+      "src": "/media/logos/hsd-security-delta.jpg",
+      "source": "Existing site logo"
+    },
+    "Global Jewry": {
+      "url": "https://globaljewry.org/",
+      "src": "/media/logos/global-jewry.webp",
+      "source": "Existing site logo"
+    },
+    "Paideia": {
+      "url": "https://www.paideia-eu.org/",
+      "src": "/media/logos/paideia.png",
+      "source": "Existing site logo"
+    },
+    "ANU Museum of the Jewish People": {
+      "url": "https://anumuseum.org.il/",
+      "src": "/media/logos/anu-museum.jpg",
+      "source": "Existing site logo"
+    },
+    "BCI / American Jewish University": {
+      "url": "https://aju.edu/brandeis-camp-institute/",
+      "src": "/media/logos/american-jewish-university.svg",
+      "source": "Existing site logo"
+    },
+    "Hillel International": {
+      "url": "https://www.hillel.org/",
+      "src": "/media/logos/hillel-international.svg",
+      "source": "Existing site logo"
+    },
+    "Saint Petersburg State University": {
+      "url": "https://english.spbu.ru/",
+      "src": "/media/logos/spbsu.svg",
+      "source": "Existing site logo"
+    },
+    "Erasmus University Rotterdam": {
+      "url": "https://www.eur.nl/en",
+      "src": "/media/logos/erasmus-university-rotterdam.svg",
+      "source": "Existing site logo"
+    },
+    "Yad Vashem": {
+      "url": "https://www.yadvashem.org/",
+      "src": "/media/logos/yad-vashem.svg",
+      "source": "Existing site logo"
+    }
+  },
+  "home": [
+    "InspireXchange",
+    "EVI Safety Technology",
+    "Bear Grid",
+    "YES!Delft",
+    "The Hague Tech",
+    "HSD Security Delta",
+    "Global Jewry",
+    "Paideia",
+    "ANU Museum of the Jewish People",
+    "BCI / American Jewish University",
+    "Hillel International",
+    "Saint Petersburg State University",
+    "Erasmus University Rotterdam",
+    "Yad Vashem"
+  ],
+  "assets": {
+    "/images/events/megathon-amsterdam/startup-track.webp": "ad802af1cb55c3bcf2663b6b97eeb2193857e03137991063a8840484ca21a35a",
+    "/media/partners/tag.svg": "e945e111fcd649a46905617f599a5272009572921546a5c6c37888e82249ed14",
+    "/media/partners/atw.png": "adf41cc3b14c140eabb7d2d992d9d9734505b5fcce4a735dc72ceb72ee671beb",
+    "/media/partners/openai.png": "55434694cc5ce6a8bc09f64ced71dcffb0b462b8dcefc3a5949188808aaa6687",
+    "/media/partners/mollie.png": "b7db41e90f5ad89e17ca3e8624a13a5f6dc92e782a25fb1958a6dd3d167e8e0a",
+    "/media/partners/visa.png": "0ebb1697ec9ed895955069d5aca347918d92cd59da740f98f772f468707e2361",
+    "/media/partners/base44.png": "c8c6c241060912a73a953e69c8154ae3f94df68b27bd6304643a9630c3342002",
+    "/media/partners/cognition.png": "a4e6ec2c9f10719bbc1651ae97cdae27e1c647a5fe2a2f6d17251704d03cedbc",
+    "/media/partners/peak.png": "c0e0affffa3739842aa8109ff7bddf739606fc2312986197191a96bf7a48071b",
+    "/media/partners/miro.png": "6d1a97e6922fee40efab035b669d1feb74d54074721b968321183a715213b605",
+    "/media/partners/netlify.png": "b0bf3c9e0eeb02a267847f97fdee49b980048e71214f61cc3ce7d96febef72ba",
+    "/images/events/build-night-4/cover.jpg": "cda8af52101c9881119553dffb6397afd3bf8710c4e8cd9230de9c5a0f8a4a3b",
+    "/images/events/build-night-4/gallery-1.jpg": "7a16abb41fa795947436ef35b7463608f93ca67b9334e31430a9e751b304ba8f",
+    "/images/events/build-night-4/gallery-2.jpg": "da63ca5681ccd3479f57e08f4a9e504a2724cec5475f70f2761cc94a78927499",
+    "/images/events/build-night-4/gallery-3.jpg": "bd905eae8a4af26373c4967a6907aa8f00c5da716b75d699c13dd04c5228f800",
+    "/images/events/build-night-4/gallery-4.jpg": "2327121539070f51f03350b24e0e43047d4751743890a18a03c424bc8e2507d6",
+    "/images/events/build-night-4/gallery-5.jpg": "a975b6c37a7fe3fdd55a7fa904f94d900b40b770cf17e34d03cb2c32315bc65f",
+    "/images/events/build-night-4/gallery-6.jpg": "7bc4eb45ab512c36ea38738e23d604de8eb85332ccaa4e187037c65bbffc071a",
+    "/images/events/build-night-4/gallery-7.jpg": "ed40c681dd8760e4d9d6c3afee61c261255a55fb9120306e435cbd53a94906d3",
+    "/images/events/build-night-4/gallery-8.jpg": "e7a95a5090ec667b043deae8e399a8dcb6a5c93c3109366d9b1dbbd6a9f92a64",
+    "/images/events/build-night-4/gallery-9.jpg": "a0ff48eb67de6d25d3cd791afee95ad9ea6bd0863a1d6f93486867e5ca7425dd",
+    "/media/partners/consent.svg": "da5f04ae1cfcf5d86645a6872d0ed8f7babec38ddd02d752cad4a73ebd3aa01f",
+    "/media/partners/lovable.png": "29a40d56580a5366083461297773dbf146ec043d1156f432f5472cb3487f506b",
+    "/media/partners/pham.png": "096ffae3f828a3e1de178953fa7b90a366aa510d9b91e00d39fc1bdecab5b69c",
+    "/images/events/sexxxess-night-warsaw/cover.jpg": "6cb82b9bf1e40a742d8d08446c498858e973da6ecc80ab85517e9fa143bec859",
+    "/images/events/sexxxess-night-warsaw/gallery-1.jpg": "0eb310b4a889f2e6ed2c8e96c893edfd2771b4788b1317661082d8b6eaceef5b",
+    "/images/events/sexxxess-night-warsaw/gallery-2.jpg": "22ea3cf5e9df500dfdbfbdfdf8366f418cbb18ad8d55384f4063d54dbfc7e362",
+    "/images/events/sexxxess-night-warsaw/gallery-3.jpg": "36afce2b9dec4d81fa604f2aa454e146fd79f5896b6a5711c367cc3947aa38da",
+    "/images/events/sexxxess-night-warsaw/gallery-4.jpg": "57bf0f38d43548c7927c68babb3af2224247a890b8595e11ff46c92d9ff3844a",
+    "/images/events/sexxxess-night-warsaw/gallery-5.jpg": "a46a1510be58ffe237dd582b3d8907a53bb97dc1682525abc65a5431f6194c9a",
+    "/media/partners/weexpert.png": "f77293608b3f79f49bedd36e709ed37a37c6a20bd7bd9e1081677be30104100a",
+    "/media/partners/fotando.png": "af6baa553b79e6c392f43c15336627b88b707718815742bbb07ae4b6dbabefe7",
+    "/media/partners/zubr.png": "824d1a543366e695df31b812934b0bd52b0f6f6650aa207c1a5897e68e976f51",
+    "/images/events/dating-is-dead-localie/alex-localie-talk.webp": "ab2be9005589e7c8ddf9b217843cac749e38e20fddc369731267e4c44939b3e8",
+    "/media/partners/localie.svg": "ecbb0b83a21a8e1e7ac8da8ffa260ea30773511c4475182cc4c528ab10af708f",
+    "/media/partners/inspirexchange.svg": "59323a10530b664dcb7d37c3f6b1fe26f2da7aa04b7402e0532dc901beb21466",
+    "/media/partners/guide.png": "80517bd9fb9a0abd6bdd4d24b64098081b5e3fcf54d067d773fc932c7c4e041e",
+    "/media/partners/svaha.svg": "2a1692dd7f26e2067bd5078301b9726213437fa9cac27b3b97438ee4dce21517",
+    "/media/logos/evi-safety-technology.jpg": "7a1581c0266a99705bb3bfa57517fb66ca0fb24e920af301b1abe54a36df5a84",
+    "/media/logos/bear-grid.svg": "6f78fdfd3cbceda394ec49af062ec96e09b8470590e6e12fb8899c0ea10ff0e1",
+    "/media/logos/yes-delft.jpg": "d6e83abae705ae7b47dd24026d19ea3695933b412e14f85d0da205568791e469",
+    "/media/logos/the-hague-tech.png": "39c355b75ae26e1b3fbcbd070592e35f50742fbeb8c0825d259bca192897faf4",
+    "/media/logos/hsd-security-delta.jpg": "570083b16842e9636197a92dbcd44f4c4896c14bc3f295f74e029f6ebc3e09ae",
+    "/media/logos/global-jewry.webp": "03bb118974a7411765e24d69438f0dfed12006272d7cef09d531f65cd39e6533",
+    "/media/logos/paideia.png": "868815759ec8d7ae2b1cb32249363e922e75bbe6bbdbb86c46f81991120211bb",
+    "/media/logos/anu-museum.jpg": "ab6af07b05f491be9bfa3f9c30e82ed710ca0645a6aec95abae9e37199d04b61",
+    "/media/logos/american-jewish-university.svg": "3a36cdfa15a7fbad24c24bf6f119d694883852c24e6bf35fa89146827bac9c84",
+    "/media/logos/hillel-international.svg": "13f5d6af83bab7ec53887c74a510bfd5c9f66acaa699e28d1ce3efac9ee03476",
+    "/media/logos/spbsu.svg": "59ad10c473e177264292d979fdea2ae1d7b99ad62729c913728713f2e8f6d9b4",
+    "/media/logos/erasmus-university-rotterdam.svg": "30e929aae80598beb2f4dd0404740a12871966a7476d9e2d7d22c21e14d0199e",
+    "/media/logos/yad-vashem.svg": "32de3c8b38fa8166da916d77c31934eae6e6fa7e9b9a11e634e0d3f56845c066",
+    "/media/trips/hoge-veluwe-bridge.webp": "c7235b1b0adfcf06e92fb47da145f4597f607678e1c0e910fd6c0056da928174"
+  },
+  "provenance": {
+    "/media/trips/hoge-veluwe-bridge.webp": "IMG_2678.HEIC, owner photo library, 2023-08-13",
+    "/images/events/dating-is-dead-localie/alex-localie-talk.webp": "IMG_8333.JPG, owner photo library, matched to Localie Hub Amsterdam",
+    "/images/events/megathon-amsterdam/startup-track.webp": "Owner-supplied TAG photograph of the MEGATHON finals. Public export without screenshot metadata."
+  }
+}

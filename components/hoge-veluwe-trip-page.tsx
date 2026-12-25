@@ -30,14 +30,14 @@ const dates = [
 ] as const;
 
 const gallery = [
-  { src: "/media/trips/IMG_1971.jpeg", width: 720, height: 1280 },
-  { src: "/media/trips/IMG_1965.jpeg", width: 864, height: 1536 },
-  { src: "/media/trips/IMG_1955.jpeg", width: 720, height: 1280 },
-  { src: "/media/trips/IMG_1946.jpeg", width: 1152, height: 1536 },
-  { src: "/media/trips/IMG_2678.jpeg", width: 1152, height: 1536 },
-  { src: "/media/trips/IMG_2680.jpeg", width: 1536, height: 1152 },
-  { src: "/media/trips/IMG_2683.jpeg", width: 1152, height: 1536 },
-  { src: "/media/trips/IMG_2677.jpeg", width: 1152, height: 1536 },
+  { src: "/media/trips/IMG_1971.jpeg", ru: "Посетитель рядом с фигурой волка", en: "A visitor beside a wolf exhibit", width: 720, height: 1280 },
+  { src: "/media/trips/IMG_1965.jpeg", ru: "Участник поездки в стеклянной кабине", en: "A visitor inside a glass booth", width: 864, height: 1536 },
+  { src: "/media/trips/IMG_1955.jpeg", ru: "Посетитель рассматривает пейзаж в музее Крёллер-Мюллер", en: "A visitor studying a landscape at the Kröller-Müller Museum", width: 720, height: 1280 },
+  { src: "/media/trips/IMG_1946.jpeg", ru: "Скульптура шагающего человека в музейном зале", en: "Sculpture of a walking figure in the museum gallery", width: 1152, height: 1536 },
+  { src: "/media/trips/hoge-veluwe-bridge.webp", ru: "Два человека на деревянном мостике в лесу Хоге-Велюве", en: "Two visitors on a wooden footbridge in the Hoge Veluwe forest", width: 1152, height: 1536 },
+  { src: "/media/trips/IMG_2680.jpeg", ru: "Прогулка вдоль воды в парке Хоге-Велюве", en: "Two visitors walking along the water in Hoge Veluwe", width: 1536, height: 1152 },
+  { src: "/media/trips/IMG_2683.jpeg", ru: "Дорожка через пустошь под облачным небом", en: "A path across the heath under a cloudy sky", width: 1152, height: 1536 },
+  { src: "/media/trips/IMG_2677.jpeg", ru: "Участники поездки на мостике у сосен", en: "Visitors on a footbridge among pine trees", width: 1152, height: 1536 },
 ] as const;
 
 export function HogeVeluweTripPage({locale = "ru"}: {locale?:Locale}) {
@@ -46,7 +46,7 @@ export function HogeVeluweTripPage({locale = "ru"}: {locale?:Locale}) {
   const archived = dates.every(item => item.iso < today);
   return linkBrandMentions(localizeTree((
     <main lang={locale} className="bg-white text-ink">
-      <SiteHeader contentLanguage={locale} />
+      <SiteHeader contentLanguage={locale} transparentAtTop={false} />
 
       <section className="relative min-h-[68svh] overflow-hidden bg-ink text-white">
         <Image src="/media/alex/alex-travel-01.jpg" alt="Поездка с Алексом Линдхольмом" fill priority sizes="100vw" className="object-cover object-[55%_50%]" />
@@ -112,7 +112,7 @@ export function HogeVeluweTripPage({locale = "ru"}: {locale?:Locale}) {
           <div className="mt-7 columns-2 gap-3 lg:columns-4">
             {gallery.map((image) => (
               <div key={image.src} className="mb-3 break-inside-avoid overflow-hidden rounded-sm bg-white/5">
-                <Image src={image.src} alt="" width={image.width} height={image.height} sizes="(min-width: 1024px) 25vw, 50vw" className="h-auto w-full" />
+                <Image src={image.src} alt={image[locale]} width={image.width} height={image.height} sizes="(min-width: 1024px) 25vw, 50vw" className="h-auto w-full" />
               </div>
             ))}
           </div>

@@ -17,8 +17,12 @@ export const companyLinks: ReadonlyArray<{ names: readonly string[]; url: string
   {
     "names": [
       "Localie Hub Amsterdam",
-      "Localie Hub",
-      "Locali Hub",
+      "Localie Hub"
+    ],
+    "url": "https://hub.localie.co/amsterdam"
+  },
+  {
+    "names": [
       "Localie"
     ],
     "url": "https://localie.co/"
@@ -47,7 +51,7 @@ export const companyLinks: ReadonlyArray<{ names: readonly string[]; url: string
       "Bear Grid",
       "BearGrid"
     ],
-    "url": "https://www.beargridsolutions.com/"
+    "url": "https://beargridsolutions.com/"
   },
   {
     "names": [
@@ -70,9 +74,10 @@ export const companyLinks: ReadonlyArray<{ names: readonly string[]; url: string
   },
   {
     "names": [
-      "DAY42"
+      "DAY42",
+      "European Builders"
     ],
-    "url": "https://www.day42.co/"
+    "url": "https://www.europeanbuilders.co/"
   },
   {
     "names": [
@@ -806,7 +811,7 @@ export const companyLinks: ReadonlyArray<{ names: readonly string[]; url: string
     "names": [
       "TAG"
     ],
-    "url": "https://tag.space/"
+    "url": "https://www.tag.space/"
   },
   {
     "names": [
@@ -825,7 +830,7 @@ export const companyLinks: ReadonlyArray<{ names: readonly string[]; url: string
     "names": [
       "GUIDE"
     ],
-    "url": "https://www.guide-dating.com/en"
+    "url": "https://www.guide-match.com/en"
   },
   {
     "names": [

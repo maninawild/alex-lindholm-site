@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "node scripts/check-public-build.mjs && node scripts/check-public-media.cjs",
     "start": "next start",
     "import:url": "node scripts/import-article-url.mjs",
     "import:telegram": "node scripts/import-telegram-html.mjs",
@@ -42,6 +43,7 @@
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.1.1",
     "postcss": "latest",
+    "sharp": "0.35.6",
     "tailwindcss": "^3.4.17",
     "typescript": "latest"
   }

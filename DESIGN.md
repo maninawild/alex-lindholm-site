@@ -1,6 +1,6 @@
 # Alex Lindholm — design canon
 
-Updated 8 December 2026. This is the working canon for incremental changes, not a mandate to redesign every existing page. Preserve approved content and established identity. Article rules below implement Alex’s request to make reading the primary activity.
+Updated 25 December 2026. This is the working canon for incremental changes, not a mandate to redesign every existing page. Preserve approved content and established identity. Article rules below implement Alex’s request to make reading the primary activity.
 
 ## Identity and hierarchy
 
@@ -42,6 +42,15 @@ Shared route: `app/articles/[slug]/page.tsx`. Typography: scoped `.article-readi
 ## Photography and captions — approved, 20 November 2026
 
 Approved by Alex on 20 November 2026; applied to the six affected photographs on the Speaking page. Use intrinsic image dimensions for full-frame editorial photographs, without fixed-height dark letterboxing. Put functional captions on a separate solid white surface with dark text. Keep photographic overlays only where their contrast is explicitly checked against the actual image and their computed gradient exists. Apply through scoped photo components rather than a global object-fit change. Preserve existing photo files and prior per-image approval rules.
+
+## Event photos and partner links
+
+- Confirm the event, date, permission and credit against the original. Ask Alex about uncertain matches before publishing. Retain the original privately, remove embedded location data from public exports, and commit every public file along with its references.
+- Use one genuine cover. Keep only distinct, verified photographs in galleries. A clearly identified poster can introduce an event. Omit the gallery when there are no other confirmed photos. Decorative backgrounds, program cards and generic article diagrams cannot stand in for photographs.
+- Inspect the full frame and all four edges. Verify localized descriptions, the homepage card, the event page, the sharing preview and structured data against the same approved files. Serve changed images at a fresh URL and preserve incoming page links.
+- Check every organization against its official website. Confirm the mark at its actual display size on the intended background. Provide its visible name and an accessible, focusable link to the specific destination. Keep organizer links separate from event navigation.
+- Record reviewed paths, order, official URLs, credit and file SHA-256 values in `scripts/reviewed-media.json`. Inspect the actual new images before changing any entry. Never refresh the manifest automatically after a failing test.
+- `npm run build` checks the emitted EN/RU HTML, photo assignments, decoded local media, logo links, sitemap and metadata. Before release, review phone, tablet and desktop screenshots and check the external URLs. After release, verify final URLs and images on the public domain. Record external challenges separately from broken internal assets.
 
 ## Publication and localization — required, 1 December 2026
 

@@ -42,12 +42,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ]));
 
   const allRoutes = Array.from(new Set([...routes, ...routes.map(route => localizedHref(route, "ru"))]));
-  const publicPages: MetadataRoute.Sitemap = allRoutes.map((route) => ({
-    url: `${baseUrl}${route}`,
-    ...(localizedHref(route.replace(/^\/ru(?=\/|$)/,"") || "/","ru") !== (route.replace(/^\/ru(?=\/|$)/,"") || "/") ? {alternates:{languages:{en:`${baseUrl}${route.replace(/^\/ru(?=\/|$)/,"") || "/"}`,ru:`${baseUrl}${localizedHref(route.replace(/^\/ru(?=\/|$)/,"") || "/","ru")}`}}} : {}),
-    changeFrequency: route === "/" ? "weekly" : "monthly",
-    priority: route === "/" ? 1 : 0.75,
-  }));
+  const eventImages = new Map(events.map(event => [
+    `/events/${event.slug}`,
+    [event.coverImage, ...event.galleryImages].map(src => `${baseUrl}${src}`),
+  ]));
+  const publicPages: MetadataRoute.Sitemap = allRoutes.map((route) => {
+    const en = route.replace(/^\/ru(?=\/|$)/, "") || "/";
+    const ru = localizedHref(en, "ru");
+    return {
+      url: `${baseUrl}${route}`,
+      ...(ru !== en ? { alternates: { languages: { en: `${baseUrl}${en}`, ru: `${baseUrl}${ru}` } } } : {}),
+      images: eventImages.get(en),
+      changeFrequency: route === "/" ? "weekly" : "monthly",
+      priority: route === "/" ? 1 : 0.75,
+    };
+  });
 
   const articles: MetadataRoute.Sitemap = indexable.map((article) => {
     const translations = getArticleTranslations(article,indexable);
