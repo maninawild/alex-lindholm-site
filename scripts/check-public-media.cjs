@@ -2,7 +2,7 @@
 // No remote requests here. Verify external destinations separately after deploy.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const path = require('node:path');
+const { publicOutput } = require('./public-output.cjs');
 const sharp = require('sharp');
 const { parse } = require('next/dist/compiled/node-html-parser');
 const { digest, loadSource } = require('./validate-publication.cjs');
@@ -10,7 +10,6 @@ const approved = require('./reviewed-media.json');
 const { events } = loadSource('data/events.ts');
 const { eventMedia } = loadSource('data/event-media.ts');
 const { officialCompanyUrl } = loadSource('data/company-links.ts');
-const root = '.next/server/app';
 const origin = 'https://www.axlindholm.nl';
 
 function source(value) {
@@ -34,9 +33,9 @@ function checkBrand(doc, name) {
   assert.equal(source(a.querySelector('img')?.getAttribute('src')), expected.src, name);
 }
 
-function checkPages(locale, sitemap) {
+function checkPages(locale, sitemap, resolve) {
   const prefix = locale === 'ru' ? 'ru/' : '';
-  const read = file => parse(fs.readFileSync(path.join(root, file + '.html'), 'utf8'));
+  const read = file => parse(fs.readFileSync(resolve(file + '.html'), 'utf8'));
   const home = read(prefix ? 'ru' : 'index');
   const cards = home.querySelector('#credibility');
   assert.equal(cards.querySelectorAll('[data-brand]').length, approved.home.length);
@@ -92,10 +91,10 @@ function checkPages(locale, sitemap) {
   assert(gallery.every(i => i.getAttribute('alt')?.trim()), 'Missing trip description');
 }
 
-async function checkFile(file) {
+async function checkFile(file, resolve) {
   if (file.startsWith('https://')) return;
   const local = file.startsWith('/_next/') ? '.next' + file.slice(6)
-    : file.endsWith('/opengraph-image') ? root + file + '.body' : 'public' + file;
+    : file.endsWith('/opengraph-image') ? resolve(file.slice(1) + '.body') : 'public' + file;
   try {
     const bytes = fs.readFileSync(local);
     if (approved.assets[file]) checkPin(file, bytes);
@@ -112,13 +111,14 @@ async function checkFile(file) {
 }
 
 async function main() {
-  const xml = fs.readFileSync(path.join(root, 'sitemap.xml.body'), 'utf8');
+  const { names, resolve } = publicOutput();
+  const xml = fs.readFileSync(resolve('sitemap.xml.body'), 'utf8');
   const sitemap = new Map();
   for (const [entry, url] of xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>[\s\S]*?<\/url>/g)) {
     sitemap.set(url, Array.from(entry.matchAll(/<image:loc>([^<]+)<\/image:loc>/g), m => m[1]));
   }
-  checkPages('en', sitemap);
-  checkPages('ru', sitemap);
+  checkPages('en', sitemap, resolve);
+  checkPages('ru', sitemap, resolve);
   const files = new Set();
   let pages = 0;
   function collect(raw) {
@@ -126,9 +126,9 @@ async function main() {
     assert.doesNotMatch(file, /\/(?:placeholder|dummy|default)\.|\/dating-is-dead-locali\/|\/megathon-amsterdam\/gallery-/i);
     files.add(file);
   }
-  for (const name of fs.readdirSync(root, { recursive: true })) {
+  for (const name of names) {
     if (!name.endsWith('.html') || /^(?:_|private\/|api\/)/.test(name)) continue;
-    const html = fs.readFileSync(path.join(root, name), 'utf8').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+    const html = fs.readFileSync(resolve(name), 'utf8').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
     assert.doesNotMatch(html, /\bLocali Hub\b/i, name);
     pages++;
     for (const [tag] of html.matchAll(/<(?:img|source|video|meta|link)\b[^>]*>/gi)) {
@@ -148,7 +148,7 @@ async function main() {
   for (const file of Object.keys(approved.assets)) assert(files.has(file), 'Reviewed asset missing ' + file);
   const queue = [...files];
   await Promise.all(Array.from({ length: 4 }, async () => {
-    while (queue.length) await checkFile(queue.pop());
+    while (queue.length) await checkFile(queue.pop(), resolve);
   }));
   const external = [...files].filter(f => f.startsWith('https:'));
   console.log(`Public media verified on ${pages} pages. Decoded ${files.size - external.length} files. External checks pending: ${external.length}.`);

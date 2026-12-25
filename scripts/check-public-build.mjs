@@ -1,11 +1,11 @@
 // Run after next build. Check the actual emitted public HTML without contacting a live site.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { publicOutput } from "./public-output.cjs";
 
-const root = ".next/server/app";
+const { resolve } = publicOutput();
 const origin = "https://www.axlindholm.nl";
-const xml = readFileSync(join(root, "sitemap.xml.body"), "utf8");
+const xml = readFileSync(resolve("sitemap.xml.body"), "utf8");
 const pages = new Map();
 for (const [entry, location] of xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>[\s\S]*?<\/url>/g)) {
   const url = new URL(location);
@@ -22,7 +22,7 @@ assert(pages.has(origin + "/") && pages.has(origin + "/ru"), "Both homepages mus
 
 for (const [href, translations] of pages) {
   const path = new URL(href).pathname;
-  const html = readFileSync(join(root, (path === "/" ? "index" : path.slice(1)) + ".html"), "utf8");
+  const html = readFileSync(resolve((path === "/" ? "index" : path.slice(1)) + ".html"), "utf8");
   const head = html.split("</head>", 1)[0];
   const canonical = head.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
   assert(canonical && new URL(canonical).href === href, `Canonical: ${path}`);

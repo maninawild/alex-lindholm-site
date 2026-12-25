@@ -27,3 +27,28 @@ test('an arrow with no link or an incorrect Localie landing page cannot pass', (
 test('image optimizer and deployment query strings resolve to the original path', () => {
   assert.equal(source('/_next/image?url=%2Fmedia%2Fexample.webp%3Fdpl%3Ddemo&amp;w=640&amp;q=75'), '/media/example.webp');
 });
+
+test('both local and adapter layouts expose the same emitted files', () => {
+  const path = require('node:path');
+  const { publicOutput } = require('./public-output.cjs');
+  const dir = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'site-output-'));
+  try {
+    for (const layout of ['plain', 'adapter']) {
+      const root = path.join(dir, layout);
+      const files = ['index.html', 'ru/events/example.html', 'sitemap.xml.body', 'links/opengraph-image.body'];
+      for (const name of files) {
+        const kind = name.endsWith('.html') ? 'APP_PAGE' : 'APP_ROUTE';
+        const folder = layout === 'plain' ? 'app' : `route-cache/${kind}/owner/$`;
+        const file = path.join(root, folder, name);
+        fs.mkdirSync(path.dirname(file), { recursive: true });
+        fs.writeFileSync(file, name);
+      }
+      const output = publicOutput(root);
+      assert.deepEqual([...output.names].sort(), files.sort());
+      for (const name of files) assert.equal(fs.readFileSync(output.resolve(name), 'utf8'), name);
+      assert.throws(() => output.resolve('absent.html'), /Missing prerendered/);
+    }
+  } finally {
+    fs.rmSync(dir, { recursive: true });
+  }
+});
