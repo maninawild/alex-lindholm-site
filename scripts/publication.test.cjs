@@ -12,7 +12,7 @@ test('JEvents articles use their editorial reading times and existing readingTim
     'shvetsiya-s-evrejskim-aktsentom-chast-vtoraya-skandinavskij-kompromiss-stokgolma': 8,
     'shvetsiya-s-evrejskim-aktsentom-chast-tretya-natsionalnyj-harakter-shvedov': 12,
   };
-  const reprints = getAllArticles().filter(article => article.source === 'JEvents Петербург');
+  const reprints = getAllArticles().filter(article => article.language === 'ru' && article.source === 'JEvents Петербург');
   assert.deepEqual(Object.fromEntries(reprints.map(article => [article.slug, article.readingTime])), expected);
   const original = getArticleBySlug('startup-visa-rejected-netherlands-2026-ru');
   assert.equal(original.readingTime, Math.ceil(original.body.split(/\s+/).length / 170));

@@ -37,17 +37,17 @@ robots: "noindex"
 
 Для удобства чтения мы разделили текст на несколько разделов:
 
-- ***[Ленинградское детство](chrome-error://chromewebdata/#part_1_detstvo)***
-- ***[«Почти евреи» или нам нужна новая идеология](chrome-error://chromewebdata/#part_2_ideologiya)***
-- ***[Израиль: пельмени кошерные, пельмени некошерные!](chrome-error://chromewebdata/#part_3_israel)***
-- ***[Община. «А мы вот тут… евреи»](chrome-error://chromewebdata/#part_4_obshina)***
-- ***[Как я оказался на кладбище.](chrome-error://chromewebdata/#part_5_kladbishe)***
+- **[Ленинградское детство](#part_1_detstvo)**
+- **[«Почти евреи» или нам нужна новая идеология](#part_2_ideologiya)**
+- **[Израиль: пельмени кошерные, пельмени некошерные!](#part_3_israel)**
+- **[Община. «А мы вот тут… евреи»](#part_4_obshina)**
+- **[Как я оказался на кладбище.](#part_5_kladbishe)**
 
 Интервью с Аркадием Масенжником подготовили волонтёры: [Алекс Линдхольм](/ru/articles/authors/alex-lindholm), [Алина Новикова](https://jevents.ru/author/alina-novikova/) и фотограф Евгения Тальковская.
 
 ![img\_20481](/media/articles/jevents/intervyu-s-arkadiem-masenzhnikom/fa6fe7e48d90-IMG_20481.jpg)
 
-# Ленинградское детство
+# Ленинградское детство {#part_1_detstvo}
 
 **Лёша: Аркадий Михайлович, расскажите про ваше детство? Мальчик Аркаша – кто это?**
 
@@ -257,7 +257,7 @@ robots: "noindex"
 
 ![img\_1797](/media/articles/jevents/intervyu-s-arkadiem-masenzhnikom/ab29a4c47dd2-IMG_1797.jpg)
 
-# «Почти евреи» или нам нужна новая идеология.
+# «Почти евреи» или нам нужна новая идеология. {#part_2_ideologiya}
 
 **Алина: Что может объединить разобщённых евреев сегодня, создать новую общность, в условиях, когда нет больше угнетения?**
 
@@ -495,7 +495,7 @@ robots: "noindex"
 
 ![img\_2036](/media/articles/jevents/intervyu-s-arkadiem-masenzhnikom/c36232a01fd2-IMG_2036-1.jpg)
 
-# Израиль: пельмени кошерные, пельмени некошерные!
+# Израиль: пельмени кошерные, пельмени некошерные! {#part_3_israel}
 
 **Лёша: Почему вы уехали в Израиль?**
 
@@ -723,7 +723,7 @@ robots: "noindex"
 
 ![img\_2021-1](/media/articles/jevents/intervyu-s-arkadiem-masenzhnikom/13bd17c9c33e-IMG_2021.1.jpg)
 
-# Община. «А мы вот тут… евреи»
+# Община. «А мы вот тут… евреи» {#part_4_obshina}
 
 **Лёша: К чему вы приехали?**
 
@@ -793,7 +793,7 @@ robots: "noindex"
 
 ![img\_1919](/media/articles/jevents/intervyu-s-arkadiem-masenzhnikom/23f63599d4f2-IMG_1919.jpg)
 
-# Как я оказался на кладбище.
+# Как я оказался на кладбище. {#part_5_kladbishe}
 
 **Лёша: Аркадий Михайлович, расскажите, как вы оказались на кладбище? (все смеются). Я слышал, это целая история.**
 
