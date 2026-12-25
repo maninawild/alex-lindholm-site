@@ -112,6 +112,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
   if (!article) notFound();
 
+  const isJEvents = article.source === "JEvents Петербург";
   const allArticles = getAllArticles().filter(item => item.language === article.language);
   const swedenSeries = article.source === "JEvents Петербург" && article.slug.startsWith("shvetsiya-s-evrejskim-aktsentom-")
     ? allArticles.filter(item => item.source === article.source && item.slug.startsWith("shvetsiya-s-evrejskim-aktsentom-")).reverse()
@@ -186,7 +187,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             {article.title}
           </h1>
           <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm leading-6 text-graphite/70">
-            <Link className="font-medium text-ink hover:text-electric" href={localizedHref(insightAuthorHref(), article.language)}>{article.source === "JEvents Петербург" ? "Алекс Линдхольм" : "Alex Lindholm"}</Link>
+            <Link className="font-medium text-ink hover:text-electric" href={localizedHref(insightAuthorHref(), article.language)}>{isJEvents && ru ? "Алекс Линдхольм" : "Alex Lindholm"}</Link>
             <span aria-hidden="true">·</span>
             <time dateTime={article.originalDate || article.date}>{formatArticleDate(article.originalDate || article.date, article.language)}</time>
             <span aria-hidden="true">·</span>
@@ -196,12 +197,20 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             <span>{ru ? "Русский" : "English"}{isTranslation ? (ru ? " · перевод с английского" : " · translated from Russian") : (ru ? " · оригинал" : " · original")}</span>
             <LanguageSwitcher currentArticle={article} translations={translations} />
           </div>
+          {isJEvents && article.sourceUrl ? (
+            <p className="mt-2 text-sm leading-6 text-graphite/75">
+              {ru ? "Впервые опубликовано на " : "First published by "}
+              <a href={article.sourceUrl} className="text-electric underline underline-offset-4">
+                {ru ? "JEvents Петербург" : "JEvents St Petersburg"}
+              </a>
+            </p>
+          ) : null}
           <ArticleShare title={article.title} url={absoluteUrl(article.href)} locale={article.language} />
         </header>
 
         <div className="mx-auto max-w-[52rem] px-5 pb-12 sm:px-8 sm:pb-16">
           {(!isTelegramArticle || article.coverImage.startsWith("/media/articles/photography/commons-")) && !article.coverImage.endsWith(".svg") ? <ArticleCover article={article} /> : null}
-          <div className="article-body" id="article-body">
+          <div className={isJEvents ? "article-body jevents-photo-essay" : "article-body"} id="article-body">
             <MarkdownContent
               content={renderedArticleContent}
               actionHref={
@@ -215,7 +224,9 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           </div>
 
           <footer className="mt-10 space-y-6 border-t border-ink/10 pt-6">
-            <ContentSourceNotice article={article} translationNote={translationNote} />
+            {!isJEvents || translationNote ? (
+              <ContentSourceNotice article={article} translationNote={translationNote} hideSource={isJEvents} />
+            ) : null}
             {swedenSeries.length > 1 ? (
               <nav aria-label="Швеция с еврейским акцентом" className="flex flex-wrap gap-4 text-sm">
                 {swedenSeries.map((part, index) => (
@@ -441,17 +452,21 @@ function LanguageSwitcher({ currentArticle, translations }: { currentArticle: Ar
   ));
 }
 
-function ContentSourceNotice({ article, translationNote }: { article: ArticleSummary; translationNote?: string }) {
+function ContentSourceNotice({ article, translationNote, hideSource }: {
+  article: ArticleSummary;
+  translationNote?: string;
+  hideSource?: boolean;
+}) {
   const ru = article.language === "ru";
   return linkBrandMentions((
     <section className="article-source text-sm leading-6 text-graphite/70" aria-label={ru ? "Источник и перевод" : "Source and translation"}>
       {translationNote ? <MarkdownContent content={translationNote.replace(/^>\s?/gm, "")} /> : null}
-      <p className={translationNote ? "mt-3" : ""}>
-        <span className="font-medium text-ink">{article.source === "JEvents Петербург" ? "Впервые опубликовано на " : ru ? "Источник: " : "Source: "}</span>
+      {hideSource ? null : <p className={translationNote ? "mt-3" : ""}>
+        <span className="font-medium text-ink">{ru ? "Источник: " : "Source: "}</span>
         {article.sourceUrl ? (
           <a href={article.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-electric underline decoration-electric/25 underline-offset-4">{article.source}</a>
         ) : article.source}
-      </p>
+      </p>}
     </section>
   ));
 }
