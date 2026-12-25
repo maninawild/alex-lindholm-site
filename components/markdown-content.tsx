@@ -56,16 +56,11 @@ function renderBlock(block: string, key: number, actionHref?: string) {
     ));
   }
 
-  if (block.startsWith("### ")) {
-    return <h3 key={key}>{renderInline(block.replace(/^###\s+/, ""))}</h3>;
-  }
-
-  if (block.startsWith("## ")) {
-    return <h2 key={key}>{renderInline(block.replace(/^##\s+/, ""))}</h2>;
-  }
-
-  if (block.startsWith("# ")) {
-    return <h2 key={key}>{renderInline(block.replace(/^#\s+/, ""))}</h2>;
+  const heading = block.match(/^(#{1,3}) +([\s\S]+?)(?: \{#([a-z][a-z0-9_-]*)\})?$/);
+  if (heading) {
+    const [, markers, label, id] = heading;
+    const Heading = markers.length === 3 ? "h3" : "h2";
+    return <Heading key={key} id={id} className={id ? "scroll-mt-24" : undefined}>{renderInline(label)}</Heading>;
   }
 
   if (/^(-{3,}|\*{3,}|_{3,})$/.test(block)) {
@@ -158,7 +153,7 @@ function parseTableRow(row: string) {
 
 function renderInline(text: string) {
   const parts: React.ReactNode[] = [];
-  const pattern = /(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\[[^\]]+]\([^)]+\)|https?:\/\/[^\s)]+)/g;
+  const pattern = /(\*\*[^*]+\*\*|\*[^*]+\*|~~[^~]+~~|`[^`]+`|\[[^\]]+]\([^)]+\)|https?:\/\/[^\s)]+)/g;
   let cursor = 0;
   let match: RegExpExecArray | null;
 
@@ -170,6 +165,8 @@ function renderInline(text: string) {
       parts.push(<strong key={`${token}-${match.index}`}>{renderInline(token.slice(2, -2))}</strong>);
     } else if (token.startsWith("*")) {
       parts.push(<em key={`${token}-${match.index}`}>{renderInline(token.slice(1, -1))}</em>);
+    } else if (token.startsWith("~~")) {
+      parts.push(<del key={`${token}-${match.index}`}>{renderInline(token.slice(2, -2))}</del>);
     } else if (token.startsWith("`")) {
       parts.push(<code key={`${token}-${match.index}`}>{token.slice(1, -1)}</code>);
     } else if (token.startsWith("http")) {

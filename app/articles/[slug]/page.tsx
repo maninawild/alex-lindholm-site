@@ -114,8 +114,9 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
   const isJEvents = article.source === "JEvents Петербург";
   const allArticles = getAllArticles().filter(item => item.language === article.language);
-  const swedenSeries = article.source === "JEvents Петербург" && article.slug.startsWith("shvetsiya-s-evrejskim-aktsentom-")
-    ? allArticles.filter(item => item.source === article.source && item.slug.startsWith("shvetsiya-s-evrejskim-aktsentom-")).reverse()
+  const swedenPrefix = "shvetsiya-s-evrejskim-aktsentom-";
+  const swedenSeries = isJEvents && (article.originalSlug || article.slug).startsWith(swedenPrefix)
+    ? allArticles.filter(item => item.source === article.source && (item.originalSlug || item.slug).startsWith(swedenPrefix)).reverse()
     : [];
   const articleIndex = allArticles.findIndex((item) => item.slug === article.slug);
   const previousArticle = articleIndex >= 0 ? allArticles[articleIndex + 1] : undefined;
@@ -228,11 +229,11 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               <ContentSourceNotice article={article} translationNote={translationNote} hideSource={isJEvents} />
             ) : null}
             {swedenSeries.length > 1 ? (
-              <nav aria-label="Швеция с еврейским акцентом" className="flex flex-wrap gap-4 text-sm">
+              <nav aria-label={ru ? "Швеция с еврейским акцентом" : "Sweden with a Jewish Accent"} className="flex flex-wrap gap-4 text-sm">
                 {swedenSeries.map((part, index) => (
                   part.slug === article.slug
-                    ? <span key={part.slug} aria-current="page">Часть {index + 1}</span>
-                    : <Link key={part.slug} href={part.href} className="text-electric underline underline-offset-4">Часть {index + 1}</Link>
+                    ? <span key={part.slug} aria-current="page">{ru ? "Часть" : "Part"} {index + 1}</span>
+                    : <Link key={part.slug} href={part.href} className="text-electric underline underline-offset-4">{ru ? "Часть" : "Part"} {index + 1}</Link>
                 ))}
               </nav>
             ) : null}
