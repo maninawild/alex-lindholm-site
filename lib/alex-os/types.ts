@@ -3,6 +3,8 @@ export const alexOsProjects = [
   "inspirexchange",
   "crash-test",
   "relocating-expert",
+  "bear-grid",
+  "bess-energy",
   "personal-consulting",
   "career",
   "other",
