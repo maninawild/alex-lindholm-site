@@ -44,7 +44,7 @@ export async function runCommunityAudit() {
       const type = chat?.type === "group" || chat?.type === "supergroup" || chat?.type === "channel" ? chat.type : "unknown";
       const membership = api && identity && type !== "unknown" ? await api.getChatMember(id, identity.id).catch(() => null) : null;
       const access = communityAccess(type, membership?.status ?? "unknown", membership?.status === "restricted" && membership.is_member, readAllGroups);
-      const title = chat && "title" in chat && type !== "unknown" ? safePreview(chat.title).replace(/[\x00-\x1f\x7f]/g," ").slice(0,120) : "Unverified source";
+      const title = chat && "title" in chat && typeof chat.title === "string" && type !== "unknown" ? safePreview(chat.title).replace(/[\x00-\x1f\x7f]/g," ").slice(0,120) : "Unverified source";
       const retained = await db.from("atos_messages").select("received_at,atos_opportunities(kind,score)", { count: "exact" })
         .eq("chat_id", chat_id).in("scope", ["community","channel"]).gte("received_at", new Date(now.getTime() - 7 * DAY).toISOString())
         .order("received_at", { ascending: false }).limit(SAMPLE);
