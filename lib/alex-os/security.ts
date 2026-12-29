@@ -20,6 +20,13 @@ const managedLeadSources = {
   "personal-site": { key: "ALEX_OS_SOURCE_PERSONAL_SECRET", projects: ["personal-consulting"] },
 } as const;
 
+// Owner-facing readiness metadata; never expose keys or their values.
+export function managedLeadSourceStatuses() {
+  return Object.entries(managedLeadSources).map(([source, config]) => ({
+    source, projects: config.projects as readonly string[], configured: Boolean(process.env[config.key]),
+  }));
+}
+
 // A managed source must use its own key and can only submit its permitted projects.
 export function leadSourcePolicy(source: string) {
   if (Object.prototype.hasOwnProperty.call(managedLeadSources, source)) {
