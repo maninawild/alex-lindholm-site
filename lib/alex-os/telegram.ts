@@ -1,10 +1,11 @@
 import "server-only";
 
 import { Bot, InlineKeyboard } from "grammy";
-import { automationEnabled, containsSensitiveCategory, isAllowedProfessionalChat, isBusinessChatAllowed, projectThreads, requireEnv, telegramAdminIds, telegramAdminUsernames } from "./config";
+import { automationEnabled, containsSensitiveCategory, allowedProfessionalChatIds, excludedChatIds, isAllowedProfessionalChat, isBusinessChatAllowed, projectThreads, requireEnv, telegramAdminIds, telegramAdminUsernames } from "./config";
 import { alexOsDb, ingestLead, setLeadStatus, writeAudit } from "./db";
 import { triageMessage, projectFor, safePreview, shouldNotifyImmediately } from "./triage";
 import type { AlexOsLead, LeadStatus } from "./types";
+import { permittedCommunityIds, type CommunityAuditRow } from "./community-audit-model";
 
 let bot: Bot | null = null;
 
@@ -112,13 +113,35 @@ export function alexOsBot() {
       `Business connection: ${(connections.count ?? 0) > 0 ? "YES" : "NO"}`,
       `Webhook: ${webhook ? (webhook.url ? "configured" : "not configured") : "unknown"} · pending: ${webhook?.pending_update_count ?? "unknown"}`,
       `Received messages: ${messages.count ?? 0}`,
-      `Community monitoring: ${(process.env.ALEX_OS_ALLOWED_CHAT_IDS ?? "").split(",").filter(id => id.trim()).length} permitted chats`,
+      `Community monitoring: ${permittedCommunityIds(allowedProfessionalChatIds(), excludedChatIds()).length} permitted chats`,
       `Leads HQ: ${process.env.ALEX_OS_LEADS_HQ_CHAT_ID ? "separate chat" : "private owner chat"}`,
       `Publishing: ${process.env.ALEX_OS_PUBLISHING_ENABLED === "true" ? "ON" : "OFF"}`,
       "Business connection does not provide account subscriptions or historical messages.",
       `Needs reply: ${unanswered.count ?? 0}`,
       `Opportunities: ${opportunities.count ?? 0}`,
       "Paid AI API: OFF",
+    ].join("\n"));
+  });
+
+  bot.command("audit", async (ctx) => {
+    if (ctx.chat.type !== "private" || !isAdmin(ctx.from) || String(ctx.chat.id) !== process.env.ALEX_OS_OWNER_CHAT_ID) return;
+    const ids = permittedCommunityIds(allowedProfessionalChatIds(), excludedChatIds());
+    const audit = await alexOsDb().from("atos_audit_log").select("created_at,payload")
+      .eq("event_type","runtime.community_audit").order("created_at",{ ascending: false }).limit(1).maybeSingle();
+    if (audit.error) {
+      await ctx.reply("Аудит пока недоступен. Отсутствие результата не означает отсутствие сообщений.");
+      return;
+    }
+    const rows = (Array.isArray(audit.data?.payload?.rows) ? audit.data.payload.rows as CommunityAuditRow[] : [])
+      .filter(row => ids.includes(row.chat_id)).sort((a,b) => b.high_sample - a.high_sample || b.matched_sample - a.matched_sample);
+    const labels = { eligible: "чтение возможно", limited: "ограниченные обновления", "not-member": "бот не участник", unknown: "доступ не подтверждён" };
+    await ctx.reply([
+      "Аудит разрешённых сообществ",
+      `Разрешено: ${ids.length} · проверено: ${rows.length}`,
+      ...(ids.length === 0 ? ["Нет разрешённых источников. Подписки личного аккаунта и история не импортированы."] : []),
+      ...rows.slice(0,8).map(row => `• ${safePreview(row.title).slice(0,70)}: ${labels[row.access] ?? "не проверено"}; совпадений ${row.matched_sample}/${row.sampled} в выборке`),
+      "Отсутствие данных не означает низкую ценность сообщества. Ничего не публикую.",
+      "Полный отчёт: https://www.axlindholm.nl/private/telegram-os",
     ].join("\n"));
   });
 
