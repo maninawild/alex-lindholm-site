@@ -38,7 +38,7 @@ export async function deliverPendingLeads(batchSize = 10) {
 }
 
 export async function publishDueDrafts(limit = 10) {
-  if (!automationEnabled()) return { published: 0, disabled: true };
+  // Publishing is a separate, owner-approved capability. Keep it off during dry runs.\n  if (!automationEnabled() || process.env.ALEX_OS_PUBLISHING_ENABLED !== "true") {\n    return { published: 0, disabled: true };\n  }
   const { data, error } = await alexOsDb().from("atos_content_drafts")
     .select("id,target_chat_id,text,publish_attempts").not("approved_at", "is", null)
     .in("status", ["approved", "scheduled", "failed"])
