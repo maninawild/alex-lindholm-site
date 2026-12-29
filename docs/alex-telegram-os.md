@@ -46,6 +46,7 @@ Never paste values into chat or commit them. Configure them as Vercel Sensitive 
 | `CRON_SECRET` | Vercel schedule route authentication |
 | `ALEX_OS_AUTOMATION_ENABLED` | Emergency switch; must be exactly `true`, default/off otherwise |
 | `ALEX_OS_AI_ENABLED` | Feature flag only; keep `false`. No AI provider is wired |
+| `ALEX_OS_PUBLISHING_ENABLED` | Independent publishing switch; unset/false during dry runs. Enable explicitly only after the owner approves channel publishing. |
 
 ## Owner-only Telegram activation
 
@@ -65,6 +66,10 @@ Never paste values into chat or commit them. Configure them as Vercel Sensitive 
 - `X-Alex-Signature`: hex HMAC-SHA256 of `<timestamp>.<raw-json-body>`.
 
 Required body fields are `source`, `external_id`, and `project`. Project is one of `bulgaria`, `inspirexchange`, `crash-test`, `relocating-expert`, `personal-consulting`, `career`, `other`. Optional fields: `name`, `email`, `phone`, `message`, `source_url`, and an object `metadata`.
+
+## Dry-run publishing test
+
+Run `node --test scripts/alex-os-publishing.test.mjs` to verify default-off publishing, the global kill switch and empty-queue handling without Telegram or database network calls.
 
 ## Security and operations
 
