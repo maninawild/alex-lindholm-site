@@ -12,7 +12,7 @@ function parseIdList(value: string | undefined) {
 }
 
 export function automationEnabled() {
-  return process.env.ALEX_OS_AUTOMATION_ENABLED === "true";
+  return process.env.ALEX_OS_AUTOMATION_ENABLED === "true" && process.env.VERCEL_ENV !== "preview" && Boolean(process.env.ALEX_OS_OWNER_CHAT_ID);
 }
 
 export function aiEnabled() {
