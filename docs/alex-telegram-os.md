@@ -36,7 +36,7 @@ Never paste values into chat or commit them. Configure them as Vercel Sensitive 
 | `ALEX_OS_TELEGRAM_ADMIN_IDS` | Comma-separated owner/admin Telegram user IDs |
 | `ALEX_OS_OWNER_CHAT_ID` | Private briefing/reminder destination |
 | `ALEX_OS_LEADS_HQ_CHAT_ID` | Private forum supergroup ID |
-| `ALEX_OS_LEADS_TOPIC_IDS` | JSON mapping of the seven project keys to topic IDs |
+| `ALEX_OS_LEADS_TOPIC_IDS` | JSON mapping of the nine project keys to topic IDs |
 | `ALEX_OS_ALLOWED_CHAT_IDS` | Only professional communities/business chats the owner approved |
 | `ALEX_OS_EXCLUDED_CHAT_IDS` | Family, medical, legal and other excluded chat IDs; exclusion wins |
 | `ALEX_OS_SENSITIVE_KEYWORDS` | Optional extra category guard, comma-separated |
@@ -65,7 +65,7 @@ Never paste values into chat or commit them. Configure them as Vercel Sensitive 
 - `X-Alex-Timestamp`: Unix milliseconds (five-minute replay window);
 - `X-Alex-Signature`: hex HMAC-SHA256 of `<timestamp>.<raw-json-body>`.
 
-Required body fields are `source`, `external_id`, and `project`. Project is one of `bulgaria`, `inspirexchange`, `crash-test`, `relocating-expert`, `personal-consulting`, `career`, `other`. Optional fields: `name`, `email`, `phone`, `message`, `source_url`, and an object `metadata`.
+Required body fields are `source`, `external_id`, and `project`. Project is one of `bulgaria`, `inspirexchange`, `crash-test`, `relocating-expert`, `bear-grid`, `bess-energy`, `personal-consulting`, `career`, `other`. Optional fields: `name`, `email`, `phone`, `message`, `source_url`, and an object `metadata`.
 
 ## Dry-run publishing test
 
