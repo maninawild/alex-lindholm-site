@@ -3,6 +3,7 @@ import { PrivateAccessGate } from "@/components/private/private-access-gate";
 import { aiEnabled, automationEnabled, allowedProfessionalChatIds } from "@/lib/alex-os/config";
 import { alexOsDb } from "@/lib/alex-os/db";
 import { managedLeadSourceStatuses } from "@/lib/alex-os/security";
+import { privateContactConfigured } from "@/lib/alex-os/contact-intake";
 import { alexOsBot } from "@/lib/alex-os/telegram";
 import { getPrivateAdminSession } from "@/lib/private-access/session";
 import { approveDraftAction, createDraftAction, createReminderAction, updateLeadStatusAction } from "./actions";
@@ -98,6 +99,7 @@ export default async function AlexTelegramOsPage() {
                     <div><p className="font-semibold">{lead.name || "Unnamed lead"}</p><p className="mt-1 text-xs text-graphite/55">{lead.project} · {lead.source} · {new Date(lead.received_at).toLocaleString("en-GB")}</p></div>
                     <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold">{lead.status}</span>
                   </div>
+                  {lead.email || lead.phone ? <p className="mt-2 break-all text-sm text-graphite/75">{[lead.email, lead.phone].filter(Boolean).join(" · ")}</p> : null}
                   {lead.message ? <p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-graphite/75">{lead.message}</p> : null}
                   {lead.source_url && /^https?:\/\//i.test(lead.source_url) ? <a href={lead.source_url} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-sm font-semibold text-electric underline">Open original lead</a> : null}
                   <form action={updateLeadStatusAction} className="mt-4 flex flex-wrap gap-2">
@@ -146,7 +148,7 @@ function Metric({ label, value }: { label: string; value: number }) {
 async function loadDashboard() {
   const since = new Date(Date.now() - 24 * 60 * 60_000).toISOString();
   const [leads, leadCount, unanswered, opportunities, opportunityCount, drafts, draftCount, connections, messageCount, briefings, inbox, webhook, probe, sources] = await Promise.all([
-    alexOsDb().from("atos_leads").select("id,name,message,project,source,status,received_at,source_url").order("received_at", { ascending: false }).limit(50),
+    alexOsDb().from("atos_leads").select("id,name,email,phone,message,project,source,status,received_at,source_url").order("received_at", { ascending: false }).limit(50),
     alexOsDb().from("atos_leads").select("id", { count: "exact", head: true }).gte("received_at", since),
     alexOsDb().from("atos_messages").select("id", { count: "exact", head: true }).eq("needs_reply", true).is("replied_at", null),
     alexOsDb().from("atos_opportunities").select("id,kind,score,atos_messages(body)").eq("status", "new").order("score", { ascending: false }).limit(20),
@@ -159,7 +161,7 @@ async function loadDashboard() {
     alexOsDb().from("atos_messages").select("id,metadata,body").eq("needs_reply", true).is("replied_at", null).order("metadata->>priority", { ascending: true }).order("received_at").limit(15),
     Promise.resolve().then(() => alexOsBot().api.getWebhookInfo()).then(info => ({ configured: Boolean(info.url), pending: info.pending_update_count })).catch(() => null),
     alexOsDb().from("atos_audit_log").select("created_at,payload").eq("event_type", "runtime.probe").order("created_at", { ascending: false }).limit(1).maybeSingle(),
-    Promise.all(managedLeadSourceStatuses().map(async item => {
+    Promise.all([...managedLeadSourceStatuses(), { source: "axlindholm-contact", projects: ["personal-consulting", "career", "other"] as readonly string[], configured: privateContactConfigured() || (process.env.CONTACT_PROVIDER === "resend" && Boolean(process.env.RESEND_API_KEY && process.env.CONTACT_FROM)) }].map(async item => {
       const result = await alexOsDb().from("atos_leads").select("id", { count: "exact", head: true }).eq("source", item.source);
       return { ...item, received: result.error ? null : result.count ?? 0 };
     })),
