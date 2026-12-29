@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PrivateAccessGate } from "@/components/private/private-access-gate";
 import { aiEnabled, automationEnabled, allowedProfessionalChatIds } from "@/lib/alex-os/config";
 import { alexOsDb } from "@/lib/alex-os/db";
+import { managedLeadSourceStatuses } from "@/lib/alex-os/security";
 import { alexOsBot } from "@/lib/alex-os/telegram";
 import { getPrivateAdminSession } from "@/lib/private-access/session";
 import { approveDraftAction, createDraftAction, createReminderAction, updateLeadStatusAction } from "./actions";
@@ -53,6 +54,16 @@ export default async function AlexTelegramOsPage() {
             <p className="mt-2"><b>Leads delivery:</b> {process.env.ALEX_OS_LEADS_HQ_CHAT_ID ? "Separate Leads HQ chat" : "Private owner chat"}. <b>Publishing:</b> {process.env.ALEX_OS_PUBLISHING_ENABLED === "true" ? "ON" : "OFF"}.</p>
             <p className="mt-2 text-graphite/65">Business connection receives new messages in permitted private chats only. It does not import subscriptions or historic messages. No incoming activity is not proof of an empty inbox.</p>
           </div>
+          <section className={`mt-6 ${card}`}>
+            <h2 className="text-xl font-semibold">Lead source readiness</h2>
+            <div className="mt-4 divide-y divide-ink/10">
+              {data.sources.map((item) => <div key={item.source} className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm">
+                <div><p className="font-semibold">{item.source}</p><p className="text-graphite/65">{item.projects.join(", ")}</p></div>
+                <span className="text-graphite/75">{!item.configured ? "Not configured" : item.received === null ? "Configured · receipt check unavailable" : item.received > 0 ? `Received: ${item.received}` : "Configured · awaiting first receipt"}</span>
+              </div>)}
+            </div>
+            <p className="mt-2 text-xs text-graphite/65">Configured means a source credential exists, not proof of end-to-end delivery.</p>
+          </section>
           <section className={`mt-6 ${card}`}>
             <h2 className="text-xl font-semibold">Priority inbox</h2>
             <div className="mt-4 space-y-3">
@@ -121,7 +132,7 @@ function Metric({ label, value }: { label: string; value: number }) {
 
 async function loadDashboard() {
   const since = new Date(Date.now() - 24 * 60 * 60_000).toISOString();
-  const [leads, leadCount, unanswered, opportunities, opportunityCount, drafts, draftCount, connections, messageCount, briefings, inbox, webhook] = await Promise.all([
+  const [leads, leadCount, unanswered, opportunities, opportunityCount, drafts, draftCount, connections, messageCount, briefings, inbox, webhook, sources] = await Promise.all([
     alexOsDb().from("atos_leads").select("id,name,message,project,source,status,received_at,source_url").order("received_at", { ascending: false }).limit(50),
     alexOsDb().from("atos_leads").select("id", { count: "exact", head: true }).gte("received_at", since),
     alexOsDb().from("atos_messages").select("id", { count: "exact", head: true }).eq("needs_reply", true).is("replied_at", null),
@@ -134,7 +145,11 @@ async function loadDashboard() {
     alexOsDb().from("atos_briefing_runs").select("briefing_date", { count: "exact", head: true }).eq("status", "sent"),
     alexOsDb().from("atos_messages").select("id,metadata,body").eq("needs_reply", true).is("replied_at", null).order("metadata->>priority", { ascending: true }).order("received_at").limit(15),
     Promise.resolve().then(() => alexOsBot().api.getWebhookInfo()).then(info => ({ configured: Boolean(info.url), pending: info.pending_update_count })).catch(() => null),
+    Promise.all(managedLeadSourceStatuses().map(async item => {
+      const result = await alexOsDb().from("atos_leads").select("id", { count: "exact", head: true }).eq("source", item.source);
+      return { ...item, received: result.error ? null : result.count ?? 0 };
+    })),
   ]);
   for (const result of [leads, leadCount, unanswered, opportunities, opportunityCount, drafts, draftCount, connections, messageCount, briefings, inbox]) if (result.error) throw result.error;
-  return { connectionCount: connections.count ?? 0, messageCount: messageCount.count ?? 0, briefingCount: briefings.count ?? 0, inbox: inbox.data ?? [], webhook, leads: leads.data ?? [], opportunities: opportunities.data ?? [], drafts: drafts.data ?? [], metrics: { leads: leadCount.count ?? 0, unanswered: unanswered.count ?? 0, opportunities: opportunityCount.count ?? 0, drafts: draftCount.count ?? 0 } };
+  return { sources, connectionCount: connections.count ?? 0, messageCount: messageCount.count ?? 0, briefingCount: briefings.count ?? 0, inbox: inbox.data ?? [], webhook, leads: leads.data ?? [], opportunities: opportunities.data ?? [], drafts: drafts.data ?? [], metrics: { leads: leadCount.count ?? 0, unanswered: unanswered.count ?? 0, opportunities: opportunityCount.count ?? 0, drafts: draftCount.count ?? 0 } };
 }
