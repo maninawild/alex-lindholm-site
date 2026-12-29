@@ -3,7 +3,7 @@ import "server-only";
 import { Bot, InlineKeyboard } from "grammy";
 import { automationEnabled, containsSensitiveCategory, isAllowedProfessionalChat, isBusinessChatAllowed, projectThreads, requireEnv, telegramAdminIds, telegramAdminUsernames } from "./config";
 import { alexOsDb, ingestLead, setLeadStatus, writeAudit } from "./db";
-import { triageMessage, projectFor, safePreview } from "./triage";
+import { triageMessage, projectFor, safePreview, shouldNotifyImmediately } from "./triage";
 import type { AlexOsLead, LeadStatus } from "./types";
 
 let bot: Bot | null = null;
@@ -73,7 +73,7 @@ export function alexOsBot() {
     }, { onConflict: "scope,external_id", ignoreDuplicates: true }).select("id").maybeSingle();
 
     if (inserted.error) throw inserted.error;
-    if (triage.kind === "lead") {
+    if (triage.kind === "lead" && triage.needsReply) {
       await ingestLead({ source: "telegram", external_id: `${chatId}:${message.message_id}`, project: projectFor(body), message: safePreview(body), metadata: { chat_id: chatId } });
     }
     if (!inserted.data) return;
@@ -85,7 +85,7 @@ export function alexOsBot() {
         matched_keywords: triage.matchedKeywords,
       }, { onConflict: "message_id" });
     }
-    if (triage.needsReply) {
+    if (shouldNotifyImmediately(triage)) {
       await sendTriageAlert(connection.data.user_chat_id, inserted.data.id, senderName(message.from), safePreview(body), triage);
     }
   });
@@ -98,15 +98,24 @@ export function alexOsBot() {
   bot.command("status", async (ctx) => {
     if (ctx.chat.type !== "private" || !isAdmin(ctx.from)) return;
     await writeAudit("telegram.owner_status", `telegram:${ctx.chat.id}`);
-    const [connections, unanswered, opportunities] = await Promise.all([
+    const [connections, unanswered, opportunities, messages, webhook] = await Promise.all([
       alexOsDb().from("atos_business_connections").select("id", { count: "exact", head: true }).eq("enabled", true),
       alexOsDb().from("atos_messages").select("id", { count: "exact", head: true }).eq("needs_reply", true).is("replied_at", null),
       alexOsDb().from("atos_opportunities").select("id", { count: "exact", head: true }).eq("status", "new"),
+      alexOsDb().from("atos_messages").select("id", { count: "exact", head: true }),
+      ctx.api.getWebhookInfo().catch(() => null),
     ]);
+    for (const result of [connections, unanswered, opportunities, messages]) if (result.error) throw result.error;
     await ctx.reply([
       "Alex Telegram OS",
       `Automation: ${automationEnabled() ? "ON" : "OFF"}`,
-      `Connected account: ${(connections.count ?? 0) > 0 ? "YES" : "NO"}`,
+      `Business connection: ${(connections.count ?? 0) > 0 ? "YES" : "NO"}`,
+      `Webhook: ${webhook ? (webhook.url ? "configured" : "not configured") : "unknown"} · pending: ${webhook?.pending_update_count ?? "unknown"}`,
+      `Received messages: ${messages.count ?? 0}`,
+      `Community monitoring: ${(process.env.ALEX_OS_ALLOWED_CHAT_IDS ?? "").split(",").filter(id => id.trim()).length} permitted chats`,
+      `Leads HQ: ${process.env.ALEX_OS_LEADS_HQ_CHAT_ID ? "separate chat" : "private owner chat"}`,
+      `Publishing: ${process.env.ALEX_OS_PUBLISHING_ENABLED === "true" ? "ON" : "OFF"}`,
+      "Business connection does not provide account subscriptions or historical messages.",
       `Needs reply: ${unanswered.count ?? 0}`,
       `Opportunities: ${opportunities.count ?? 0}`,
       "Paid AI API: OFF",
@@ -116,12 +125,18 @@ export function alexOsBot() {
   bot.command("today", async (ctx) => {
     if (ctx.chat.type !== "private" || !isAdmin(ctx.from)) return;
     const [unanswered, opportunities] = await Promise.all([
-      alexOsDb().from("atos_messages").select("id", { count: "exact", head: true }).eq("needs_reply", true).is("replied_at", null),
+      alexOsDb().from("atos_messages").select("metadata,body,chat_id,message_id", { count: "exact" }).eq("needs_reply", true).is("replied_at", null).order("metadata->>priority", { ascending: true }).order("received_at").limit(5),
       alexOsDb().from("atos_opportunities").select("kind,score").eq("status", "new").order("score", { ascending: false }).limit(5),
     ]);
+    for (const result of [unanswered, opportunities]) if (result.error) throw result.error;
     await ctx.reply([
       "📋 Сегодня",
       `Требуют ответа: ${unanswered.count ?? 0}`,
+      ...(unanswered.data ?? []).map((item) => {
+        const name = safePreview(item.metadata?.sender_name ?? "Telegram").slice(0, 60);
+        const action = triageMessage(item.body).nextStep;
+        return `• ${item.metadata?.priority === "high" ? "🔴 " : ""}${name}: ${action}\n${safePreview(item.body).replace(/\s+/g, " ").slice(0, 120)}`;
+      }),
       `Возможности: ${opportunities.data?.length ?? 0}`,
       ...(opportunities.data ?? []).map((item) => `• ${item.kind} · ${item.score}`),
     ].join("\n"));
@@ -147,7 +162,7 @@ export function alexOsBot() {
       metadata: { title: "title" in message.chat ? message.chat.title : undefined },
     }, { onConflict: "scope,external_id" }).select("id").single();
     if (error) throw error;
-    if (match.score > 0) {
+    if (match.kind !== "other" && match.score > 0) {
       const opportunity = await alexOsDb().from("atos_opportunities").upsert({
         message_id: data.id,
         kind: match.kind,
@@ -155,7 +170,7 @@ export function alexOsBot() {
         matched_keywords: match.matchedKeywords,
       }, { onConflict: "message_id", ignoreDuplicates: true }).select("id").maybeSingle();
       if (opportunity.error) throw opportunity.error;
-      if (opportunity.data && scope === "community") {
+      if (opportunity.data && scope === "community" && shouldNotifyImmediately(match)) {
         const link = chatId.startsWith("-100") ? `https://t.me/c/${chatId.slice(4)}/${message.message_id}` : "";
         await sendTriageAlert(Number(requireEnv("ALEX_OS_OWNER_CHAT_ID")), data.id, message.chat.title, safePreview(body) + "\n" + link, match);
       }

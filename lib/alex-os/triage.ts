@@ -21,6 +21,13 @@ const noReplyPatterns = [
   /^\s*(thanks|thank you|thx|спасибо|благодарю|ок|okay|понял[аи]?|принято|👍|🙏|👌)[.!\s🙏👍👌]*$/iu,
 ];
 
+// Ignore routine acknowledgements and emoji-only reactions, but retain ambiguous messages in the digest.
+const routinePatterns = [
+  /^\s*(привет|здравствуйте|добрый день|доброе утро|добрый вечер|hi|hello|hey|good morning|good evening)[!.,\s]*$/iu,
+  /^\s*(договорились|согласен|согласна|хорошо|отлично|увидимся|до встречи|sounds good|got it|noted|confirmed|see you|perfect|great)[!.,\s👍👌🙏]*$/iu,
+  /^[\p{Emoji_Presentation}\p{Extended_Pictographic}\uFE0F\u200D\s.!]+$/u,
+];
+
 const urgentKeywords = ["urgent", "asap", "today", "deadline", "срочно", "сегодня", "дедлайн", "горит", "could not store", "ошибка отправки"];
 
 export function projectFor(body: string) {
@@ -54,8 +61,8 @@ export function triageMessage(text: string): MessageTriage {
   }
 
   const urgent = urgentKeywords.some((keyword) => normalized.includes(keyword));
-  const question = /\?|\b(can you|could you|would you|please|when|where|how much|tell me)\b|\b(можете|можешь|подскажите|когда|где|сколько|расскажите|нужно)\b/iu.test(text);
-  const needsReply = !noReplyPatterns.some((pattern) => pattern.test(text));
+  const question = /\?|\b(can you|could you|would you|please|when|where|how much|tell me)\b|(?<![\p{L}])(можете|можешь|подскажите|когда|где|сколько|расскажите|нужно)(?![\p{L}])/iu.test(text);
+  const needsReply = Boolean(text.trim()) && ![...noReplyPatterns, ...routinePatterns].some((pattern) => pattern.test(text));
   const score = kind === "other" ? (question ? 20 : 0) : Math.min(100, 45 + matchedKeywords.length * 15 + (urgent ? 20 : 0));
   const russian = /[а-яё]/iu.test(text);
 
@@ -64,10 +71,15 @@ export function triageMessage(text: string): MessageTriage {
     score,
     matchedKeywords,
     needsReply,
-    priority: urgent || score >= 65 ? "high" : needsReply ? "normal" : "low",
-    nextStep: nextStep(kind, russian, urgent),
+    priority: !needsReply ? "low" : urgent || score >= 65 ? "high" : "normal",
+    nextStep: needsReply ? nextStep(kind, russian, urgent) : russian ? "Ответ не нужен." : "No reply needed.",
     suggestedReply: needsReply ? suggestedReply(kind, russian) : null,
   };
+}
+
+// Normal messages remain in the private digest; alert only on explicit priority.
+export function shouldNotifyImmediately(triage: MessageTriage) {
+  return triage.needsReply && triage.priority === "high";
 }
 
 function nextStep(kind: OpportunityKind, russian: boolean, urgent: boolean) {

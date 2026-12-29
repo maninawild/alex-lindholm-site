@@ -24,7 +24,7 @@ export async function sendDailyBriefing() {
   const since = new Date(Date.now() - 24 * 60 * 60_000).toISOString();
   const [leads, messages, opportunities, drafts] = await Promise.all([
     alexOsDb().from("atos_leads").select("id,project,status", { count: "exact" }).gte("received_at", since),
-    alexOsDb().from("atos_messages").select("chat_id,message_id,metadata,body", { count: "exact" }).eq("needs_reply", true).is("replied_at", null).order("received_at").limit(5),
+    alexOsDb().from("atos_messages").select("chat_id,message_id,metadata,body", { count: "exact" }).eq("needs_reply", true).is("replied_at", null).order("metadata->>priority", { ascending: true }).order("received_at").limit(5),
     alexOsDb().from("atos_opportunities").select("kind,score,source:atos_messages!inner(chat_id,message_id,metadata,body,scope)", { count: "exact" }).neq("source.scope","business").eq("status", "new").gte("created_at", since).order("score", { ascending: false }).limit(5),
     alexOsDb().from("atos_content_drafts").select("id,status", { count: "exact" }).in("status", ["draft", "approved", "scheduled", "failed"]),
   ]);
