@@ -75,6 +75,7 @@ export default async function AlexTelegramOsPage() {
                     <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold">{lead.status}</span>
                   </div>
                   {lead.message ? <p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-graphite/75">{lead.message}</p> : null}
+                  {lead.source_url && /^https?:\/\//i.test(lead.source_url) ? <a href={lead.source_url} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-sm font-semibold text-electric underline">Open original lead</a> : null}
                   <form action={updateLeadStatusAction} className="mt-4 flex flex-wrap gap-2">
                     <input type="hidden" name="id" value={lead.id} />
                     <select name="status" defaultValue={lead.status} className="min-h-10 rounded-md border border-ink/15 px-3 text-sm">
@@ -121,7 +122,7 @@ function Metric({ label, value }: { label: string; value: number }) {
 async function loadDashboard() {
   const since = new Date(Date.now() - 24 * 60 * 60_000).toISOString();
   const [leads, leadCount, unanswered, opportunities, opportunityCount, drafts, draftCount, connections, messageCount, briefings, inbox, webhook] = await Promise.all([
-    alexOsDb().from("atos_leads").select("id,name,message,project,source,status,received_at").order("received_at", { ascending: false }).limit(50),
+    alexOsDb().from("atos_leads").select("id,name,message,project,source,status,received_at,source_url").order("received_at", { ascending: false }).limit(50),
     alexOsDb().from("atos_leads").select("id", { count: "exact", head: true }).gte("received_at", since),
     alexOsDb().from("atos_messages").select("id", { count: "exact", head: true }).eq("needs_reply", true).is("replied_at", null),
     alexOsDb().from("atos_opportunities").select("id,kind,score,atos_messages(body)").eq("status", "new").order("score", { ascending: false }).limit(20),

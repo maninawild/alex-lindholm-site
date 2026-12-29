@@ -11,11 +11,32 @@ function safeTextEqual(left: string, right: string) {
   return a.length === b.length && timingSafeEqual(a, b);
 }
 
-export function verifySignedRequest(rawBody: string, timestamp: string | null, signature: string | null) {
-  if (!timestamp || !signature || !/^\d{10,13}$/.test(timestamp)) return false;
+const managedLeadSources = {
+  "inspirexchange-crm": { key: "ALEX_OS_SOURCE_IX_SECRET", projects: ["inspirexchange", "crash-test"] },
+  "lindhome": { key: "ALEX_OS_SOURCE_LINDHOME_SECRET", projects: ["bulgaria"] },
+  "relocating-expert": { key: "ALEX_OS_SOURCE_RELOCATION_SECRET", projects: ["relocating-expert"] },
+  "bear-grid": { key: "ALEX_OS_SOURCE_BEAR_GRID_SECRET", projects: ["bear-grid"] },
+  "bess-energy": { key: "ALEX_OS_SOURCE_BESS_SECRET", projects: ["bess-energy"] },
+  "personal-site": { key: "ALEX_OS_SOURCE_PERSONAL_SECRET", projects: ["personal-consulting"] },
+} as const;
+
+// A managed source must use its own key and can only submit its permitted projects.
+export function leadSourcePolicy(source: string) {
+  if (Object.prototype.hasOwnProperty.call(managedLeadSources, source)) {
+    const policy = managedLeadSources[source as keyof typeof managedLeadSources];
+    const secret = process.env[policy.key];
+    return secret ? { secret, projects: policy.projects as readonly string[] } : null;
+  }
+  const enabled = (process.env.ALEX_OS_LEAD_SOURCES ?? "").split(",").map(value => value.trim()).filter(Boolean);
+  const secret = process.env.ALEX_OS_LEADS_HMAC_SECRET;
+  return secret && enabled.includes(source) ? { secret, projects: null } : null;
+}
+
+export function verifySignedRequest(rawBody: string, timestamp: string | null, signature: string | null, secret = process.env.ALEX_OS_LEADS_HMAC_SECRET) {
+  if (!secret || !timestamp || !signature || !/^\d{10,13}$/.test(timestamp)) return false;
   const millis = timestamp.length === 10 ? Number(timestamp) * 1000 : Number(timestamp);
   if (!Number.isFinite(millis) || Math.abs(Date.now() - millis) > 5 * 60_000) return false;
-  const expected = createHmac("sha256", requireEnv("ALEX_OS_LEADS_HMAC_SECRET"))
+  const expected = createHmac("sha256", secret)
     .update(`${timestamp}.${rawBody}`)
     .digest("hex");
   return safeTextEqual(expected, signature.replace(/^sha256=/, ""));
