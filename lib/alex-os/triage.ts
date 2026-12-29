@@ -12,7 +12,7 @@ export type MessageTriage = {
 
 const opportunityGroups: Record<Exclude<OpportunityKind, "other">, string[]> = {
   job: ["hiring", "vacancy", "job", "role", "position", "вакансия", "работа", "ищем сотрудника"],
-  lead: ["consultant", "consultation", "advisor", "startup visa", "relocation", "price", "cost", "консультац", "релокац", "стоимость", "цена", "помощь"],
+  lead: ["consultant", "consultation", "advisor", "startup visa", "relocation", "price", "cost", "консультац", "релокац", "стоимость", "цена", "помощь", "pitch deck", "pitchdeck", "питчдек", "питч-дек", "стартап-виз", "ищем инвестора", "apply to the accelerator"],
   partnership: ["partner", "collaboration", "partnership", "cooperate", "партнер", "партнёр", "сотруднич"],
   speaking: ["speaker", "panel", "conference", "podcast", "interview", "спикер", "конференц", "подкаст", "интервью"],
 };
@@ -21,7 +21,21 @@ const noReplyPatterns = [
   /^\s*(thanks|thank you|thx|спасибо|благодарю|ок|okay|понял[аи]?|принято|👍|🙏|👌)[.!\s🙏👍👌]*$/iu,
 ];
 
-const urgentKeywords = ["urgent", "asap", "today", "deadline", "срочно", "сегодня", "дедлайн", "горит"];
+const urgentKeywords = ["urgent", "asap", "today", "deadline", "срочно", "сегодня", "дедлайн", "горит", "could not store", "ошибка отправки"];
+
+export function projectFor(body: string) {
+  if (/bulgaria|болгари/iu.test(body)) return "bulgaria";
+  if (/crash[ -]?test|краш[ -]?тест/iu.test(body)) return "crash-test";
+  if (/startup visa|стартап-виз|pitch[ -]?deck|питч[ -]?дек|inspirexchange|акселератор|инвестор/iu.test(body)) return "inspirexchange";
+  if (/relocat|релокац/iu.test(body)) return "relocating-expert";
+  if (/career|карьер/iu.test(body)) return "career";
+  if (/consult|консультац/iu.test(body)) return "personal-consulting";
+  return "other";
+}
+
+export function safePreview(body: string) {
+  return body.replace(/(?:https?:\/\/|(?:drive|docs)\.google\.com\/)\S+|\S+@\S+|\+?\d(?:[\s().-]*\d){7,}/giu, "[скрыто]");
+}
 
 export function triageMessage(text: string): MessageTriage {
   const normalized = text.toLocaleLowerCase();

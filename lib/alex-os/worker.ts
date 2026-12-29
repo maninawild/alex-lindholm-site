@@ -1,6 +1,7 @@
 import "server-only";
 
-import { automationEnabled } from "./config";
+import { automationEnabled, containsSensitiveCategory, isAllowedProfessionalChat } from "./config";
+import { safePreview } from "./triage";
 import { alexOsDb, writeAudit } from "./db";
 import { alexOsBot, sendLead } from "./telegram";
 import type { AlexOsLead } from "./types";
@@ -39,7 +40,7 @@ export async function deliverPendingLeads(batchSize = 10) {
 export async function publishDueDrafts(limit = 10) {
   if (!automationEnabled()) return { published: 0, disabled: true };
   const { data, error } = await alexOsDb().from("atos_content_drafts")
-    .select("id,target_chat_id,text,publish_attempts")
+    .select("id,target_chat_id,text,publish_attempts").not("approved_at", "is", null)
     .in("status", ["approved", "scheduled", "failed"])
     .lte("scheduled_at", new Date().toISOString())
     .order("scheduled_at", { ascending: true })
@@ -47,6 +48,7 @@ export async function publishDueDrafts(limit = 10) {
   if (error) throw error;
   let published = 0;
   for (const draft of data ?? []) {
+    if (!isAllowedProfessionalChat(draft.target_chat_id) || containsSensitiveCategory(draft.text) || safePreview(draft.text) !== draft.text) continue;
     const claimed = await alexOsDb().from("atos_content_drafts")
       .update({ status: "publishing", publish_attempts: draft.publish_attempts + 1, updated_at: new Date().toISOString() })
       .eq("id", draft.id).in("status", ["approved", "scheduled", "failed"]).select("id").maybeSingle();
