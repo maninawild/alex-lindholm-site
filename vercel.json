@@ -13,5 +13,10 @@
       "path": "/api/alex-os/schedules/briefing",
       "requestMethod": "GET"
     }
+  },
+  "git": {
+    "deploymentEnabled": {
+      "internal-atos-triage-next": false
+    }
   }
 }
