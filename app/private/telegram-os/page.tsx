@@ -130,7 +130,7 @@ async function loadDashboard() {
     alexOsDb().from("atos_content_drafts").select("id", { count: "exact", head: true }).in("status", ["draft", "approved", "scheduled", "failed"]),
     alexOsDb().from("atos_business_connections").select("id", { count: "exact", head: true }).eq("enabled", true),
     alexOsDb().from("atos_messages").select("id", { count: "exact", head: true }),
-    alexOsDb().from("atos_briefing_runs").select("id", { count: "exact", head: true }).eq("status", "sent"),
+    alexOsDb().from("atos_briefing_runs").select("briefing_date", { count: "exact", head: true }).eq("status", "sent"),
     alexOsDb().from("atos_messages").select("id,metadata,body").eq("needs_reply", true).is("replied_at", null).order("metadata->>priority", { ascending: true }).order("received_at").limit(15),
     Promise.resolve().then(() => alexOsBot().api.getWebhookInfo()).then(info => ({ configured: Boolean(info.url), pending: info.pending_update_count })).catch(() => null),
   ]);
