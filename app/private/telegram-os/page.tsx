@@ -65,8 +65,9 @@ export default async function AlexTelegramOsPage() {
                 <li>Lead destination readable: {data.probe.payload?.lead_destination_reachable === true ? "Verified (read-only)" : "Not verified"}</li>
                 <li>Database insert, duplicate suppression, rollback: {data.probe.payload?.db_inserted === true && data.probe.payload?.db_deduplicated === true && data.probe.payload?.db_rolled_back === true ? "Verified" : "Not verified"}</li>
               </ul>
-              <p className="mt-2 text-xs text-graphite/65">The check sends no messages and leaves no synthetic leads. It does not prove message delivery or access to account subscriptions.</p>
+              <p className="mt-2 text-xs text-graphite/65">The daily check sends no messages and leaves no synthetic leads. It does not prove access to account subscriptions.</p>
             </> : <p className="mt-3 text-sm text-graphite/65">Awaiting first automatic runtime check.</p>}
+            {data.privateDelivery ? <p className="mt-4 text-sm text-graphite/75"><b>Owner-only delivery test:</b> Telegram confirmed private delivery on {new Date(typeof data.privateDelivery.payload?.delivered_at === "string" ? data.privateDelivery.payload.delivered_at : data.privateDelivery.created_at).toLocaleString("en-GB", { timeZone: "Europe/Amsterdam" })}. The synthetic lead was removed. This is not a separate Leads HQ or a real customer enquiry.</p> : null}
           </section>
           <section className={`mt-6 ${card}`}>
             <h2 className="text-xl font-semibold">Lead source readiness</h2>
@@ -76,7 +77,8 @@ export default async function AlexTelegramOsPage() {
                 <span className="text-graphite/75">{!item.configured ? "Not configured" : item.received === null ? "Configured · receipt check unavailable" : item.received > 0 ? `Received: ${item.received}` : "Configured · awaiting first receipt"}</span>
               </div>)}
             </div>
-            <p className="mt-2 text-xs text-graphite/65">Configured means a source credential exists, not proof of end-to-end delivery.</p>
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-ink/10 py-3 text-sm"><div><p className="font-semibold">bear-grid-mail</p><p className="text-graphite/65">bear-grid · verified website mail receipts only</p></div><span className="text-graphite/75">{data.bearGridBridge ? `Registered · received: ${data.bearGridMailCount ?? "unknown"}` : "Not registered"}</span></div>
+            <p className="mt-2 text-xs text-graphite/65">Configured means a source credential or private intake is set. Registered mail bridge means a scheduled connector was created, not proof of its latest execution. None of these alone proves end-to-end customer delivery.</p>
           </section>
           <section className={`mt-6 ${card}`}>
             <h2 className="text-xl font-semibold">Priority inbox</h2>
@@ -147,7 +149,7 @@ function Metric({ label, value }: { label: string; value: number }) {
 
 async function loadDashboard() {
   const since = new Date(Date.now() - 24 * 60 * 60_000).toISOString();
-  const [leads, leadCount, unanswered, opportunities, opportunityCount, drafts, draftCount, connections, messageCount, briefings, inbox, webhook, probe, sources] = await Promise.all([
+  const [leads, leadCount, unanswered, opportunities, opportunityCount, drafts, draftCount, connections, messageCount, briefings, inbox, webhook, probe, sources, privateDelivery, bearGridBridge, bearGridMailCount] = await Promise.all([
     alexOsDb().from("atos_leads").select("id,name,email,phone,message,project,source,status,received_at,source_url").order("received_at", { ascending: false }).limit(50),
     alexOsDb().from("atos_leads").select("id", { count: "exact", head: true }).gte("received_at", since),
     alexOsDb().from("atos_messages").select("id", { count: "exact", head: true }).eq("needs_reply", true).is("replied_at", null),
@@ -165,7 +167,10 @@ async function loadDashboard() {
       const result = await alexOsDb().from("atos_leads").select("id", { count: "exact", head: true }).eq("source", item.source);
       return { ...item, received: result.error ? null : result.count ?? 0 };
     })),
+    alexOsDb().from("atos_audit_log").select("created_at,payload").eq("event_type", "runtime.private_delivery_verified").order("created_at", { ascending: false }).limit(1).maybeSingle(),
+    alexOsDb().from("atos_audit_log").select("created_at").eq("event_type", "runtime.beargrid_mail_bridge_registered").order("created_at", { ascending: false }).limit(1).maybeSingle(),
+    alexOsDb().from("atos_leads").select("id", { count: "exact", head: true }).eq("source", "bear-grid-mail"),
   ]);
   for (const result of [leads, leadCount, unanswered, opportunities, opportunityCount, drafts, draftCount, connections, messageCount, briefings, inbox]) if (result.error) throw result.error;
-  return { probe: probe.error ? null : probe.data, sources, connectionCount: connections.count ?? 0, messageCount: messageCount.count ?? 0, briefingCount: briefings.count ?? 0, inbox: inbox.data ?? [], webhook, leads: leads.data ?? [], opportunities: opportunities.data ?? [], drafts: drafts.data ?? [], metrics: { leads: leadCount.count ?? 0, unanswered: unanswered.count ?? 0, opportunities: opportunityCount.count ?? 0, drafts: draftCount.count ?? 0 } };
+  return { privateDelivery: privateDelivery.error ? null : privateDelivery.data, bearGridBridge: bearGridBridge.error ? null : bearGridBridge.data, bearGridMailCount: bearGridMailCount.error ? null : bearGridMailCount.count ?? 0, probe: probe.error ? null : probe.data, sources, connectionCount: connections.count ?? 0, messageCount: messageCount.count ?? 0, briefingCount: briefings.count ?? 0, inbox: inbox.data ?? [], webhook, leads: leads.data ?? [], opportunities: opportunities.data ?? [], drafts: drafts.data ?? [], metrics: { leads: leadCount.count ?? 0, unanswered: unanswered.count ?? 0, opportunities: opportunityCount.count ?? 0, drafts: draftCount.count ?? 0 } };
 }
