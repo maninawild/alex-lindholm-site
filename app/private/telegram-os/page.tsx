@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { PrivateAccessGate } from "@/components/private/private-access-gate";
-import { aiEnabled, automationEnabled, allowedProfessionalChatIds } from "@/lib/alex-os/config";
+import { aiEnabled, automationEnabled, allowedProfessionalChatIds, excludedChatIds } from "@/lib/alex-os/config";
 import { alexOsDb } from "@/lib/alex-os/db";
 import { managedLeadSourceStatuses } from "@/lib/alex-os/security";
+import { permittedCommunityIds, type CommunityAuditRow } from "@/lib/alex-os/community-audit-model";
 import { privateContactConfigured } from "@/lib/alex-os/contact-intake";
 import { alexOsBot } from "@/lib/alex-os/telegram";
 import { getPrivateAdminSession } from "@/lib/private-access/session";
@@ -17,6 +18,7 @@ export default async function AlexTelegramOsPage() {
 
   let data: Awaited<ReturnType<typeof loadDashboard>> | null = null;
   let configurationError = "";
+  const permittedIds = permittedCommunityIds(allowedProfessionalChatIds(), excludedChatIds());
   try { data = await loadDashboard(); } catch (error) { configurationError = error instanceof Error ? error.message : "Backend unavailable"; }
   const card = "rounded-sm border border-ink/10 bg-white p-5 shadow-quiet";
   const input = "mt-2 min-h-11 w-full rounded-md border border-ink/15 bg-white px-3 text-sm text-ink";
@@ -47,7 +49,7 @@ export default async function AlexTelegramOsPage() {
           <section className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <Metric label="Active Business connections" value={data.connectionCount} />
             <Metric label="Received Telegram messages" value={data.messageCount} />
-            <Metric label="Permitted community chats" value={allowedProfessionalChatIds().size} />
+            <Metric label="Permitted community chats" value={permittedIds.length} />
             <Metric label="Successful briefings" value={data.briefingCount} />
           </section>
           <div className="mt-4 rounded-md border border-ink/10 bg-white p-4 text-sm">
@@ -79,6 +81,22 @@ export default async function AlexTelegramOsPage() {
             </div>
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-ink/10 py-3 text-sm"><div><p className="font-semibold">bear-grid-mail</p><p className="text-graphite/65">bear-grid · verified website mail receipts only</p></div><span className="text-graphite/75">{data.bearGridBridge ? `Registered · received: ${data.bearGridMailCount ?? "unknown"}` : "Not registered"}</span></div>
             <p className="mt-2 text-xs text-graphite/65">Configured means a source credential or private intake is set. Registered mail bridge means a scheduled connector was created, not proof of its latest execution. None of these alone proves end-to-end customer delivery.</p>
+          </section>
+          <section className={`mt-6 ${card}`}>
+            <h2 className="text-xl font-semibold">Authorized community audit</h2>
+            <p className="mt-2 text-sm text-graphite/65">Only explicitly permitted groups and channels. Business account subscriptions and historical messages are not available through the bot.</p>
+            {permittedIds.length === 0 ? <p className="mt-3 text-sm text-amber-900">No communities approved for monitoring. No account audit has occurred.</p> : null}
+            {data.communityAudit ? <p className="mt-2 text-xs text-graphite/65">Last automatic audit: {new Date(data.communityAudit.created_at).toLocaleString("en-GB", { timeZone: "Europe/Amsterdam" })}. {data.communityAudit.payload?.external_messages_sent === 0 ? "Read-only; no messages sent." : ""}</p> : <p className="mt-3 text-sm text-graphite/65">Awaiting first automatic check.</p>}
+            {permittedIds.length > 0 && data.communityAudit ? <div className="mt-4 divide-y divide-ink/10">
+              {(Array.isArray(data.communityAudit.payload?.rows) ? data.communityAudit.payload.rows as CommunityAuditRow[] : []).filter(row => permittedIds.includes(row.chat_id)).map(row => <article key={row.chat_id} className="py-3 text-sm">
+                <p className="font-semibold">{row.title} · {row.type}</p>
+                <p className="mt-1 text-graphite/70">Bot membership: {row.membership} · update eligibility: {row.access}</p>
+                <p className="mt-1 text-graphite/70">Retained messages (7d): {row.retained_7d ?? "unknown"} · matching opportunities: {row.matched_sample} of {row.sampled} sampled · high score: {row.high_sample}</p>
+                {Object.keys(row.kinds ?? {}).length ? <p className="mt-1 text-graphite/65">{Object.entries(row.kinds).map(([kind,count]) => `${kind}: ${count}`).join(" · ")}</p> : null}
+                <p className="mt-1">{row.recommendation}</p>
+              </article>)}
+              <p className="pt-3 text-xs text-graphite/65">Checks run in batches. Retained records omit some nonmatching group messages; they are not total channel traffic. No automatic muting, joining or posting.</p>
+            </div> : null}
           </section>
           <section className={`mt-6 ${card}`}>
             <h2 className="text-xl font-semibold">Priority inbox</h2>
@@ -149,7 +167,7 @@ function Metric({ label, value }: { label: string; value: number }) {
 
 async function loadDashboard() {
   const since = new Date(Date.now() - 24 * 60 * 60_000).toISOString();
-  const [leads, leadCount, unanswered, opportunities, opportunityCount, drafts, draftCount, connections, messageCount, briefings, inbox, webhook, probe, sources, privateDelivery, bearGridBridge, bearGridMailCount] = await Promise.all([
+  const [leads, leadCount, unanswered, opportunities, opportunityCount, drafts, draftCount, connections, messageCount, briefings, inbox, webhook, probe, sources, privateDelivery, bearGridBridge, bearGridMailCount, communityAudit] = await Promise.all([
     alexOsDb().from("atos_leads").select("id,name,email,phone,message,project,source,status,received_at,source_url").order("received_at", { ascending: false }).limit(50),
     alexOsDb().from("atos_leads").select("id", { count: "exact", head: true }).gte("received_at", since),
     alexOsDb().from("atos_messages").select("id", { count: "exact", head: true }).eq("needs_reply", true).is("replied_at", null),
@@ -170,7 +188,8 @@ async function loadDashboard() {
     alexOsDb().from("atos_audit_log").select("created_at,payload").eq("event_type", "runtime.private_delivery_verified").order("created_at", { ascending: false }).limit(1).maybeSingle(),
     alexOsDb().from("atos_audit_log").select("created_at").eq("event_type", "runtime.beargrid_mail_bridge_registered").order("created_at", { ascending: false }).limit(1).maybeSingle(),
     alexOsDb().from("atos_leads").select("id", { count: "exact", head: true }).eq("source", "bear-grid-mail"),
+    alexOsDb().from("atos_audit_log").select("created_at,payload").eq("event_type", "runtime.community_audit").order("created_at", { ascending: false }).limit(1).maybeSingle(),
   ]);
   for (const result of [leads, leadCount, unanswered, opportunities, opportunityCount, drafts, draftCount, connections, messageCount, briefings, inbox]) if (result.error) throw result.error;
-  return { privateDelivery: privateDelivery.error ? null : privateDelivery.data, bearGridBridge: bearGridBridge.error ? null : bearGridBridge.data, bearGridMailCount: bearGridMailCount.error ? null : bearGridMailCount.count ?? 0, probe: probe.error ? null : probe.data, sources, connectionCount: connections.count ?? 0, messageCount: messageCount.count ?? 0, briefingCount: briefings.count ?? 0, inbox: inbox.data ?? [], webhook, leads: leads.data ?? [], opportunities: opportunities.data ?? [], drafts: drafts.data ?? [], metrics: { leads: leadCount.count ?? 0, unanswered: unanswered.count ?? 0, opportunities: opportunityCount.count ?? 0, drafts: draftCount.count ?? 0 } };
+  return { communityAudit: communityAudit.error ? null : communityAudit.data, privateDelivery: privateDelivery.error ? null : privateDelivery.data, bearGridBridge: bearGridBridge.error ? null : bearGridBridge.data, bearGridMailCount: bearGridMailCount.error ? null : bearGridMailCount.count ?? 0, probe: probe.error ? null : probe.data, sources, connectionCount: connections.count ?? 0, messageCount: messageCount.count ?? 0, briefingCount: briefings.count ?? 0, inbox: inbox.data ?? [], webhook, leads: leads.data ?? [], opportunities: opportunities.data ?? [], drafts: drafts.data ?? [], metrics: { leads: leadCount.count ?? 0, unanswered: unanswered.count ?? 0, opportunities: opportunityCount.count ?? 0, drafts: draftCount.count ?? 0 } };
 }
