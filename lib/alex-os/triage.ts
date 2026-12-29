@@ -24,7 +24,9 @@ const noReplyPatterns = [
 const urgentKeywords = ["urgent", "asap", "today", "deadline", "срочно", "сегодня", "дедлайн", "горит", "could not store", "ошибка отправки"];
 
 export function projectFor(body: string) {
-  if (/bulgaria|болгари/iu.test(body)) return "bulgaria";
+  if (/bulgaria|болгари|lindhome|lind\.homes/iu.test(body)) return "bulgaria";
+  if (/\bbess\b|battery energy storage|thuisbatterij|энергонакопител/iu.test(body)) return "bess-energy";
+  if (/bear[ -]?grid|beargridsolutions/iu.test(body)) return "bear-grid";
   if (/crash[ -]?test|краш[ -]?тест/iu.test(body)) return "crash-test";
   if (/startup visa|стартап-виз|pitch[ -]?deck|питч[ -]?дек|inspirexchange|акселератор|инвестор/iu.test(body)) return "inspirexchange";
   if (/relocat|релокац/iu.test(body)) return "relocating-expert";
