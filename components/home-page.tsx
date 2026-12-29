@@ -2,6 +2,7 @@ import { BrandCard } from "@/components/brand-card";
 import { eventMedia } from "@/data/event-media";
 import { linkBrandMentions } from "@/lib/brand-links";
 import { siteStoreCredentials } from "@/lib/site-store";
+import { privateContactConfigured } from "@/lib/alex-os/contact-intake";
 import { translator, localizedHref, type Locale } from "@/lib/i18n";
 import { LatestArticleWidget } from "@/components/latest-article-widget";
 import { ContactNoteForm } from "@/components/contact-note-form";
@@ -1010,7 +1011,7 @@ function Contact() {
           </div>
           <SocialContactLinks />
         </div>
-        {process.env.CONTACT_PROVIDER === "resend" && Boolean(process.env.RESEND_API_KEY && process.env.CONTACT_FROM && process.env.CONTACT_RATE_SECRET && siteStoreCredentials().url && siteStoreCredentials().token) ? (
+        {(privateContactConfigured() || (process.env.CONTACT_PROVIDER === "resend" && Boolean(process.env.RESEND_API_KEY && process.env.CONTACT_FROM && process.env.CONTACT_RATE_SECRET && siteStoreCredentials().url && siteStoreCredentials().token))) ? (
           <ContactNoteForm metricsEnabled={process.env.SITE_METRICS_ENABLED === "true"} locale={locale} />
         ) : null}
       </div>
