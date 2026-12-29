@@ -4,7 +4,7 @@ import { translator, type Locale } from "@/lib/i18n";
 import { recordIntent } from "@/lib/metrics/client";
 import { useState, type FormEvent } from "react";
 
-// Direct sending is enabled only after the approved provider is configured.
+// Acknowledge a private intake only when the server confirms the stored enquiry.
 export function ContactNoteForm({ metricsEnabled = false, locale = "en" }: { metricsEnabled?: boolean; locale?: Locale }) {
   const t = translator(locale);
   const [pending, setPending] = useState(false);
@@ -20,8 +20,7 @@ export function ContactNoteForm({ metricsEnabled = false, locale = "en" }: { met
       const response = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, email, message, intent: String(form.get("intent") || ""), website: String(form.get("website") || "") }) });
       const result = await response.json();
       if (!response.ok || result.accepted !== true) throw new Error(result.error || t("Sending failed."));
-      // Provider acceptance is counted by the server, never trusted from a browser.
-      setStatus(t("Accepted for sending. This does not yet confirm inbox delivery."));
+      setStatus(t(result.delivery === "private-inbox" ? "Your message has been received in Alex’s private inbox." : "Accepted for sending. This does not yet confirm inbox delivery."));
     } catch {
       recordIntent(metricsEnabled, "contact_submit_error");
       setStatus(t("Sending could not be confirmed. Please try again."));
@@ -36,7 +35,7 @@ export function ContactNoteForm({ metricsEnabled = false, locale = "en" }: { met
     </div>
     <label className="mt-6 block text-sm font-medium">{t("What brings you here? ")}<span className="font-normal text-graphite/60">{t("(optional)")}</span><select name="intent" defaultValue="" className={fieldClass}><option value="">{t("Choose, or just write below")}</option><option value="A role or contract">{t("A role or contract")}</option><option value="A consultation">{t("A consultation")}</option><option value="A partnership">{t("A partnership")}</option><option value="A speaking invitation">{t("A speaking invitation")}</option><option value="Something else">{t("Something else")}</option></select></label>
     <label className="mt-6 block text-sm font-medium">{t("A little context")}<textarea name="message" placeholder={t("What are you working on, and where could I help?")} maxLength={3000} required rows={4} className={`${fieldClass} resize-y`} /></label>
-    <p className="mt-5 text-xs leading-5 text-graphite/65">{t("Your details are used to reply to this enquiry. Sending is processed by Resend. Please leave sensitive information out of this form.")}</p>
+    <p className="mt-5 text-xs leading-5 text-graphite/65">{t("Your details are used to reply to this enquiry and stored in Alex’s private inbox. Notifications may use Telegram; email sending, when enabled, is processed by Resend. Please leave sensitive information out of this form.")}</p>
     <button disabled={pending} type="submit" className="mt-5 inline-flex min-h-12 items-center justify-center rounded-md bg-electric px-6 text-sm font-semibold text-white transition hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-electric">{pending ? t("Sending…") : t("Send a note ↗")}</button>
     <p role="status" aria-live="polite" className="mt-4 text-sm leading-6 text-graphite/75">{status}</p>
   </form>;

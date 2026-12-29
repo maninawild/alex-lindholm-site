@@ -7,6 +7,7 @@ import { parseContactInput } from "@/lib/contact-input";
 import { automationEnabled } from "@/lib/alex-os/config";
 import { ingestLead } from "@/lib/alex-os/db";
 import { deliverPendingLeads } from "@/lib/alex-os/worker";
+import { acceptPrivateContact, contactLead, privateContactConfigured } from "@/lib/alex-os/contact-intake";
 
 export async function POST(request: Request) {
   const reply = (error: string, status: number) => NextResponse.json({ error }, { status, headers: { "Cache-Control": "no-store" } });
@@ -24,7 +25,9 @@ export async function POST(request: Request) {
   const key = process.env.RESEND_API_KEY, from = process.env.CONTACT_FROM;
   const { url, token } = siteStoreCredentials();
   const salt = process.env.CONTACT_RATE_SECRET;
-  if (process.env.CONTACT_PROVIDER !== "resend" || !key || !from || !url || !token || !salt) return reply("Sending is unavailable. Please use WhatsApp or try again later.", 503);
+  const privateInbox = privateContactConfigured();
+  const emailProvider = process.env.CONTACT_PROVIDER === "resend" && Boolean(key && from);
+  if ((!privateInbox && !emailProvider) || !url || !token || !salt) return reply("Sending is unavailable. Please use WhatsApp or try again later.", 503);
   try {
     const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
     const bucket = Math.floor(Date.now() / 900000);
@@ -34,6 +37,11 @@ export async function POST(request: Request) {
     if (count === 1) await redis.expire(`contact:rate:${identifier}`, 900);
     if (count > 5) return reply("Please wait before sending another message.", 429);
     const id = randomUUID();
+    if (privateInbox) {
+      // Acknowledge only after a confirmed write. The existing worker handles private notifications.
+      const accepted = await acceptPrivateContact(parsed, id, ingestLead);
+      return NextResponse.json(accepted, { headers: { "Cache-Control": "no-store" } });
+    }
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST", signal: AbortSignal.timeout(10000),
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json", "Idempotency-Key": id },
@@ -42,15 +50,7 @@ export async function POST(request: Request) {
     if (!response.ok) return reply("Sending failed. Please try again or use WhatsApp.", 502);
     const result = await response.json();
     if (typeof result.id !== "string") return reply("Sending could not be confirmed.", 502);
-    await ingestLead({
-      source: "axlindholm-contact",
-      external_id: id,
-      project: parsed.intent === "A consultation" ? "personal-consulting" : parsed.intent === "A role or contract" ? "career" : "other",
-      name: parsed.name,
-      email: parsed.email,
-      message: parsed.message,
-      metadata: { intent: parsed.intent, provider_reference: result.id },
-    }).then(async () => {
+    await ingestLead(contactLead(parsed, id, result.id)).then(async () => {
       if (automationEnabled()) await deliverPendingLeads(1);
     }).catch((error) => console.error("Contact was sent but Alex OS intake failed", error));
     await incrementMetric({ event: "contact_provider_accepted", page: "home", placement: "contact" }).catch(() => false);
