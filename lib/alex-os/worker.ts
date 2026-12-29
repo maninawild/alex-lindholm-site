@@ -5,6 +5,7 @@ import { safePreview } from "./triage";
 import { alexOsDb, writeAudit } from "./db";
 import { alexOsBot, sendLead } from "./telegram";
 import type { AlexOsLead } from "./types";
+import { runDailyRuntimeProbe } from "./runtime-probe";
 
 export async function deliverPendingLeads(batchSize = 10) {
   if (!automationEnabled()) return { processed: 0, disabled: true };
@@ -95,10 +96,11 @@ export async function sendDueReminders(limit = 20) {
 }
 
 export async function runWorker() {
-  const [leads, drafts, reminders] = await Promise.all([
+  const [leads, drafts, reminders, probe] = await Promise.all([
     deliverPendingLeads(),
     publishDueDrafts(),
     sendDueReminders(),
+    runDailyRuntimeProbe().catch(() => ({ failed: true })),
   ]);
-  return { leads, drafts, reminders };
+  return { leads, drafts, reminders, probe };
 }

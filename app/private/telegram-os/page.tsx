@@ -55,6 +55,19 @@ export default async function AlexTelegramOsPage() {
             <p className="mt-2 text-graphite/65">Business connection receives new messages in permitted private chats only. It does not import subscriptions or historic messages. No incoming activity is not proof of an empty inbox.</p>
           </div>
           <section className={`mt-6 ${card}`}>
+            <h2 className="text-xl font-semibold">Runtime verification</h2>
+            {data.probe ? <>
+              <p className="mt-2 text-sm text-graphite/65">Last automatic check: {new Date(data.probe.created_at).toLocaleString("en-GB", { timeZone: "Europe/Amsterdam" })}</p>
+              <ul className="mt-3 space-y-2 text-sm">
+                <li>Webhook matches production: {data.probe.payload?.webhook_matches_production === true ? "Verified" : "Not verified"}</li>
+                <li>Business connection enabled + read allowed: {data.probe.payload?.business_enabled === true && data.probe.payload?.business_can_read === true ? "Verified" : "Not verified"}</li>
+                <li>Lead destination readable: {data.probe.payload?.lead_destination_reachable === true ? "Verified (read-only)" : "Not verified"}</li>
+                <li>Database insert, duplicate suppression, rollback: {data.probe.payload?.db_inserted === true && data.probe.payload?.db_deduplicated === true && data.probe.payload?.db_rolled_back === true ? "Verified" : "Not verified"}</li>
+              </ul>
+              <p className="mt-2 text-xs text-graphite/65">The check sends no messages and leaves no synthetic leads. It does not prove message delivery or access to account subscriptions.</p>
+            </> : <p className="mt-3 text-sm text-graphite/65">Awaiting first automatic runtime check.</p>}
+          </section>
+          <section className={`mt-6 ${card}`}>
             <h2 className="text-xl font-semibold">Lead source readiness</h2>
             <div className="mt-4 divide-y divide-ink/10">
               {data.sources.map((item) => <div key={item.source} className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm">
@@ -132,7 +145,7 @@ function Metric({ label, value }: { label: string; value: number }) {
 
 async function loadDashboard() {
   const since = new Date(Date.now() - 24 * 60 * 60_000).toISOString();
-  const [leads, leadCount, unanswered, opportunities, opportunityCount, drafts, draftCount, connections, messageCount, briefings, inbox, webhook, sources] = await Promise.all([
+  const [leads, leadCount, unanswered, opportunities, opportunityCount, drafts, draftCount, connections, messageCount, briefings, inbox, webhook, probe, sources] = await Promise.all([
     alexOsDb().from("atos_leads").select("id,name,message,project,source,status,received_at,source_url").order("received_at", { ascending: false }).limit(50),
     alexOsDb().from("atos_leads").select("id", { count: "exact", head: true }).gte("received_at", since),
     alexOsDb().from("atos_messages").select("id", { count: "exact", head: true }).eq("needs_reply", true).is("replied_at", null),
@@ -145,11 +158,12 @@ async function loadDashboard() {
     alexOsDb().from("atos_briefing_runs").select("briefing_date", { count: "exact", head: true }).eq("status", "sent"),
     alexOsDb().from("atos_messages").select("id,metadata,body").eq("needs_reply", true).is("replied_at", null).order("metadata->>priority", { ascending: true }).order("received_at").limit(15),
     Promise.resolve().then(() => alexOsBot().api.getWebhookInfo()).then(info => ({ configured: Boolean(info.url), pending: info.pending_update_count })).catch(() => null),
+    alexOsDb().from("atos_audit_log").select("created_at,payload").eq("event_type", "runtime.probe").order("created_at", { ascending: false }).limit(1).maybeSingle(),
     Promise.all(managedLeadSourceStatuses().map(async item => {
       const result = await alexOsDb().from("atos_leads").select("id", { count: "exact", head: true }).eq("source", item.source);
       return { ...item, received: result.error ? null : result.count ?? 0 };
     })),
   ]);
   for (const result of [leads, leadCount, unanswered, opportunities, opportunityCount, drafts, draftCount, connections, messageCount, briefings, inbox]) if (result.error) throw result.error;
-  return { sources, connectionCount: connections.count ?? 0, messageCount: messageCount.count ?? 0, briefingCount: briefings.count ?? 0, inbox: inbox.data ?? [], webhook, leads: leads.data ?? [], opportunities: opportunities.data ?? [], drafts: drafts.data ?? [], metrics: { leads: leadCount.count ?? 0, unanswered: unanswered.count ?? 0, opportunities: opportunityCount.count ?? 0, drafts: draftCount.count ?? 0 } };
+  return { probe: probe.error ? null : probe.data, sources, connectionCount: connections.count ?? 0, messageCount: messageCount.count ?? 0, briefingCount: briefings.count ?? 0, inbox: inbox.data ?? [], webhook, leads: leads.data ?? [], opportunities: opportunities.data ?? [], drafts: drafts.data ?? [], metrics: { leads: leadCount.count ?? 0, unanswered: unanswered.count ?? 0, opportunities: opportunityCount.count ?? 0, drafts: draftCount.count ?? 0 } };
 }
