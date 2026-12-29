@@ -32,6 +32,8 @@ if (process.env.ALEX_OS_CREATE_TOPICS === "true") {
     ["inspirexchange", "InspireXchange"],
     ["crash-test", "Crash Test"],
     ["relocating-expert", "Relocating Expert"],
+    ["bear-grid", "Bear Grid Solutions"],
+    ["bess-energy", "BESS & Energy"],
     ["personal-consulting", "Personal Consulting"],
     ["career", "Career"],
     ["other", "Other"],
