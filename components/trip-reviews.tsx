@@ -6,7 +6,7 @@ export function TripPartnershipNote({ locale = "ru" }: { locale?: "ru" | "en" })
 
   return linkBrandMentions((
     <aside className="border-t border-ink/10 bg-white py-7">
-      <p className="mx-auto max-w-7xl px-5 text-xs leading-5 text-graphite/58 sm:px-8">
+      <p className="mx-auto max-w-7xl px-5 text-xs leading-5 text-graphite/75 sm:px-8">
         {ru
           ? "Авторские поездки в 2023–2025 гг. совершались в партнерстве с сообществом Localie и могут быть запрошены и забронированы также через сообщество. "
           : "Original trips in 2023–2025 were organized in partnership with the Localie community and can also be requested and booked through the community. "}

@@ -41,7 +41,7 @@ export function SafeInvestingCoursePage({locale = "ru"}: {locale?: Locale}) {
         <div className="absolute inset-0 opacity-35 [background-image:radial-gradient(circle_at_80%_20%,#2563EB_0,transparent_32%),radial-gradient(circle_at_15%_90%,#8F3F4D_0,transparent_28%)]" />
         <div className="relative mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-graphite/62">Базовый видеокурс · 3 урока</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-graphite/75">Базовый видеокурс · 3 урока</p>
             <h1 className="mt-5 max-w-4xl text-4xl font-medium leading-[1.04] tracking-[-0.04em] text-balance sm:text-6xl">
               Безопасные инвестиции для начинающих
             </h1>
@@ -61,7 +61,7 @@ export function SafeInvestingCoursePage({locale = "ru"}: {locale?: Locale}) {
             {[["3", "урока"], ["56", "минут"], ["2021", "год записи"]].map(([value, label]) => (
               <div key={label} className="bg-white/5 px-4 py-6 backdrop-blur-sm">
                 <p className="text-2xl font-semibold sm:text-3xl">{value}</p>
-                <p className="mt-2 text-xs leading-5 text-graphite/58">{label}</p>
+                <p className="mt-2 text-xs leading-5 text-graphite/75">{label}</p>
               </div>
             ))}
           </div>
@@ -95,7 +95,7 @@ export function SafeInvestingCoursePage({locale = "ru"}: {locale?: Locale}) {
                   </div>
                   <div className="sm:text-right">
                     <p className="text-sm font-medium text-ink">{lesson.duration}</p>
-                    <p className={`mt-2 text-xs ${index === 0 ? "text-electric" : "text-graphite/50"}`}>{lesson.access}</p>
+                    <p className={`mt-2 text-xs ${index === 0 ? "text-electric" : "text-graphite/75"}`}>{lesson.access}</p>
                   </div>
                 </article>
               ))}
@@ -107,7 +107,7 @@ export function SafeInvestingCoursePage({locale = "ru"}: {locale?: Locale}) {
       <section id="lesson-1" className="scroll-mt-24 bg-blue-50 py-16 text-graphite sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="mb-8 max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-graphite/52">Урок 1 · бесплатно</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-graphite/75">Урок 1 · бесплатно</p>
             <h2 className="mt-4 text-3xl font-medium tracking-[-0.025em] sm:text-4xl">Введение в инвестиции простыми словами</h2>
           </div>
           <div className="aspect-video overflow-hidden rounded-sm border border-ink/12 bg-black shadow-2xl">
@@ -143,7 +143,7 @@ export function SafeInvestingCoursePage({locale = "ru"}: {locale?: Locale}) {
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-copper">Полный доступ</p>
             <div className="mt-4 flex items-baseline gap-3">
               <p className="text-5xl font-semibold tracking-[-0.04em]">€19</p>
-              <p className="text-sm text-graphite/54">один платёж</p>
+              <p className="text-sm text-graphite/75">один платёж</p>
             </div>
             <ul className="mt-6 grid gap-3 text-sm leading-6 text-graphite/76">
               <li>Все три видеоурока</li>
@@ -160,7 +160,7 @@ export function SafeInvestingCoursePage({locale = "ru"}: {locale?: Locale}) {
         </div>
       </section>
 
-      <footer className="border-t border-ink/10 bg-white py-7 text-sm text-graphite/62">
+      <footer className="border-t border-ink/10 bg-white py-7 text-sm text-graphite/75">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
           <p>© {new Date().getFullYear()} Alex Lindholm</p>
           <Link href={localizedHref("/", locale)} className="font-medium text-ink hover:text-electric">Главная</Link>

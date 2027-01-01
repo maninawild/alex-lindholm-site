@@ -77,7 +77,7 @@ export async function SafeInvestingAccessPage({locale = "ru"}: {locale?:Locale})
       <SiteHeader contentLanguage={locale} transparentAtTop={false} languageSwitch={{href:locale==="ru"?"/courses/safe-investing/access":"/ru/courses/safe-investing/access",label:locale==="ru"?"EN":"RU",ariaLabel:locale==="ru"?"Read in English":"Читать по-русски"}} />
       <section className="bg-blue-50 pb-14 pt-32 text-graphite sm:pb-18 sm:pt-40">
         <div className="mx-auto max-w-5xl px-5 sm:px-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-graphite/55">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-graphite/75">
             Оплата подтверждена
           </p>
           <h1 className="mt-4 text-4xl font-medium tracking-[-0.04em] sm:text-6xl">

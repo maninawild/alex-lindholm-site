@@ -173,28 +173,13 @@ function HeroLinkedInCard() {
 function WhoIAm() {
   return linkBrandMentions((
     <section className="section bg-bone text-ink">
-      <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-8 lg:grid-cols-[0.78fr_1.22fr] lg:items-start">
-        <div className="lg:sticky lg:top-24">
+      <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 sm:px-8 md:grid-cols-[1.4fr_1fr] lg:gap-16">
+        <div className="max-w-2xl">
           <SectionHeader
             eyebrow={t("Who I Am")}
             title={t("Operator instinct. Human context. Venture discipline.")}
           />
-        </div>
-        <div className="grid gap-6 lg:grid-cols-[0.78fr_1fr] lg:items-start">
-          <div className="relative min-h-[390px] overflow-hidden rounded-sm shadow-quiet">
-            <Image
-              src="/media/alex/AlexPuzinLindholm.jpg"
-              alt={t("Portrait of Alex Lindholm")}
-              fill
-              sizes="(min-width: 1024px) 34vw, 100vw"
-              className="object-cover object-[50%_28%]"
-            />
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/70 to-transparent p-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white drop-shadow-sm">
-                {t("Rotterdam / The Hague / Cross-border")}</p>
-            </div>
-          </div>
-          <div className="space-y-5 border-l border-ink/10 pl-6 text-lg leading-8 text-graphite/82">
+          <div className="mt-5 space-y-4 text-base leading-7 text-graphite/80 lg:text-lg lg:leading-8">
             <p>
               {t("For more than a decade, I have been working across startups, venture ecosystems, NGOs, educational initiatives, and international partnerships, helping ideas, people, and organizations grow in chaotic and fast-changing environments.")}</p>
             <p>{locale === "ru"
@@ -207,6 +192,18 @@ function WhoIAm() {
             </a>
           </div>
         </div>
+        <figure className="mx-auto w-full max-w-[22rem]">
+          <Image
+            src="/media/alex/AlexPuzinLindholm.jpg"
+            alt={t("Portrait of Alex Lindholm")}
+            width={1667} height={2500}
+            sizes="(min-width: 430px) 352px, 90vw"
+            className="h-auto w-full rounded-md"
+          />
+          <figcaption className="bg-white pt-3 text-xs font-medium uppercase leading-5 tracking-[0.12em] text-graphite">
+            {t("Rotterdam / The Hague / Cross-border")}
+          </figcaption>
+        </figure>
       </div>
     </section>
   ));
@@ -350,8 +347,8 @@ function FieldNotes() {
 function OperatingPhilosophy() {
   return linkBrandMentions((
     <section id="operating-philosophy" className="section bg-bone text-ink">
-      <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-8 lg:min-h-[calc(100vh+6rem)] lg:grid-cols-[0.78fr_1.22fr] lg:items-start">
-        <div className="lg:sticky lg:top-24">
+      <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-8 lg:grid-cols-[0.78fr_1.22fr] lg:items-start">
+        <div>
           <SectionHeader
             eyebrow={t("Operating Philosophy")}
             title={t("Practical before impressive.")}
@@ -375,7 +372,7 @@ function OperatingPhilosophy() {
 
 function ExploreGrid() {
   return linkBrandMentions((
-    <section id="work" className="bg-bone pb-8 pt-16 text-ink sm:pb-10 sm:pt-20">
+    <section id="work" className="bg-bone pb-8 text-ink sm:pb-10">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeader
           eyebrow={t("Things I Build / Explore")}
@@ -493,10 +490,10 @@ function Experience() {
 
 function EducationAndSpeaking() {
   return linkBrandMentions((
-    <section id="beyond-venture-work" className="bg-bone pb-16 text-ink">
+    <section id="beyond-venture-work" className="bg-bone text-ink">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="grid gap-8 border-y border-ink/10 py-8 lg:grid-cols-[0.78fr_1.22fr] lg:items-start">
-          <div className="lg:sticky lg:top-24">
+        <div className="grid items-center gap-7 md:grid-cols-2 lg:gap-14">
+          <div>
             <p className="text-[0.72rem] font-medium uppercase tracking-[0.18em] text-copper">
               {t("Beyond Venture Work")}</p>
             <h2 className="mt-4 text-3xl font-medium leading-tight tracking-[-0.015em] text-balance sm:text-4xl">
@@ -511,32 +508,23 @@ function EducationAndSpeaking() {
               <span aria-hidden="true">→</span>
             </a>
           </div>
-          <div className="grid gap-4 md:grid-cols-[0.72fr_1fr]">
-            <div className="relative flex min-h-[360px] items-center justify-center overflow-hidden rounded-sm bg-ink shadow-quiet">
-              <Image
-                src="/media/speaking/ZaSkobkamy3.jpg"
-                alt={t("Alex Lindholm speaking during an educational session")}
-                fill
-                sizes="(min-width: 1024px) 28vw, 100vw"
-                className="object-contain"
-              />
-            </div>
-            <div className="grid gap-3">
-              {educationHighlights.map((item) => (
-                <article
-                  key={t(item.title)}
-                  className="rounded-sm border border-ink/8 bg-bone p-5 shadow-quiet"
-                >
-                  <h3 className="text-lg font-semibold leading-tight tracking-[-0.015em]">
-                    {t(item.title)}
-                  </h3>
-                  <p className="mt-4 text-sm leading-6 text-graphite/70">
-                    <CompanyMentions text={t(item.text)} />
-                  </p>
-                </article>
-              ))}
-            </div>
-          </div>
+          <Image
+            src="/media/speaking/ZaSkobkamy3.jpg"
+            alt={t("Alex Lindholm speaking during an educational session")}
+            width={1200} height={800}
+            sizes="(min-width: 1280px) 580px, (min-width: 768px) 48vw, 100vw"
+            className="h-auto w-full rounded-md"
+          />
+        </div>
+        <div className="mt-8 grid gap-6 md:grid-cols-3 lg:gap-10">
+          {educationHighlights.map(item => (
+            <article key={item.title} className="border-t border-ink/15 pt-5">
+              <h3 className="text-lg font-semibold leading-tight tracking-[-0.015em]">{t(item.title)}</h3>
+              <p className="mt-3 text-sm leading-6 text-graphite/80">
+                <CompanyMentions text={t(item.text)} />
+              </p>
+            </article>
+          ))}
         </div>
       </div>
     </section>
@@ -820,8 +808,8 @@ function CredibilitySection() {
   return linkBrandMentions((
     <section id="credibility" className="bg-bone pb-16 text-ink">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="grid gap-10 border-y border-ink/10 py-10 lg:grid-cols-[0.72fr_1.28fr] lg:items-start">
-          <div>
+        <div className="grid gap-10 border-y border-ink/10 py-10 lg:grid-cols-[0.82fr_1.18fr] lg:items-start">
+          <div className="lg:sticky lg:top-24">
             <p className="text-[0.72rem] font-medium uppercase tracking-[0.18em] text-copper">
               {t("Credibility")}</p>
             <h2 className="mt-4 max-w-xl text-3xl font-medium leading-tight tracking-[-0.015em] text-balance sm:text-4xl">
@@ -850,7 +838,7 @@ function CredibilitySection() {
                 <h3 className="text-sm font-semibold uppercase tracking-[0.16em] text-graphite/75">
                   {t(group.title)}
                 </h3>
-                <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                <div className="mt-3 flex flex-wrap gap-2 sm:gap-3 [&>a]:flex-[1_0_45%] min-[540px]:[&>a]:basis-[30%]">
                   {group.items.map((item) => (
                     <LogoCard item={item} key={item.name} />
                   ))}
@@ -873,15 +861,13 @@ function LogoCard({ item }: { item: CredibilityLogo }) {
 function Thinking() {
   return linkBrandMentions((
     <section id="thinking" className="section bg-bone text-ink">
-      <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-8 lg:grid-cols-[0.78fr_1.22fr] lg:items-start">
-        <div className="lg:sticky lg:top-24">
+      <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 sm:px-8 lg:grid-cols-2 lg:gap-14">
+        <div>
           <SectionHeader
             eyebrow={t("Ideas / Thinking")}
             title={t("What I keep thinking about.")}
           />
-        </div>
-        <div className="grid gap-6 border-l border-ink/10 pl-6 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
-          <div>
+          <div className="mt-5 space-y-4">
             <p className="max-w-2xl text-lg leading-8 text-graphite/78">
               {t("I am interested in practical questions around human-centered innovation, ethical technology, responsible AI, digital humanism, innovation leadership, and the future of entrepreneurship in Europe and beyond.")}</p>
             <div className="mt-7 flex flex-wrap gap-2">
@@ -895,15 +881,15 @@ function Thinking() {
               ))}
             </div>
           </div>
-          <div className="relative flex min-h-[390px] items-center justify-center overflow-hidden rounded-sm bg-stone shadow-quiet">
-            <Image
-              src="/media/alex/IMG_2396-display.jpg"
-              alt={t("Alex Lindholm seated beside a wall quote about permanent anxiety")}
-              fill
-              sizes="(min-width: 1024px) 34vw, 100vw"
-              className="object-contain"
-            />
-          </div>
+        </div>
+        <div className="mx-auto w-full max-w-2xl">
+          <Image
+            src="/media/alex/IMG_2396-display.jpg"
+            alt={t("Alex Lindholm seated beside a wall quote about permanent anxiety")}
+            width={1600} height={1200}
+            sizes="(min-width: 1280px) 580px, (min-width: 1024px) 46vw, 100vw"
+            className="h-auto w-full rounded-md"
+          />
         </div>
       </div>
     </section>
@@ -959,31 +945,28 @@ function Collaborations() {
 function HumanSide() {
   return linkBrandMentions((
     <section id="human-side" className="section bg-bone text-ink">
-      <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-8 lg:grid-cols-[0.78fr_1.22fr] lg:items-start">
-        <div className="lg:sticky lg:top-24">
+      <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 sm:px-8 lg:grid-cols-2 lg:gap-14">
+        <div>
           <SectionHeader
             eyebrow={t("Human Side")}
             title={t("The human side matters too.")}
           />
-        </div>
-        <div className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
-          <div className="relative min-h-[440px] overflow-hidden rounded-sm">
-            <Image
-              src="/media/alex/alex-travel-01.jpg"
-              alt={t("Alex Lindholm in Tallinn during a personal travel moment")}
-              fill
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover object-[45%_50%]"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink/62 to-transparent" />
-          </div>
-          <div className="grid content-start gap-4">
+          <div className="mt-5 space-y-4">
             {humanNotes.map((note) => (
-              <p className="border-l border-ink/10 pl-4 text-base leading-7 text-graphite/70" key={t(note)}>
+              <p className="text-base leading-7 text-graphite/70" key={t(note)}>
                 {t(note)}
               </p>
             ))}
           </div>
+        </div>
+        <div className="mx-auto w-full max-w-2xl">
+          <Image
+            src="/media/alex/alex-travel-01.jpg"
+            alt={t("Alex Lindholm in Tallinn during a personal travel moment")}
+            width={2400} height={1800}
+            sizes="(min-width: 1280px) 580px, (min-width: 1024px) 46vw, 100vw"
+            className="h-auto w-full rounded-md"
+          />
         </div>
       </div>
     </section>
@@ -1034,27 +1017,31 @@ const instagramFieldNotes = [
     src: "/media/alex/alex-human-01.jpg",
     alt: t("Alex Lindholm in a European city setting"),
     label: t("Cities"),
+    position: "50% 23%",
   },
   {
     src: "/media/alex/alex-workshop-01.jpg",
     alt: t("Alex Lindholm attending an innovation ecosystem workshop"),
     label: t("Projects"),
+    position: "50% 50%",
   },
   {
     src: "/media/alex/alex-field-01.jpg",
     alt: t("Alex Lindholm during an outdoor media interview"),
     label: t("People"),
+    position: "62% 40%",
   },
   {
     src: "/media/alex/alex-speaking-01.jpg",
     alt: t("Alex Lindholm speaking during a project session"),
     label: t("Rooms"),
+    position: "50% 35%",
   },
 ];
 
 function InstagramFieldNotes() {
   return linkBrandMentions((
-    <section className="section bg-bone text-ink" aria-labelledby="instagram-heading">
+    <section id="field-notes" className="section bg-bone text-ink" aria-labelledby="instagram-heading">
       <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-8 lg:grid-cols-[0.58fr_1fr] lg:items-start">
         <div>
           <p className="text-[0.72rem] font-medium uppercase tracking-[0.18em] text-copper"><CompanyMentions text={t("Instagram / Field Notes")} /></p>
@@ -1074,28 +1061,25 @@ function InstagramFieldNotes() {
             <span>{t("Follow on Instagram")}</span>
             <span aria-hidden="true">→</span>
           </a>
-          <p className="mt-4 text-xs leading-5 text-graphite/75"><CompanyMentions text={t("Personal notes only. For venture updates and ecosystem conversations, LinkedIn remains the main channel.")} /></p>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-          {instagramFieldNotes.map((item) => (
-            <article
-              key={item.src}
-              className="group relative aspect-square overflow-hidden rounded-sm bg-ink shadow-quiet even:translate-y-3"
-            >
-              <Image
-                src={item.src}
-                alt={t(item.alt)}
-                fill
-                sizes="(min-width: 1024px) 18vw, 50vw"
-                className="object-cover transition duration-500 group-hover:scale-[1.03]"
-              />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/70 to-transparent p-3">
-                <p className="text-xs uppercase tracking-[0.18em] text-white/82 drop-shadow-sm">
-                  {t(item.label)}
-                </p>
+        <div className="grid grid-cols-2 gap-x-3 gap-y-5 sm:gap-x-5">
+          {instagramFieldNotes.map(item => (
+            <figure key={item.src}>
+              <div className="relative aspect-square overflow-hidden rounded-md sm:aspect-[4/3]">
+                <Image
+                  src={item.src}
+                  alt={item.alt}
+                  fill
+                  sizes="(min-width: 1280px) 360px, (min-width: 1024px) 30vw, 48vw"
+                  className="object-cover"
+                  style={{ objectPosition: item.position }}
+                />
               </div>
-            </article>
+              <figcaption className="bg-white pt-2 text-xs font-medium uppercase leading-5 tracking-[0.14em] text-graphite">
+                {item.label}
+              </figcaption>
+            </figure>
           ))}
         </div>
       </div>
@@ -1331,7 +1315,7 @@ function Footer() {
 }
 
   return linkBrandMentions((
-    <main lang={locale}>
+    <main lang={locale} className="home-page">
       <Hero />
       <WhoIAm />
       <ProfessionalFit />

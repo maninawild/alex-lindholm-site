@@ -29,7 +29,7 @@ export function HistoricalSpeaking({ locale }: { locale: Locale }) {
                   />
                 </div>
               ) : (
-                <div className="flex aspect-[4/3] items-center justify-center rounded-sm bg-ink/[0.035] text-xs font-medium text-graphite/48">
+                <div className="flex aspect-[4/3] items-center justify-center rounded-sm bg-ink/[0.035] text-xs font-medium text-graphite/75">
                   {item.year}
                 </div>
               )}

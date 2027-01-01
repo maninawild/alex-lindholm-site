@@ -219,21 +219,13 @@ a {
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  main > section {
-    animation: sectionFade 680ms ease both;
-  }
+/* Adjacent home sections share one gap. No transforms on the fixed header's ancestors. */
+.home-page > section:not(:first-child) {
+  padding-block: 0;
+  margin-block-start: clamp(3rem, 5vw, 4.5rem);
 }
-
-@keyframes sectionFade {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.home-page > #contact {
+  margin-block-end: 3rem;
 }
 
 /* Editorial canon: the article owns the page; supporting UI follows the text. */

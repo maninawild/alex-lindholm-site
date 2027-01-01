@@ -121,7 +121,7 @@ export function TripsPage({ locale }: TripsPageProps) {
       <section className="relative min-h-[84svh] overflow-hidden bg-ink text-white">
         <Image src="/media/alex/alex-travel-01.jpg" alt={locale === "ru" ? "Алекс Линдхольм в путешествии" : "Alex Lindholm travelling in Tallinn"} fill priority sizes="100vw" className="object-cover object-[55%_50%]" />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(16,19,26,0.92)_0%,rgba(16,19,26,0.72)_42%,rgba(16,19,26,0.22)_78%)]" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink/72 via-transparent to-ink/35" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-ink/35" />
         <div className="relative z-10 mx-auto flex min-h-[84svh] max-w-7xl flex-col justify-end px-5 pb-10 pt-28 sm:px-8 sm:pb-16">
           <div className="max-w-3xl">
             <p className="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-white/72">{t.eyebrow}</p>
@@ -140,7 +140,7 @@ export function TripsPage({ locale }: TripsPageProps) {
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <article className="grid overflow-hidden rounded-sm border border-ink/10 bg-[#F4F6F8] lg:grid-cols-[0.75fr_1.25fr]">
             <div className="flex min-h-56 flex-col justify-between bg-electric p-6 text-white sm:p-8">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/76">{t.upcomingEyebrow}</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white">{t.upcomingEyebrow}</p>
               <div><p className="text-5xl font-semibold leading-none">{locale === "ru" ? "ОКТ" : "OCT"}</p><p className="mt-3 text-sm tracking-[0.18em]">2026</p></div>
             </div>
             <div className="p-6 sm:p-10 lg:p-12">
@@ -155,7 +155,7 @@ export function TripsPage({ locale }: TripsPageProps) {
                   </div>
                 ))}
               </div>
-              <p className="mt-4 text-xs text-graphite/55">{t.languageNote}</p>
+              <p className="mt-4 text-xs text-graphite/75">{t.languageNote}</p>
               <Link href="/ru/trips/hoge-veluwe" className="mt-7 inline-flex min-h-12 items-center justify-center rounded-md bg-blue-50 px-5 text-sm font-semibold text-graphite transition hover:bg-blue-100">{t.interest}<span className="ml-2" aria-hidden="true">→</span></Link>
             </div>
           </article>
@@ -208,19 +208,19 @@ export function TripsPage({ locale }: TripsPageProps) {
 
       <section id="formats" className="scroll-mt-24 bg-blue-50 py-16 text-graphite sm:py-24">
         <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-2">
-          <div><p className="text-xs font-semibold uppercase tracking-[0.18em] text-graphite/58">{t.formatsEyebrow}</p><h2 className="mt-4 max-w-xl text-3xl font-medium leading-tight tracking-[-0.025em] text-balance sm:text-4xl">{t.formatsTitle}</h2><div className="mt-8 border-t border-ink/16">{t.formats.map((format, index) => <div key={format} className="grid grid-cols-[2rem_1fr] gap-3 border-b border-ink/16 py-3 text-sm leading-6 text-graphite/82"><span className="text-graphite/40">0{index + 1}</span><span>{format}</span></div>)}</div></div>
+          <div><p className="text-xs font-semibold uppercase tracking-[0.18em] text-graphite/75">{t.formatsEyebrow}</p><h2 className="mt-4 max-w-xl text-3xl font-medium leading-tight tracking-[-0.025em] text-balance sm:text-4xl">{t.formatsTitle}</h2><div className="mt-8 border-t border-ink/16">{t.formats.map((format, index) => <div key={format} className="grid grid-cols-[2rem_1fr] gap-3 border-b border-ink/16 py-3 text-sm leading-6 text-graphite/82"><span className="text-graphite/75">0{index + 1}</span><span>{format}</span></div>)}</div></div>
           <div className="border-l border-ink/16 pl-6 sm:pl-8"><h2 className="text-2xl font-medium tracking-[-0.02em]">{t.backgroundTitle}</h2><div className="mt-5 max-w-xl space-y-5 text-base leading-8 text-graphite/72 sm:text-lg">{t.backgroundText.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div></div>
         </div>
       </section>
 
       <section className="bg-electric py-16 text-white sm:py-20">
         <div className="mx-auto flex max-w-7xl flex-col gap-7 px-5 sm:px-8 lg:flex-row lg:items-end lg:justify-between">
-          <div><h2 className="text-3xl font-medium tracking-[-0.025em] sm:text-4xl">{t.finalTitle}</h2><p className="mt-3 max-w-2xl text-base leading-7 text-white/76">{t.finalText}</p></div>
+          <div><h2 className="text-3xl font-medium tracking-[-0.025em] sm:text-4xl">{t.finalTitle}</h2><p className="mt-3 max-w-2xl text-base leading-7 text-white">{t.finalText}</p></div>
           <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-md bg-white px-5 text-sm font-semibold text-ink transition hover:bg-white/90">{t.finalCta}<span className="ml-2" aria-hidden="true">→</span></a>
         </div>
       </section>
 
-      <footer className="border-t border-ink/10 bg-white py-7 text-sm text-graphite/62">
+      <footer className="border-t border-ink/10 bg-white py-7 text-sm text-graphite/75">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 sm:px-8"><p>© {new Date().getFullYear()} Alex Lindholm</p><Link href="/" className="font-medium text-ink hover:text-electric">{t.home}</Link></div>
       </footer>
     </main>
