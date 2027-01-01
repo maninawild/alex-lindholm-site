@@ -37,6 +37,24 @@ function checkPages(locale, sitemap, resolve) {
   const prefix = locale === 'ru' ? 'ru/' : '';
   const read = file => parse(fs.readFileSync(resolve(file + '.html'), 'utf8'));
   const home = read(prefix ? 'ru' : 'index');
+  const philosophy = home.querySelector('#operating-philosophy');
+  assert(!/min-h-.*?vh/.test(philosophy.innerHTML), 'Keep the reading height content-driven');
+  for (const selector of ['#beyond-venture-work', '#thinking', '#human-side']) {
+    const photo = home.querySelector(selector + ' img');
+    assert(photo?.getAttribute('width') && photo.getAttribute('height'), 'Missing intrinsic dimensions ' + selector);
+    assert(photo.classList.contains('h-auto') && !photo.classList.contains('object-contain'), 'Framed photograph ' + selector);
+  }
+  const captions = home.querySelectorAll('#field-notes figure figcaption');
+  assert.equal(captions.length, 4);
+  for (const caption of captions) {
+    assert(caption.text.trim() && caption.classList.contains('text-graphite') && caption.classList.contains('bg-white'));
+  }
+  const giving = read(prefix + 'donate');
+  assert(giving.querySelector('a[href="#contribute"]') && giving.querySelector('#contribute'));
+  for (const section of [giving.querySelector('#contribute'), read(prefix + 'donate/anya-tishinskaya').querySelector('#support')]) {
+    assert.equal(section.querySelectorAll('a[href^="https://www.paypal.com/paypalme/axlind"]').length, 4);
+    assert(section.querySelector('a[href^="https://wa.me/"]'));
+  }
   const cards = home.querySelector('#credibility');
   assert.equal(cards.querySelectorAll('[data-brand]').length, approved.home.length);
   for (const name of approved.home) checkBrand(cards, name);

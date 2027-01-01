@@ -45,7 +45,7 @@ export function ConsultationTestimonials({
             <p className={dark ? "text-sm font-semibold text-white" : "text-sm font-semibold text-ink"}>
               {testimonial.name}
             </p>
-            <p className={dark ? "mt-1 text-xs leading-5 text-white/52" : "mt-1 text-xs leading-5 text-graphite/75"}>
+            <p className={dark ? "mt-1 text-xs leading-5 text-white" : "mt-1 text-xs leading-5 text-graphite/75"}>
               {t(testimonial.role)}
             </p>
           </figcaption>

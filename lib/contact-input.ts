@@ -1,4 +1,4 @@
-export const contactIntents = ["A role or contract", "A consultation", "A partnership", "A speaking invitation", "Something else"];
+export const contactIntents = ["A role or contract", "A consultation", "A partnership", "A speaking invitation", "Contribution enquiry", "Something else"];
 export function parseContactInput(value: unknown) {
   if (!value || typeof value !== "object") return null;
   const input = value as Record<string, unknown>;

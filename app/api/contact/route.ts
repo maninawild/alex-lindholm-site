@@ -23,6 +23,7 @@ export async function POST(request: Request) {
   let parsed;
   try { parsed = parseContactInput(JSON.parse(body)); } catch { return reply("Check the form fields.", 400); }
   if (!parsed) return reply("Check the form fields.", 400);
+  const metricPage = parsed.intent === "Contribution enquiry" ? "other-public" : "home";
   const key = process.env.RESEND_API_KEY, from = process.env.CONTACT_FROM;
   const { url, token } = siteStoreCredentials();
   const salt = process.env.CONTACT_RATE_SECRET;
@@ -41,7 +42,7 @@ export async function POST(request: Request) {
     if (privateInbox) {
       // Acknowledge only after a confirmed write. The existing worker handles private notifications.
       const accepted = await acceptPrivateContact(parsed, id, ingestLead);
-      if (countActions) await incrementMetric({ event: "contact_inbox_saved", page: "home", placement: "contact" }).catch(() => false);
+      if (countActions) await incrementMetric({ event: "contact_inbox_saved", page: metricPage, placement: "contact" }).catch(() => false);
       return NextResponse.json(accepted, { headers: { "Cache-Control": "no-store" } });
     }
     const response = await fetch("https://api.resend.com/emails", {
@@ -55,7 +56,7 @@ export async function POST(request: Request) {
     await ingestLead(contactLead(parsed, id, result.id)).then(async () => {
       if (automationEnabled()) await deliverPendingLeads(1);
     }).catch((error) => console.error("Contact was sent but Alex OS intake failed", error));
-    if (countActions) await incrementMetric({ event: "contact_provider_accepted", page: "home", placement: "contact" }).catch(() => false);
+    if (countActions) await incrementMetric({ event: "contact_provider_accepted", page: metricPage, placement: "contact" }).catch(() => false);
     return NextResponse.json({ accepted: true, reference: id }, { headers: { "Cache-Control": "no-store" } });
   } catch { return reply("Sending is unavailable. Please email Alex directly.", 503); }
 }

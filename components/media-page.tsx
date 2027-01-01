@@ -57,7 +57,7 @@ export function MediaPageContent({locale="en"}:{locale?:Locale}) {
           ))}
         </div>
         <p className="mt-8 text-sm leading-6 text-graphite/75">
-          {t("Explore Alex’s")}<a href={href("/startup-mentor")} className="font-medium text-ink underline decoration-ink/20 underline-offset-4 hover:decoration-ink">{t("startup mentoring")}</a> {t(" and ")}<a href={href("/lectures-and-speaking")} className="font-medium text-ink underline decoration-ink/20 underline-offset-4 hover:decoration-ink">{t("speaking work")}</a>.
+          {t("Explore Alex’s")}{" "}<a href={href("/startup-mentor")} className="font-medium text-ink underline decoration-ink/20 underline-offset-4 hover:decoration-ink">{t("startup mentoring")}</a>{locale === "ru" ? ", " : " and "}<a href={href("/lectures-and-speaking")} className="font-medium text-ink underline decoration-ink/20 underline-offset-4 hover:decoration-ink">{t("speaking work")}</a>.
         </p>
       </section>
     </main>
