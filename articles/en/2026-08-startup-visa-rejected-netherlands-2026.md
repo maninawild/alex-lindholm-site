@@ -871,7 +871,7 @@ In a 60-minute session, we can:
 # Official sources
 
 - IND — Start-up residence permit: https://ind.nl/en/residence-permits/work/start-up
-- IND — Object or appeal decision: https://ind.nl/en/after-your-application/object-or-appeal-decision
+- IND — Object or appeal decision: https://ind.nl/en/after-your-application/object-to-or-appeal-decision
 - IND — Decision periods: https://ind.nl/en/after-your-application/decision-periods
 - RVO — Residence permit for foreign startups: https://english.rvo.nl/topics/residence-permit-foreign-startups
 - RVO — Applying for the permit: https://english.rvo.nl/topics/residence-permit-foreign-startups/apply

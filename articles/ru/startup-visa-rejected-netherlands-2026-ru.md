@@ -874,7 +874,7 @@ IND указывает, что возражения против решений 
 # Официальные источники
 
 - IND — ВНЖ для стартапа: https://ind.nl/en/residence-permits/work/start-up
-- IND — Возражение или обжалование решения: https://ind.nl/en/after-your-application/object-or-appeal-decision
+- IND — Возражение или обжалование решения: https://ind.nl/en/after-your-application/object-to-or-appeal-decision
 - IND — Сроки принятия решений: https://ind.nl/en/after-your-application/decision-periods
 - RVO — ВНЖ для иностранных стартапов: https://english.rvo.nl/topics/residence-permit-foreign-startups
 - RVO — Подача заявления на ВНЖ: https://english.rvo.nl/topics/residence-permit-foreign-startups/apply

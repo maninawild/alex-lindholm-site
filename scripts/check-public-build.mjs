@@ -27,7 +27,9 @@ for (const [href, translations] of pages) {
   const html = readFileSync(resolve((path === "/" ? "index" : path.slice(1)) + ".html"), "utf8");
   const head = html.split("</head>", 1)[0];
   const language = translations.get("ru") === href ? "ru" : "en";
-  assert(head.includes(`<html lang="${language}"`), `Initial HTML language: ${path}`);
+  // Vercel may prepend a deployment attribute to the opening html tag.
+  const rootTag = head.match(/<html\b[^>]*>/i)?.[0];
+  assert.equal(rootTag?.match(/\slang="([^"]+)"/i)?.[1], language, `Initial HTML language: ${path}`);
   const canonical = head.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
   assert(canonical && new URL(canonical).href === href, `Canonical: ${path}`);
   assert.equal((html.match(/<h1(?: |>|\n)/g) || []).length, 1, `H1: ${path}`);
