@@ -11,6 +11,7 @@ import { acceptPrivateContact, contactLead, privateContactConfigured } from "@/l
 
 export async function POST(request: Request) {
   const reply = (error: string, status: number) => NextResponse.json({ error }, { status, headers: { "Cache-Control": "no-store" } });
+  const countActions = request.headers.get("dnt") !== "1" && request.headers.get("sec-gpc") !== "1";
   const origin = request.headers.get("origin");
   const host = request.headers.get("host") || new URL(request.url).host;
   try {
@@ -40,6 +41,7 @@ export async function POST(request: Request) {
     if (privateInbox) {
       // Acknowledge only after a confirmed write. The existing worker handles private notifications.
       const accepted = await acceptPrivateContact(parsed, id, ingestLead);
+      if (countActions) await incrementMetric({ event: "contact_inbox_saved", page: "home", placement: "contact" }).catch(() => false);
       return NextResponse.json(accepted, { headers: { "Cache-Control": "no-store" } });
     }
     const response = await fetch("https://api.resend.com/emails", {
@@ -53,7 +55,7 @@ export async function POST(request: Request) {
     await ingestLead(contactLead(parsed, id, result.id)).then(async () => {
       if (automationEnabled()) await deliverPendingLeads(1);
     }).catch((error) => console.error("Contact was sent but Alex OS intake failed", error));
-    await incrementMetric({ event: "contact_provider_accepted", page: "home", placement: "contact" }).catch(() => false);
+    if (countActions) await incrementMetric({ event: "contact_provider_accepted", page: "home", placement: "contact" }).catch(() => false);
     return NextResponse.json({ accepted: true, reference: id }, { headers: { "Cache-Control": "no-store" } });
   } catch { return reply("Sending is unavailable. Please email Alex directly.", 503); }
 }

@@ -1,7 +1,7 @@
 ---
 id: "2026-04-03-something-subtle-just-changed-in-fintech-ru"
-title: "В финтехе только что произошло едва заметное изменение."
-seoTitle: "В финтехе только что произошло едва заметное изменение."
+title: "Как финтех-компании проверяют платежи ИИ-агентов"
+seoTitle: "Как финтех-компании проверяют платежи ИИ-агентов"
 slug: "2026-04-03-something-subtle-just-changed-in-fintech-ru"
 date: "2026-04-03T09:00:00.000Z"
 tags: ["Human-Centered AI", "Ethical Technology", "Innovation", "Venture Building", "Entrepreneurship"]
@@ -16,12 +16,12 @@ imageAlt: "Бесконтактная оплата через терминал"
 imageType: "photo"
 coverImage: "/media/articles/photography/commons-e06fcdff29bd13.webp"
 coverImageAlt: "Бесконтактная оплата через терминал"
-excerpt: "В финтехе только что произошло едва заметное изменение. Но оно больше, чем кажется. ИИ теперь может перемещать деньги. Проблема? Никто толком не готов ему это доверить. Поэтому крупнейшие игроки…"
+excerpt: "Как Mastercard, Google, Stripe и Visa подходят к проверке полномочий, когда платёж инициирует программа."
 readingTime: 1
 relatedArticles: []
-metaDescription: "В финтехе только что произошло едва заметное изменение. Но оно больше, чем кажется. ИИ теперь может перемещать деньги. Проблема? Никто толком не готов ему это доверить. Поэтому крупнейшие игроки…"
-openGraphTitle: "В финтехе только что произошло едва заметное изменение."
-openGraphDescription: "В финтехе только что произошло едва заметное изменение. Но оно больше, чем кажется. ИИ теперь может перемещать деньги. Проблема? Никто толком не готов ему это доверить. Поэтому крупнейшие игроки…"
+metaDescription: "Как Mastercard, Google, Stripe и Visa подходят к проверке полномочий, когда платёж инициирует программа."
+openGraphTitle: "Как финтех-компании проверяют платежи ИИ-агентов"
+openGraphDescription: "Как Mastercard, Google, Stripe и Visa подходят к проверке полномочий, когда платёж инициирует программа."
 status: "published"
 robots: "index"
 translatedFrom: "en"

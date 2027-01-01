@@ -1,7 +1,7 @@
 ---
 id: "2020-10-02-made-on-earth-by-humans-en"
 title: "Made on Earth by humans"
-seoTitle: "Made on Earth by humans"
+seoTitle: "Made on Earth by humans — why we need visionaries"
 slug: "2020-10-02-made-on-earth-by-humans-en"
 date: "2020-10-02T08:00:52.000Z"
 tags: ["Human-Centered AI", "Digital Humanism", "Future of Work", "Communities", "Jewish Culture"]
@@ -24,7 +24,7 @@ excerpt: "Remember moments in childhood when you wanted to run away, hide, or ha
 readingTime: 4
 relatedArticles: []
 metaDescription: "Remember moments in childhood when you wanted to run away, hide, or have the ground swallow you up? Humanity feels the same way today."
-openGraphTitle: "Made on Earth by humans"
+openGraphTitle: "Made on Earth by humans — why we need visionaries"
 openGraphDescription: "Remember moments in childhood when you wanted to run away, hide, or have the ground swallow you up? Humanity feels the same way today."
 status: "published"
 robots: "index"

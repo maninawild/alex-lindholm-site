@@ -1,5 +1,5 @@
 ---
-title: "Most people are using AI like a chatbot."
+title: "10 AI prompts for startup fundraising and growth"
 slug: "2026-03-19-most-people-are-using-ai-like-a-chatbot"
 date: "2026-03-19T09:00:00.000Z"
 tags:
@@ -13,7 +13,7 @@ language: "en"
 contentSource: "original_en"
 source: "Alex Lindholm"
 metaDescription: "Most people are using AI like a chatbot. That’s about 1% of its real value. The real leverage appears when AI becomes a thinking partner for your business..."
-openGraphTitle: "Most people are using AI like a chatbot."
+openGraphTitle: "10 AI prompts for startup fundraising and growth"
 openGraphDescription: "Most people are using AI like a chatbot. That’s about 1% of its real value. The real leverage appears when AI becomes a thinking partner for your business..."
 relatedArticles: []
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
@@ -27,6 +27,7 @@ imageLicense: "CC0 1.0"
 imageWidth: "1280"
 imageHeight: "853"
 imageLicenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
+seoTitle: "10 AI prompts for startup fundraising and growth"
 ---
 
 Most people are using AI like a chatbot.

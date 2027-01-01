@@ -1,7 +1,7 @@
 ---
 id: "2026-03-20-founders-mistakes-ru"
-title: "Ошибки фаундеров"
-seoTitle: "Ошибки фаундеров"
+title: "18 ошибок стартапов по Полу Грэму. Что стоит перечитать"
+seoTitle: "18 ошибок стартапов по Полу Грэму. Что стоит перечитать"
 slug: "2026-03-20-founders-mistakes-ru"
 date: "2026-03-20T09:00:00.000Z"
 tags: ["Ethical Technology", "Innovation", "Fundraising", "Founder Psychology", "Future of Work"]
@@ -20,7 +20,7 @@ excerpt: "Как стартапы медленно губят себя: дист
 readingTime: 2
 relatedArticles: []
 metaDescription: "Как стартапы медленно губят себя: дистанция от пользователей, затянутый запуск и разумные на первый взгляд решения, которые убивают движение."
-openGraphTitle: "Ошибки фаундеров"
+openGraphTitle: "18 ошибок стартапов по Полу Грэму. Что стоит перечитать"
 openGraphDescription: "Как стартапы медленно губят себя: дистанция от пользователей, затянутый запуск и разумные на первый взгляд решения, которые убивают движение."
 status: "published"
 robots: "index"

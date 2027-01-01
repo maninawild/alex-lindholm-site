@@ -5,7 +5,8 @@ const path = require('node:path');
 // under route-cache/<kind>/<owner>/$/<path>. Index by public path in both.
 function publicOutput(server = '.next/server') {
   const cache = path.join(server, 'route-cache');
-  const adapter = fs.existsSync(cache);
+  // A local next start can create a partial runtime cache next to a complete build.
+  const adapter = fs.existsSync(cache) && !fs.existsSync(path.join(server, 'app', 'sitemap.xml.body'));
   const root = adapter ? cache : path.join(server, 'app');
   const files = new Map();
   for (const relative of fs.readdirSync(root, { recursive: true })) {

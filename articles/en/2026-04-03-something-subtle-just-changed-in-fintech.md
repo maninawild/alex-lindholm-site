@@ -1,5 +1,5 @@
 ---
-title: "Something subtle just changed in fintech."
+title: "How fintech companies verify AI payments"
 slug: "2026-04-03-something-subtle-just-changed-in-fintech"
 date: "2026-04-03T09:00:00.000Z"
 tags:
@@ -12,9 +12,9 @@ category: "Human-Centered AI"
 language: "en"
 contentSource: "original_en"
 source: "Alex Lindholm"
-metaDescription: "Something subtle just changed in fintech. But it’s bigger than it looks. AI can now move money. The problem? No one really trusts it to. So the biggest pla..."
-openGraphTitle: "Something subtle just changed in fintech."
-openGraphDescription: "Something subtle just changed in fintech. But it’s bigger than it looks. AI can now move money. The problem? No one really trusts it to. So the biggest pla..."
+metaDescription: "How Mastercard, Google, Stripe and Visa are approaching identity and authorisation when software initiates a payment."
+openGraphTitle: "How fintech companies verify AI payments"
+openGraphDescription: "How Mastercard, Google, Stripe and Visa are approaching identity and authorisation when software initiates a payment."
 relatedArticles: []
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 image: "/media/articles/photography/commons-e06fcdff29bd13.webp"
@@ -27,6 +27,8 @@ imageLicense: "CC BY-SA 4.0"
 imageWidth: "1267"
 imageHeight: "950"
 imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
+seoTitle: "How fintech companies verify AI payments"
+excerpt: "How Mastercard, Google, Stripe and Visa are approaching identity and authorisation when software initiates a payment."
 ---
 
 Something subtle just changed in fintech.

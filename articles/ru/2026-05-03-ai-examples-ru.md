@@ -1,7 +1,7 @@
 ---
 id: "2026-05-03-ai-examples-ru"
-title: "Примеры применения ИИ"
-seoTitle: "Примеры применения ИИ"
+title: "Почему отчёты для SEC стали так похожи друг на друга"
+seoTitle: "Почему отчёты для SEC стали так похожи друг на друга"
 slug: "2026-05-03-ai-examples-ru"
 date: "2026-05-03T09:00:00.000Z"
 tags: ["Human-Centered AI", "Startup Ecosystems", "Innovation", "Venture Building", "Entrepreneurship"]
@@ -20,7 +20,7 @@ excerpt: "С корпоративным языком происходит кое
 readingTime: 2
 relatedArticles: []
 metaDescription: "С корпоративным языком происходит кое-что забавное. Документы для SEC начинают звучать одинаково 😅 Напомню: SEC — одна из самых влиятельных организаций…"
-openGraphTitle: "Примеры применения ИИ"
+openGraphTitle: "Почему отчёты для SEC стали так похожи друг на друга"
 openGraphDescription: "С корпоративным языком происходит кое-что забавное. Документы для SEC начинают звучать одинаково 😅 Напомню: SEC — одна из самых влиятельных организаций…"
 status: "published"
 translatedFrom: "en"

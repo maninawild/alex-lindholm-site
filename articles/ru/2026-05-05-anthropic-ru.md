@@ -1,7 +1,7 @@
 ---
 id: "2026-05-05-anthropic-ru"
-title: "Anthropic"
-seoTitle: "Anthropic"
+title: "Как обсудить сложную задачу с Claude"
+seoTitle: "Как обсудить сложную задачу с Claude"
 slug: "2026-05-05-anthropic-ru"
 date: "2026-05-05T09:00:00.000Z"
 tags: ["Human-Centered AI", "Innovation", "Founder Psychology", "Digital Humanism"]
@@ -20,7 +20,7 @@ excerpt: "Как использовать Claude в качестве партн�
 readingTime: 1
 relatedArticles: []
 metaDescription: "Как использовать Claude в качестве партнёра по мышлению, а не просто чатбота: материал от команды, которая его создала."
-openGraphTitle: "Anthropic"
+openGraphTitle: "Как обсудить сложную задачу с Claude"
 openGraphDescription: "Как использовать Claude в качестве партнёра по мышлению, а не просто чатбота: материал от команды, которая его создала."
 status: "published"
 translatedFrom: "en"

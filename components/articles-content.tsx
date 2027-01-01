@@ -1,3 +1,4 @@
+import { absoluteUrl, siteUrl } from "@/lib/site";
 import { linkBrandMentions } from "@/lib/brand-links";
 import { translator, type Locale } from "@/lib/i18n";
 import { ArticleLibrary } from "@/components/article-library";
@@ -23,7 +24,10 @@ export function ArticlesContent({ locale = "en", page = 1 }: { locale?: Locale; 
   const tags = [...new Set(articles.flatMap((article) => [article.category, ...article.tags]))]
     .sort((a, b) => t(a).localeCompare(t(b), locale));
   const years = [...new Set(articles.map(articleYear).filter(Boolean))].sort().reverse();
-  const featuredKeys = ["startup-visa-netherlands-2026-complete-founder-guide", "reachd-ai-investment-notes", "ai-thinking-is-a-muscle", "2020-07-23-kozha-protiv-algoritmov"];
+  const featuredKeys = [
+    "startup-visa-netherlands-2026-complete-founder-guide", "startup-visa-rejected-netherlands-2026",
+    "openai-ad-run-rate-vibe-accounting", "arife-biotech-immigrant-founders",
+  ];
   const featured = featuredKeys.flatMap((key) => localArticles.filter((article) => (article.translationKey || article.slug) === key));
   const pageLabel = locale === "ru" ? "Страницы архива" : "Archive pages";
   const categories = getInsightCategories().map(c=>({...c,articleCount:articles.filter(a=>a.language===locale&&a.category===c.name).length}));
@@ -34,8 +38,24 @@ export function ArticlesContent({ locale = "en", page = 1 }: { locale?: Locale; 
       <script
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(
-            insightBreadcrumbJsonLd([{ name: "Insights", href: "/articles" }]),
-          ),
+            [insightBreadcrumbJsonLd([
+              { name: "Alex Lindholm", href: locale === "ru" ? "/ru" : "/" },
+              { name: locale === "ru" ? "Статьи" : "Articles", href: archiveHref(locale, page) },
+            ]), {
+              "@context": "https://schema.org",
+              "@type": "CollectionPage",
+              url: absoluteUrl(archiveHref(locale, page)),
+              inLanguage: locale,
+              name: locale === "ru" ? "Стартапы, инвестиции и ИИ" : "Startups, investing and AI",
+              isPartOf: { "@id": siteUrl + "/#website" },
+              mainEntity: {
+                "@type": "ItemList",
+                itemListElement: cards.map((card, index) => ({
+                  "@type": "ListItem", position: index + 1, name: card.title, url: absoluteUrl(card.href),
+                })),
+              },
+            }],
+          ).replace(/</g, "\\u003c"),
         }}
         type="application/ld+json"
       />
@@ -44,12 +64,20 @@ export function ArticlesContent({ locale = "en", page = 1 }: { locale?: Locale; 
         <Breadcrumbs locale={locale} items={[{ label: locale === "ru" ? "Статьи" : "Insights" }]} />
         <div className="mt-4 flex flex-wrap items-end justify-between gap-3">
           <h1 className="font-serif text-4xl font-medium leading-tight text-ink sm:text-5xl">
-            {locale === "ru" ? "Статьи" : "Articles"}
+            {locale === "ru" ? "Стартапы, инвестиции и ИИ" : "Startups, investing and AI"}
+            {page > 1 ? (locale === "ru" ? " · Страница " : " · Page ") + page : null}
           </h1>
           <a href="#topics" className="inline-flex min-h-11 items-center text-sm font-medium text-electric underline underline-offset-4">
             {locale === "ru" ? "К темам" : "Browse topics"}
           </a>
         </div>
+        {page === 1 && (
+          <p className="mt-2 max-w-3xl text-base leading-7 text-graphite/85">
+            {locale === "ru"
+              ? "Как выбрать фасилитатора в Нидерландах, проверить цифры в питче и понять, кому нужен ваш продукт. Разборы Алекса Линдхольма для основателей и инвесторов."
+              : "How to choose a Dutch startup visa facilitator, question the numbers in a pitch and test demand. Alex Lindholm’s field notes for founders and investors."}
+          </p>
+        )}
       </section>
       <ArticleLibrary locale={locale} tags={tags} years={years}>
         {page === 1 && featured.length > 0 ? (
@@ -60,7 +88,7 @@ export function ArticlesContent({ locale = "en", page = 1 }: { locale?: Locale; 
             <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
               {featured.map((article) => (
                 <li key={article.slug}>
-                  <a href={article.href} className="flex min-h-11 items-center rounded-md border border-ink/10 bg-white px-3 py-2 text-sm font-medium leading-snug text-ink hover:border-electric/40 hover:text-electric">
+                  <a href={article.href} className="flex h-full min-h-11 items-center rounded-md border border-ink/10 bg-white px-3 py-2 text-sm font-medium leading-snug text-ink hover:border-electric/40 hover:text-electric">
                     {article.authorPick ? <span aria-label={locale === "ru" ? "Выбор автора" : "Author’s pick"} className="mr-2 text-amber-700">★</span> : null}
                     {article.title}
                   </a>

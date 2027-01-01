@@ -1,7 +1,7 @@
 import { siteStoreCredentials } from "../site-store";
 import { Redis } from "@upstash/redis";
 import type { Metric } from "./contract";
-export async function incrementMetric(metric: Metric | { event: "contact_provider_accepted"; page: "home"; placement: "contact" }) {
+export async function incrementMetric(metric: Metric | { event: "contact_provider_accepted" | "contact_inbox_saved"; page: "home"; placement: "contact" }) {
   const { url, token } = siteStoreCredentials();
   if (process.env.SITE_METRICS_ENABLED !== "true" || !url || !token) return false;
   const redis = new Redis({ url, token });

@@ -20,6 +20,12 @@ const nextConfig: NextConfig = {
     }));
     return [
       ...pages,
+      // Preserve previously shared links to the shorter repost in both languages.
+      ...["", "-ru"].map(suffix => ({
+        source: `/articles/2026-03-23-using-ai-prompts${suffix}`,
+        destination: `/articles/2026-03-19-most-people-are-using-ai-like-a-chatbot${suffix}`,
+        permanent: true,
+      })),
       {
         source: "/media/trips/IMG_2678.jpeg",
         destination: "/media/trips/hoge-veluwe-bridge.webp",

@@ -1,7 +1,7 @@
 import { enCopy } from "./en";
 import { ruCopy } from './ru';
 export type Locale = 'en' | 'ru';
-export const publicLocaleRoutes = ['/', '/product-venture-leader', '/lectures-and-speaking', '/speaking', '/human-centered-ai', '/startup-mentor', '/consulting', '/articles', '/strategy-session', '/links', '/media', '/trips', '/donate', '/donate/anya-tishinskaya', '/trips/hoge-veluwe', '/courses/safe-investing'] as const;
+export const publicLocaleRoutes = ['/', '/product-venture-leader', '/lectures-and-speaking', '/speaking', '/human-centered-ai', '/startup-mentor', '/consulting', '/accessibility-statement', '/articles', '/strategy-session', '/links', '/media', '/trips', '/donate', '/donate/anya-tishinskaya', '/trips/hoge-veluwe', '/courses/safe-investing'] as const;
 const ruLower = new Map(Object.entries(ruCopy).map(([key,value]) => [key.toLowerCase(),value]));
 export function translator(locale: Locale) {
   return (text: string) => {

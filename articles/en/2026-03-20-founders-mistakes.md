@@ -1,5 +1,5 @@
 ---
-title: "founders’ mistakes"
+title: "Paul Graham’s 18 startup mistakes, revisited"
 slug: "2026-03-20-founders-mistakes"
 date: "2026-03-20T09:00:00.000Z"
 tags:
@@ -13,7 +13,7 @@ language: "en"
 contentSource: "original_en"
 source: "Alex Lindholm"
 metaDescription: "Paul Graham’s “18 Mistakes That Kill Startups” should be mandatory reading for every founder. Not because it tells you how to build a startup. But because..."
-openGraphTitle: "founders’ mistakes"
+openGraphTitle: "Paul Graham’s 18 startup mistakes, revisited"
 openGraphDescription: "Paul Graham’s “18 Mistakes That Kill Startups” should be mandatory reading for every founder. Not because it tells you how to build a startup. But because..."
 relatedArticles: []
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
@@ -27,6 +27,7 @@ imageLicense: "CC BY 2.0"
 imageWidth: "1280"
 imageHeight: "857"
 imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
+seoTitle: "Paul Graham’s 18 startup mistakes, revisited"
 ---
 
 Paul Graham’s “18 Mistakes That Kill Startups” should be mandatory reading for every founder.

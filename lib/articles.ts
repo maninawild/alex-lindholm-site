@@ -1,3 +1,4 @@
+import { localizedHref, translator } from "@/lib/i18n";
 import fs from "node:fs";
 import path from "node:path";
 import { articleCategories, type ArticleCategory, type ArticleLanguage } from "@/data/article-taxonomy";
@@ -202,6 +203,8 @@ export function articleJsonLd(article: Article) {
   return {
     "@context": "https://schema.org",
     "@type": "Article",
+    "@id": canonicalUrl + "#article",
+    isPartOf: { "@id": siteUrl + "/#website" },
     headline: article.title,
     description: article.metaDescription,
     datePublished: article.originalDate || article.date,
@@ -243,14 +246,14 @@ export function articleBreadcrumbJsonLd(
       {
         "@type": "ListItem",
         position: 1,
-        name: "Insights",
-        item: absoluteUrl("/articles"),
+        name: article.language === "ru" ? "Статьи" : "Articles",
+        item: absoluteUrl(localizedHref("/articles", article.language)),
       },
       {
         "@type": "ListItem",
         position: 2,
-        name: article.category,
-        item: absoluteUrl(categoryHref),
+        name: translator(article.language)(article.category),
+        item: absoluteUrl(localizedHref(categoryHref, article.language)),
       },
       {
         "@type": "ListItem",

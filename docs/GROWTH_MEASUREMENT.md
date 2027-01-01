@@ -10,11 +10,15 @@ Counters and contact rate limits use dedicated SITE_DATA_KV_REST_API_URL/TOKEN c
 
 Run `node --env-file=.env.local scripts/report-growth.mjs YYYY-MM-DD YYYY-MM-DD` in a private operator environment. Output contains aggregate counters only. Before the first recorded action, metrics are unknown; a period preceding collection is incomplete. Data is not retroactive. Do not compare these UTC action counts directly to Search Console totals as a conversion rate.
 
+## Owner report
+
+In the existing bot, the owner can request `/growth` in their own private chat. The report uses only `SITE_DATA_KV_REST_API_URL` and `SITE_DATA_KV_REST_API_READ_ONLY_TOKEN`. It reads 28 UTC days including the partial current day. Only allowlisted sums appear. The CLI must also use credentials from one store, even if a legacy integration is present.
+
+Since January 2027, calendar clicks for a paid session and a discovery call have separate counters. The earlier consultation counter included several destinations. A calendar click shows intent. Confirm bookings, payments and business outcomes separately.
+
 ## Contact delivery
 
-Existing `/api/contact` requires CONTACT_PROVIDER=resend, RESEND_API_KEY, CONTACT_FROM, CONTACT_RATE_SECRET and the dedicated SITE_DATA store credentials. The owner approved mail.axlindholm.nl sender verification and changed the form destination to the site contact inbox on 28 November 2026. Provider key/sender are not currently connected. The form continues honestly opening an email draft until all requirements exist. No dummy success is shown. No real email is sent by the readiness checks.
-
-A browser cannot claim `contact_provider_accepted`: the server records it only after the email provider returns a successful ID. This means accepted by the provider, not delivered to an inbox. Metrics errors cannot turn an accepted email into a failed-send response. Preserve an accessible direct email fallback. Connect and verify the sender through the owner’s authenticated account; never paste credentials into chat. Owner approval is still needed for DNS changes or new agreements.
+When the private inbox is configured, the site records `contact_inbox_saved` only after a successful server-side write. In email mode, `contact_provider_accepted` requires a successful provider response with an ID. Neither counter establishes delivery to a person. Both respect opt-outs. A browser cannot submit either event directly. Failure to record a metric does not turn a successful save into a failed submission. Keep the direct contact fallback available.
 
 ## Confirmed outcomes
 

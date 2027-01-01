@@ -1,5 +1,5 @@
 ---
-title: "Something subtle just changed in fintech."
+title: "Who sets the spending limits for AI agents?"
 slug: "2026-04-02-something-subtle-just-changed-in-fintech"
 date: "2026-04-02T09:00:00.000Z"
 tags:
@@ -11,9 +11,9 @@ category: "Human-Centered AI"
 language: "en"
 contentSource: "original_en"
 source: "Alex Lindholm"
-metaDescription: "Something subtle just changed in fintech. But it’s bigger than it looks. AI can now move money. The problem? No one really trusts it to. So the biggest pla..."
-openGraphTitle: "Something subtle just changed in fintech."
-openGraphDescription: "Something subtle just changed in fintech. But it’s bigger than it looks. AI can now move money. The problem? No one really trusts it to. So the biggest pla..."
+metaDescription: "Which permissions should an AI agent have, and who is accountable when it spends money? A founder’s view of trust in payments."
+openGraphTitle: "Who sets the spending limits for AI agents?"
+openGraphDescription: "Which permissions should an AI agent have, and who is accountable when it spends money? A founder’s view of trust in payments."
 relatedArticles: []
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
 image: "/media/articles/photography/commons-ec78503f2a1b5b.webp"
@@ -26,6 +26,8 @@ imageLicense: "CC BY-SA 2.0"
 imageWidth: "1280"
 imageHeight: "852"
 imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/"
+seoTitle: "Who sets the spending limits for AI agents?"
+excerpt: "Which permissions should an AI agent have, and who is accountable when it spends money? A founder’s view of trust in payments."
 ---
 
 Something subtle just changed in fintech.

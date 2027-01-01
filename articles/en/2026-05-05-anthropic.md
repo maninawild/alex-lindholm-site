@@ -1,5 +1,5 @@
 ---
-title: "Anthropic"
+title: "Thinking through a problem with Claude"
 slug: "2026-05-05-anthropic"
 date: "2026-05-05T09:00:00.000Z"
 tags:
@@ -12,7 +12,7 @@ language: "en"
 contentSource: "original_en"
 source: "Alex Lindholm"
 metaDescription: "This is worth 15 minutes. Not another AI demo. It shows what most people still miss: How to use Claude as a thinking partner… not just a chatbot. No hacks...."
-openGraphTitle: "Anthropic"
+openGraphTitle: "Thinking through a problem with Claude"
 openGraphDescription: "This is worth 15 minutes. Not another AI demo. It shows what most people still miss: How to use Claude as a thinking partner… not just a chatbot. No hacks...."
 relatedArticles: []
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
@@ -26,6 +26,7 @@ imageLicense: "CC BY 2.0"
 imageWidth: "594"
 imageHeight: "950"
 imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
+seoTitle: "Thinking through a problem with Claude"
 ---
 
 This is worth 15 minutes.

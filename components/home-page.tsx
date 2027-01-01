@@ -100,7 +100,9 @@ function Hero() {
           <p className="mb-4 max-w-[20rem] text-[0.64rem] font-medium uppercase tracking-[0.08em] text-bone/68 sm:text-[0.72rem] sm:tracking-[0.18em]">
             {t("Venture Architect | Founder Advisor | Accelerator Program Director")}</p>
           <h1 className="max-w-full text-[clamp(1.5rem,7.5vw,1.92rem)] [overflow-wrap:anywhere] font-medium leading-[1.08] tracking-[-0.03em] text-balance text-bone drop-shadow-[0_1px_18px_rgba(0,0,0,0.24)] sm:text-5xl lg:text-[clamp(2.75rem,4.6vw,3.75rem)] lg:[&:lang(ru)]:text-[clamp(2.375rem,3.75vw,3rem)]">
-            {t("I help founders, investors and organizations make better decisions in uncertain markets.")}</h1>
+            {locale === "ru"
+              ? "Помогаю основателям проверить идею и подготовиться к разговору с инвесторами."
+              : "I help founders test startup ideas and prepare for investor conversations."}</h1>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <ArrowLink href={socialLinks.strategicSession} label={t("Book a €100 Strategic Session")} />
             <ArrowLink href={href("/product-venture-leader")} label={t("For hiring teams")} variant="light" />
@@ -195,6 +197,14 @@ function WhoIAm() {
           <div className="space-y-5 border-l border-ink/10 pl-6 text-lg leading-8 text-graphite/82">
             <p>
               {t("For more than a decade, I have been working across startups, venture ecosystems, NGOs, educational initiatives, and international partnerships, helping ideas, people, and organizations grow in chaotic and fast-changing environments.")}</p>
+            <p>{locale === "ru"
+              ? "В Нидерландах я помогаю основателям понять, чем их продукт отличается от того, что уже есть на рынке. Именно с этого вопроса стоит начать разговор с фасилитатором."
+              : "In the Netherlands, I help founders explain how their product differs from what customers already use. That’s where I’d start a conversation with a facilitator."}</p>
+            <a className="inline-block text-electric underline underline-offset-4" href={locale === "ru"
+              ? "/articles/startup-visa-netherlands-2026-complete-founder-guide-ru"
+              : "/articles/startup-visa-netherlands-2026-complete-founder-guide"}>
+              {locale === "ru" ? "Стартап-виза Нидерландов. С чего начать →" : "Read the Dutch startup visa guide →"}
+            </a>
           </div>
         </div>
       </div>
@@ -1302,6 +1312,9 @@ function Footer() {
             className="text-graphite/75 transition hover:text-ink"
           >
             WhatsApp
+          </a>
+          <a href={href("/accessibility-statement")} className="text-graphite/80 hover:underline">
+            {locale === "ru" ? "Доступность сайта" : "Accessibility"}
           </a>
           <a
             href={socialLinks.instagram}

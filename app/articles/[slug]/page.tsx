@@ -150,11 +150,6 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   return linkBrandMentions((
     <main lang={article.language} className="bg-bone pt-20 text-ink sm:pt-24">
       <script
-        dangerouslySetInnerHTML={{
-          __html: `document.documentElement.lang=${JSON.stringify(article.language)};`,
-        }}
-      />
-      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd(article)) }}
       />
@@ -192,6 +187,12 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
             <span aria-hidden="true">·</span>
             <time dateTime={article.originalDate || article.date}>{formatArticleDate(article.originalDate || article.date, article.language)}</time>
             <span aria-hidden="true">·</span>
+            {article.updatedAt && article.lastReviewed && (
+              <>
+                <span>{ru ? "Обновлено" : "Updated"} <time dateTime={article.updatedAt}>{formatArticleDate(article.updatedAt, article.language)}</time></span>
+                <span aria-hidden="true">·</span>
+              </>
+            )}
             <span>{article.readingTime} {ru ? "мин чтения" : "min read"}</span>
           </div>
           <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-graphite/75">
@@ -263,7 +264,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       <section aria-label={ru ? "Об авторе и контакты" : "Author and contact"} className="border-t border-ink/10 bg-white py-8">
         <div className="mx-auto grid max-w-6xl gap-4 px-5 sm:px-8 md:grid-cols-2 md:items-start">
           <AuthorBlock locale={article.language} />
-          <CtaBlock locale={article.language} />
+          <CtaBlock locale={article.language} slug={article.slug} />
         </div>
       </section>
 
@@ -573,13 +574,21 @@ function AuthorBlock({ locale }: { locale: Locale }) {
   ));
 }
 
-function CtaBlock({ locale }: { locale: Locale }) {
+function CtaBlock({ locale, slug }: { locale: Locale; slug: string }) {
+  const ru = locale === "ru";
+  const topic = slug.replace(/-ru$/, "");
+  const prompt = topic.startsWith("startup-visa-")
+    ? (ru ? "Разберём, чем ваш продукт отличается от местных решений и что показать фасилитатору." : "Let’s compare your product with Dutch alternatives and decide what to show a facilitator.")
+    : ["openai-ad-run-rate-vibe-accounting", "arife-biotech-immigrant-founders", "2026-11-11-grok-startup-program"].includes(topic)
+      ? (ru ? "Принесите презентацию для инвесторов. Проверим, какие цифры подтверждают спрос и какие вопросы стоит ожидать." : "Bring your pitch deck. We’ll check which numbers support your story and what an investor might question.")
+      : null;
   return linkBrandMentions((
     <section className="rounded-md border border-blue-100 bg-blue-50 p-5 text-ink">
       <p className="text-xs uppercase tracking-[0.16em] text-graphite/75">{locale === "ru" ? "Продолжим разговор" : "Continue the conversation"}</p>
+      {prompt && <p className="mt-3 text-base leading-6">{prompt}</p>}
       <div className="mt-4 grid gap-2">
         <a className="rounded-md bg-white px-4 py-3 text-center text-sm font-medium text-graphite transition hover:bg-white/90" href={localizedHref(consultationUrl, locale)}>
-          {locale === "ru" ? "Платная стратегическая сессия" : "Book a paid Strategy Session"}
+          {ru ? "Разобрать проект · 60 мин · €100" : "Review your project · 60 min · €100"}
         </a>
         <a className="rounded-md border border-electric/25 px-4 py-3 text-center text-sm font-medium text-ink transition hover:border-electric" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
           {locale === "ru" ? "Написать в WhatsApp" : "Message on WhatsApp"}
