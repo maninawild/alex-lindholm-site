@@ -1,4 +1,5 @@
 ---
+status: "draft"
 title: "using AI prompts"
 slug: "2026-03-23-using-ai-prompts"
 date: "2026-03-23T09:00:00.000Z"

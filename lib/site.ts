@@ -31,6 +31,8 @@ export function personJsonLd() {
     knowsAbout: [
       "Product discovery and validation",
       "Startup incubation and acceleration",
+      "Dutch startup visa facilitator selection",
+      "Fundraising readiness",
       "Venture building",
       "Investment strategy and portfolio analysis",
       "Business development",

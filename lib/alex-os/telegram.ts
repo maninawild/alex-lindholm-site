@@ -1,6 +1,8 @@
 import "server-only";
 
-import { Bot, InlineKeyboard } from "grammy";
+import { Bot, InlineKeyboard, type ApiClientOptions } from "grammy";
+import { telegramFetch } from "./telegram-fetch";
+import { canReadGrowth, readGrowth } from "../metrics/growth";
 import { automationEnabled, containsSensitiveCategory, allowedProfessionalChatIds, excludedChatIds, isAllowedProfessionalChat, isBusinessChatAllowed, projectThreads, requireEnv, telegramAdminIds, telegramAdminUsernames } from "./config";
 import { alexOsDb, ingestLead, setLeadStatus, writeAudit } from "./db";
 import { triageMessage, projectFor, safePreview, shouldNotifyImmediately } from "./triage";
@@ -11,7 +13,11 @@ let bot: Bot | null = null;
 
 export function alexOsBot() {
   if (bot) return bot;
-  bot = new Bot(requireEnv("ALEX_OS_TELEGRAM_BOT_TOKEN"));
+  // grammY defaults to node-fetch v2, which calls deprecated url.parse.
+  // Its Node typings still name that implementation. The client only reads Response.json().
+  bot = new Bot(requireEnv("ALEX_OS_TELEGRAM_BOT_TOKEN"), {
+    client: { fetch: telegramFetch as unknown as ApiClientOptions["fetch"] },
+  });
 
   bot.on("business_connection", async (ctx) => {
     const connection = ctx.update.business_connection;
@@ -94,6 +100,12 @@ export function alexOsBot() {
   bot.command("start", async (ctx) => {
     if (ctx.chat.type !== "private" || !isAdmin(ctx.from)) return;
     await ctx.reply("Alex Telegram OS подключён. Команда /status показывает состояние автоматизации.");
+  });
+
+  bot.command("growth", async (ctx) => {
+    if (!canReadGrowth(ctx.chat.type, ctx.chat.id, ctx.from?.id)) return;
+    const summary = await readGrowth().catch(() => "Статистика сайта временно недоступна.");
+    await ctx.reply(summary, { protect_content: true, link_preview_options: { is_disabled: true } });
   });
 
   bot.command("status", async (ctx) => {

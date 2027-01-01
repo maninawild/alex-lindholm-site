@@ -1,3 +1,5 @@
+import { SiteDocument } from "@/components/site-document";
+import { getAllArticles } from "@/lib/articles";
 import { sitePreview } from "@/lib/i18n/metadata";
 import { ConversionEvents } from "@/components/conversion-events";
 import type { Metadata } from "next";
@@ -21,14 +23,14 @@ const newsreader = Newsreader({
 });
 
 const siteDescription =
-  "Alex Lindholm is a product and venture leader with 10+ years in startup incubation, product discovery, venture building, portfolio analysis and business development.";
+  "Alex Lindholm advises founders in the Netherlands on startup validation, fundraising and the Dutch startup visa. Read case studies or book a strategy session.";
 const googleSiteVerification = process.env.GOOGLE_SITE_VERIFICATION;
 const bingSiteVerification = process.env.BING_SITE_VERIFICATION;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Alex Lindholm | Venture Architect & Founder Advisor",
+    default: "Alex Lindholm | Startup Advisor in the Netherlands",
     template: "%s | Alex Lindholm",
   },
   description: siteDescription,
@@ -48,9 +50,8 @@ export const metadata: Metadata = {
     "Business Development Netherlands",
   ],
   openGraph: {
-    title: "Alex Lindholm | Venture Architect & Founder Advisor",
-    description:
-      "Product and venture leadership across startup incubation, product discovery, venture building, portfolio analysis and business development.",
+    title: "Alex Lindholm | Startup Advisor in the Netherlands",
+    description: siteDescription,
     url: siteUrl,
     siteName: "Alex Lindholm",
     images: [sitePreview("en")],
@@ -59,9 +60,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Alex Lindholm | Venture Architect",
-    description:
-      "Venture strategy, startup validation, fundraising readiness, and complex decisions in uncertain markets.",
+    title: "Alex Lindholm | Startup Advisor in the Netherlands",
+    description: siteDescription,
   },
   verification: {
     ...(googleSiteVerification ? { google: googleSiteVerification } : {}),
@@ -75,31 +75,27 @@ export const metadata: Metadata = {
   },
 };
 
-const documentLanguageScript = `document.documentElement.lang = location.pathname === "/ru" || location.pathname.startsWith("/ru/") ? "ru" : "en";`;
-
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const exceptions = getAllArticles()
+    .filter(article => (article.language === "ru") !== article.slug.endsWith("-ru"))
+    .map(article => article.slug);
   return (
-    <html lang="en" className={`${inter.variable} ${newsreader.variable}`}>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: documentLanguageScript }} />
-      </head>
-      <body>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify([websiteJsonLd(siteDescription), personJsonLd()]),
-          }}
-        />
-        {children}
-        <PublicOnlyEnhancements />
-        <SiteAnalytics />
-        <ConversionEvents enabled={process.env.SITE_METRICS_ENABLED === "true"} />
-        <SpeedInsights />
-      </body>
-    </html>
+    <SiteDocument className={`${inter.variable} ${newsreader.variable}`} exceptions={exceptions}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([websiteJsonLd(siteDescription), personJsonLd()]),
+        }}
+      />
+      {children}
+      <PublicOnlyEnhancements />
+      <SiteAnalytics />
+      <ConversionEvents enabled={process.env.SITE_METRICS_ENABLED === "true"} />
+      <SpeedInsights />
+    </SiteDocument>
   );
 }

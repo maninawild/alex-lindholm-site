@@ -1,5 +1,5 @@
 ---
-title: "founders’ mistakes"
+title: "What should a first-time founder read?"
 slug: "2026-03-21-founders-mistakes"
 date: "2026-03-21T09:00:00.000Z"
 tags:
@@ -11,7 +11,7 @@ language: "en"
 contentSource: "original_en"
 source: "Alex Lindholm"
 metaDescription: "Founders keep asking me one thing: “What should I actually read?” 📚 After working with early-stage founders across Europe, one pattern is clear to me: The..."
-openGraphTitle: "founders’ mistakes"
+openGraphTitle: "What should a first-time founder read?"
 openGraphDescription: "Founders keep asking me one thing: “What should I actually read?” 📚 After working with early-stage founders across Europe, one pattern is clear to me: The..."
 relatedArticles: []
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
@@ -25,6 +25,7 @@ imageLicense: "CC BY 3.0"
 imageWidth: "634"
 imageHeight: "950"
 imageLicenseUrl: "https://creativecommons.org/licenses/by/3.0/"
+seoTitle: "What should a first-time founder read?"
 ---
 
 Founders keep asking me one thing:

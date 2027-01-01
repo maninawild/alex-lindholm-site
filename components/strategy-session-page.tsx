@@ -11,7 +11,7 @@ const pageUrl = `${baseUrl}/strategy-session`;
 export const metadata: Metadata = {
   title: "Paid Strategy Session for Founders & Investors",
   description:
-    "A focused 60-minute paid consultation for founders and investors making venture, fundraising, Startup Visa, financing or investment decisions.",
+    "Book 60 minutes with Alex Lindholm for €100. Review your Dutch startup visa business case, test a fundraising pitch or assess an investment opportunity.",
   alternates: { canonical: pageUrl },
   openGraph: {
     title: "Paid Strategy Session for Founders & Investors",
@@ -69,6 +69,16 @@ export function StrategySessionPage({ locale = "en" }: { locale?: Locale }) {
             {t("A focused Strategy Session for founders and investors.")}</h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-graphite/76">
             {t("Bring one concrete decision, opportunity or difficult set of options. In 60 minutes, we will challenge the assumptions, clarify the trade-offs and define practical next steps.")}</p>
+          <p className="mt-4 max-w-2xl text-base leading-7 text-graphite/85">
+            {locale === "ru"
+              ? "Обсуждаем стартап-визу? Принесите описание продукта и план на первый год. Посмотрим, чего не хватает для разговора с фасилитатором."
+              : "Considering the Dutch startup visa? Bring a product summary and a first-year plan. We’ll identify gaps to address before you approach a facilitator."}
+            {" "}<a className="text-electric underline underline-offset-4" href={locale === "ru"
+              ? "/articles/startup-visa-netherlands-2026-complete-founder-guide-ru#documents"
+              : "/articles/startup-visa-netherlands-2026-complete-founder-guide#documents"}>
+              {locale === "ru" ? "Список документов" : "Document checklist"}
+            </a>
+          </p>
         </div>
 
         <aside className="rounded-sm border border-ink/10 bg-white p-6 shadow-quiet sm:p-8">

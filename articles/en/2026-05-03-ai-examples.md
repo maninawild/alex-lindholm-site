@@ -1,5 +1,5 @@
 ---
-title: "AI examples"
+title: "Why SEC filings are starting to sound alike"
 slug: "2026-05-03-ai-examples"
 date: "2026-05-03T09:00:00.000Z"
 tags:
@@ -13,7 +13,7 @@ language: "en"
 contentSource: "original_en"
 source: "Alex Lindholm"
 metaDescription: "Something funny is happening to corporate language. SEC filings are starting to sound… identical 😅 Just a reminder: SEC is one of the most influential org..."
-openGraphTitle: "AI examples"
+openGraphTitle: "Why SEC filings are starting to sound alike"
 openGraphDescription: "Something funny is happening to corporate language. SEC filings are starting to sound… identical 😅 Just a reminder: SEC is one of the most influential org..."
 relatedArticles: []
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
@@ -27,6 +27,7 @@ imageLicense: "CC BY 2.0"
 imageWidth: "1152"
 imageHeight: "950"
 imageLicenseUrl: "https://creativecommons.org/licenses/by/2.0/"
+seoTitle: "Why SEC filings are starting to sound alike"
 ---
 
 Something funny is happening to corporate language.

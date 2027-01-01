@@ -20,10 +20,14 @@ for (const [entry, location] of xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>[\s\S]*
 }
 assert(pages.has(origin + "/") && pages.has(origin + "/ru"), "Both homepages must be listed");
 
+const titles = new Set();
+const descriptions = new Set();
 for (const [href, translations] of pages) {
   const path = new URL(href).pathname;
   const html = readFileSync(resolve((path === "/" ? "index" : path.slice(1)) + ".html"), "utf8");
   const head = html.split("</head>", 1)[0];
+  const language = translations.get("ru") === href ? "ru" : "en";
+  assert(head.includes(`<html lang="${language}"`), `Initial HTML language: ${path}`);
   const canonical = head.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
   assert(canonical && new URL(canonical).href === href, `Canonical: ${path}`);
   assert.equal((html.match(/<h1(?: |>|\n)/g) || []).length, 1, `H1: ${path}`);
@@ -31,6 +35,16 @@ for (const [href, translations] of pages) {
   assert.match(head, /<meta name="description" content="[^"]+"/, path);
   assert.doesNotMatch(head, /<meta name="robots" content="[^"]*noindex/i, path);
   assert.match(head, /<meta property="og:image" content="https:\/\//, path);
+  const title = head.match(/<title>([^<]+)<\/title>/)[1];
+  const description = head.match(/<meta name="description" content="([^"]+)"/)[1];
+  assert(!titles.has(title), `Duplicate title at ${path}: ${title}`);
+  assert(!descriptions.has(description), `Duplicate description at ${path}`);
+  titles.add(title);
+  descriptions.add(description);
+  if (path === "/media" || path === "/ru/media") {
+    assert(!html.includes("<iframe"), "YouTube must load only after interaction");
+    assert(html.includes("youtube.com/watch"), "Keep video links in static HTML");
+  }
   assert.equal(translations.size, 2, `EN/RU sitemap pair: ${path}`);
   for (const [lang, peer] of translations) {
     assert.deepEqual(pages.get(peer), translations, `Reciprocal sitemap links: ${path}`);

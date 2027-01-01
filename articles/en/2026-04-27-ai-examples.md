@@ -1,5 +1,5 @@
 ---
-title: "AI examples"
+title: "Why an AI agent called 3,000 pubs"
 slug: "2026-04-27-ai-examples"
 date: "2026-04-27T09:00:00.000Z"
 tags:
@@ -13,7 +13,7 @@ language: "en"
 contentSource: "original_en"
 source: "Alex Lindholm"
 metaDescription: "They say Europe is behind in the AI race. No biggest models. No loud hype. And then someone builds an AI agent… to call 3,000 pubs and ask the price of a G..."
-openGraphTitle: "AI examples"
+openGraphTitle: "Why an AI agent called 3,000 pubs"
 openGraphDescription: "They say Europe is behind in the AI race. No biggest models. No loud hype. And then someone builds an AI agent… to call 3,000 pubs and ask the price of a G..."
 relatedArticles: []
 sourceUrl: "https://www.linkedin.com/in/axlindholm/"
@@ -27,6 +27,7 @@ imageLicense: "CC BY-SA 4.0"
 imageWidth: "534"
 imageHeight: "950"
 imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/"
+seoTitle: "Why an AI agent called 3,000 pubs"
 ---
 
 They say Europe is behind in the AI race.

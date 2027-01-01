@@ -1,5 +1,5 @@
 ---
-title: "Startup Visa Netherlands (2026): The Complete Founder Guide"
+title: "Dutch startup visa in 2027: a guide for founders"
 slug: "startup-visa-netherlands-2026-complete-founder-guide"
 date: "2026-07"
 tags:
@@ -12,25 +12,40 @@ contentSource: "original_en"
 source: "Alex Lindholm"
 coverImage: "/media/articles/editorial/2026-07-startup-visa-guide.png"
 coverImageAlt: "Planning documents and an Amsterdam map beside a canal-side window."
-excerpt: "See who qualifies for the Dutch startup visa, how to choose a facilitator, what RVO assesses, and how to prepare your application."
-metaDescription: "See who qualifies for the Dutch startup visa, how to choose a facilitator, what RVO assesses, and how to prepare your application."
-openGraphTitle: "Netherlands Startup Visa: Requirements & How to Apply"
-openGraphDescription: "See who qualifies for the Dutch startup visa, how to choose a facilitator, what RVO assesses, and how to prepare your application."
+excerpt: "Which documents do you need for the Dutch startup visa? Compare facilitators, check KVK registration and show RVO what makes your product innovative."
+metaDescription: "Which documents do you need for the Dutch startup visa? Compare facilitators, check KVK registration and show RVO what makes your product innovative."
+openGraphTitle: "Dutch Startup Visa 2027 | Documents and Facilitators"
+openGraphDescription: "Which documents do you need for the Dutch startup visa? Compare facilitators, check KVK registration and show RVO what makes your product innovative."
 relatedArticles:
   - "startup-visa-rejected-netherlands-2026"
 status: "published"
 image: "/media/articles/editorial/2026-07-startup-visa-guide.png"
 imageAlt: "Planning documents and an Amsterdam map beside a canal-side window."
 imageType: "editorial"
-seoTitle: "Netherlands Startup Visa: Requirements & How to Apply"
-updatedAt: "2026-12-16"
+seoTitle: "Dutch Startup Visa 2027 | Documents and Facilitators"
+updatedAt: "2027-01-01"
+lastReviewed: "2027-01-01"
 ---
 
-# Startup Visa Netherlands (2026): The Complete Founder Guide
+# Dutch startup visa in 2027: a guide for founders
 
-If you’re considering moving your startup to the Netherlands, start with three questions. Does your business fit the programme? How do you choose a facilitator? What evidence will make the case for innovation? This guide helps you work through those questions before you apply.
+The Dutch startup visa is a residence permit for up to one year. You need an active role in an innovative business, a signed agreement with a facilitator, a step-by-step plan, KVK registration for both parties and enough money to live on. Check the [IND requirements and application procedure](https://ind.nl/en/residence-permits/work/start-up) for your circumstances.
 
-**Last updated:** July 2026
+[Documents](#documents) · [Choosing a facilitator](#facilitator) · [Evidence of innovation](#innovation) · [Five examples](#examples) · [After a refusal](/articles/startup-visa-rejected-netherlands-2026)
+
+## Which documents do I need for a Dutch startup visa? {#documents}
+
+Use this as a working list. Select the appropriate route on the IND page first. The application form for that route determines which documents you must provide.
+
+- **Identity and application.** Check the passport pages and declarations requested on your form. Check translation and legalisation requirements for foreign documents.
+- **Facilitator.** Include the signed agreement. Compare its description of support with your plan for the first year.
+- **Registration.** Check the KVK details for your business and the facilitator against the names in the agreement.
+- **Plan.** Explain the product, the organisation and your role. For each milestone, name the person doing the work and the result you expect.
+- **Living expenses.** Document how you will support yourself. Check the [current income requirements](https://ind.nl/en/required-amounts-income-requirements) for the applicable period.
+
+[How to apply, according to RVO](https://english.rvo.nl/topics/residence-permit-foreign-startups/apply) · [IND fee changes for 2027](https://ind.nl/en/news/fees-and-required-amounts-for-2027-known)
+
+The examples below are my assessment of a business case. For immigration advice on your own circumstances, consult a qualified Dutch immigration lawyer.
 
 ---
 
@@ -217,15 +232,13 @@ For that, it relies on expert advice.
 
 The Netherlands Enterprise Agency (RVO) evaluates whether the startup satisfies the innovation requirements established by Dutch policy.
 
-RVO is not interested in whether your company will become profitable.
+Financial projections alone cannot establish innovation.
 
 Nor do they attempt to predict whether your startup will become the next unicorn.
 
 Instead, they assess whether your business genuinely fits the objectives of the Startup Visa programme.
 
-Their advice carries significant weight.
-
-A negative opinion from RVO makes approval considerably more difficult.
+According to [IND](https://ind.nl/en/residence-permits/work/start-up), a positive RVO assessment is required for this permit.
 
 ---
 
@@ -277,7 +290,11 @@ Both answers can save founders months of unnecessary work.
 
 ---
 
-# What RVO Actually Evaluates
+# How do I demonstrate innovation to RVO? {#innovation}
+
+[IND](https://ind.nl/en/residence-permits/work/start-up) describes three ways to show innovation. A product or service can be new to the Dutch market. A company can use new technology to produce, distribute or market it. Or the way it organises work can itself be new.
+
+Choose the claim that fits. Show how a customer does the job today, what changes with your product and how to verify the difference. A side-by-side demo or pilot result can make that concrete. These are examples of evidence. See [RVO’s requirements](https://english.rvo.nl/topics/residence-permit-foreign-startups/requirements) for the official criteria.
 
 Many founders spend enormous amounts of time polishing their business plan.
 
@@ -553,7 +570,9 @@ Choosing correctly at the beginning can save months of work.
 
 ---
 
-# Choosing the Right Facilitator
+# How do I choose a Dutch startup visa facilitator? {#facilitator}
+
+Start with [RVO’s facilitator directory](https://english.rvo.nl/topics/residence-permit-foreign-startups/facilitator-startups). Take the same first milestone to two or three teams. If you need a pilot with a hospital, ask who will help you reach a clinical partner, when you will meet and what the fee covers. Compare the answers with the written agreement, including equity terms and what happens if the pilot falls through.
 
 There is no universally "best" facilitator.
 
@@ -613,7 +632,7 @@ Although every application differs, a realistic timeline often looks like this:
 | Initial assessment | 1–2 weeks |
 | Facilitator discussions | 2–6 weeks |
 | Preparing application | 2–8 weeks |
-| IND processing | Depends on workload |
+| IND decision | [90 days, with possible extensions](https://ind.nl/en/residence-permits/work/start-up) |
 | Relocation | After approval |
 | Startup Visa year | Up to 12 months |
 | Transition to self-employed | Before the first year ends |
@@ -752,13 +771,9 @@ Both aspects matter.
 
 ---
 
-## Can I apply without a Dutch company?
+## Do I need KVK registration?
 
-Yes.
-
-Many founders establish their Dutch company after approval.
-
-Corporate structure should support the overall strategy rather than drive it.
+Yes. [IND lists registration](https://ind.nl/en/residence-permits/work/start-up) for both you and the facilitator. If you are applying from abroad, check the procedure for your location with IND and your facilitator before filing.
 
 ---
 
@@ -928,7 +943,7 @@ If you answered "No" more than three times, it is worth reviewing your strategy 
 
 ---
 
-# Mini Case Studies
+# Mini Case Studies {#examples}
 
 ## Case 1 – Software Agency
 

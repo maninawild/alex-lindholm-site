@@ -6,7 +6,7 @@ const source=fs.readFileSync(new URL('../lib/metrics/contract.ts',import.meta.ur
 const compiled=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ES2022,target:ts.ScriptTarget.ES2020}}).outputText;
 const {parseMetric,metricPage}=await import('data:text/javascript;base64,'+Buffer.from(compiled).toString('base64'));
 test('private routes in both languages never produce metrics',()=>{for(const path of ['/private','/private/ideas/x','/ru/private','/ru/private/jewish','/api/contact'])assert.equal(metricPage(path),null);});
-test('both hiring locale routes map to the same bounded category',()=>{assert.equal(metricPage('/product-venture-leader'),'hiring');assert.equal(metricPage('/ru/product-venture-leader'),'hiring');assert.equal(metricPage('/articles/published-title'),'other-public');});
+test('both hiring locale routes map to the same bounded category',()=>{assert.equal(metricPage('/product-venture-leader'),'hiring');assert.equal(metricPage('/ru/product-venture-leader'),'hiring');assert.equal(metricPage('/articles/published-title'),'article');});
 test('PII and arbitrary dimensions are rejected rather than stored',()=>{const base={event:'hiring_contact_click',page:'hiring',placement:'content'};assert.deepEqual(parseMetric(base),base);for(const field of ['email','name','message','url','ip'])assert.equal(parseMetric({...base,[field]:'anything'}),null);assert.equal(parseMetric({...base,event:'contact_provider_accepted'}),null);assert.equal(parseMetric({...base,page:'/private'}),null);});
 
 import os from 'node:os';
@@ -27,4 +27,13 @@ test('an offer requires dated evidence and cannot be counted twice',()=>{
  assert.equal(businessReport({coverage,opportunities:[row]}).business_outcomes.recorded_hiring_outcomes.offers_received,1);
  assert.throws(()=>businessReport({coverage,opportunities:[row,row]}));
  assert.throws(()=>businessReport({coverage,opportunities:[{...row,evidence:{}}]}));
+});
+test('calendar clicks are distinct and client success claims are rejected',()=>{
+ assert.equal(metricPage('/ru/strategy-session'),'session');
+ assert.equal(metricPage('/articles/startup-visa-netherlands-2026-complete-founder-guide-ru'),'visa-guide');
+ assert.equal(metricPage('/ru/articles/page/2'),'other-public');
+ const base={event:'booking_paid_click',page:'session',placement:'content'};
+ assert.deepEqual(parseMetric(base),base);
+ assert.ok(parseMetric({...base,event:'booking_intro_click'}));
+ assert.equal(parseMetric({...base,event:'contact_inbox_saved'}),null);
 });

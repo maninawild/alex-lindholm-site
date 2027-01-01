@@ -3,13 +3,13 @@ import { localizeMetadata } from "@/lib/i18n/metadata";
 import type { Metadata } from "next";
 
 const original: Metadata = {
-  title: "Articles",
+  title: "Startups, AI and the Dutch Startup Visa",
   description:
-    "Essays and field notes by Alex Lindholm on startup ecosystems, human-centered AI, innovation, founder psychology, Jewish culture, society, and venture building.",
+    "Explore Alex Lindholm’s guides to the Dutch startup visa, fundraising and product validation, with case studies on AI companies and venture investing.",
   openGraph: {
-    title: "Articles | Alex Lindholm",
+    title: "Startups, AI and the Dutch Startup Visa | Alex Lindholm",
     description:
-      "A bilingual article library for essays and field notes by Alex Lindholm, preserving each article in its original language.",
+      "Founder guides and case studies on Dutch startup visas, venture funding and AI.",
     url: "/articles",
     type: "website",
   },

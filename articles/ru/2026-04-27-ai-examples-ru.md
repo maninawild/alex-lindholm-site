@@ -1,7 +1,7 @@
 ---
 id: "2026-04-27-ai-examples-ru"
-title: "Примеры применения ИИ"
-seoTitle: "Примеры применения ИИ"
+title: "Зачем ИИ-агент обзвонил 3 000 пабов"
+seoTitle: "Зачем ИИ-агент обзвонил 3 000 пабов"
 slug: "2026-04-27-ai-examples-ru"
 date: "2026-04-27T09:00:00.000Z"
 tags: ["Human-Centered AI", "Startup Ecosystems", "Innovation", "Fundraising", "Founder Psychology"]
@@ -20,7 +20,7 @@ excerpt: "Говорят, Европа отстаёт в гонке ИИ. Нет
 readingTime: 4
 relatedArticles: []
 metaDescription: "Говорят, Европа отстаёт в гонке ИИ. Нет крупнейших моделей и громкого хайпа. А потом кто-то создаёт ИИ-агента, чтобы обзвонить 3000 пабов и спросить цену Guinness…"
-openGraphTitle: "Примеры применения ИИ"
+openGraphTitle: "Зачем ИИ-агент обзвонил 3 000 пабов"
 openGraphDescription: "Говорят, Европа отстаёт в гонке ИИ. Нет крупнейших моделей и громкого хайпа. А потом кто-то создаёт ИИ-агента, чтобы обзвонить 3000 пабов и спросить цену Guinness…"
 status: "published"
 robots: "index"

@@ -102,7 +102,7 @@ Object.assign(ruCopy, {"AI":"ИИ","AI Agents":"ИИ-агенты","Artificial I
 // Publication and consultation additions, 1 December 2026.
 Object.assign(ruCopy, {
   "Paid Strategy Session for Founders & Investors": "Стратегическая сессия для основателей и инвесторов",
-  "A focused 60-minute paid consultation for founders and investors making venture, fundraising, Startup Visa, financing or investment decisions.": "Платная консультация на 60 минут для основателей и инвесторов: стратегия бизнеса, привлечение капитала, стартап-виза, финансирование и инвестиционные решения.",
+  "Book 60 minutes with Alex Lindholm for €100. Review your Dutch startup visa business case, test a fundraising pitch or assess an investment opportunity.": "Консультация с Алексом Линдхольмом за €100. За 60 минут разберём проект для стартап-визы Нидерландов, презентацию для инвесторов или условия сделки.",
   "A focused 60-minute consultation to clarify a decision, test assumptions and define practical next steps.": "Консультация на 60 минут, чтобы разобраться с решением, критически обсудить предположения и определить следующие шаги.",
   "60-minute Strategy Session with Alex Lindholm": "Стратегическая сессия с Алексом Линдхольмом · 60 минут",
   "Paid consultation": "Платная консультация",

@@ -19,10 +19,11 @@ sourceUrl: "https://t.me/cynicschool/81"
 featuredImage: "/media/articles/cynicschool/external-051d5354747994.jpg"
 excerpt: "​ Made on Earth by humans Вспомните, были ли в вашем детстве моменты, когда вам хотелось убежать /скрыться /провалиться сквозь землю от происходящего? Чело..."
 metaDescription: "​ Made on Earth by humans Вспомните, были ли в вашем детстве моменты, когда вам хотелось убежать /скрыться /провалиться сквозь землю от происходящего? Чело..."
-openGraphTitle: "Made on Earth by humans"
+openGraphTitle: "Made on Earth by humans. Зачем нам визионеры"
 openGraphDescription: "​ Made on Earth by humans Вспомните, были ли в вашем детстве моменты, когда вам хотелось убежать /скрыться /провалиться сквозь землю от происходящего? Чело..."
 relatedArticles: []
 status: "published"
+seoTitle: "Made on Earth by humans. Зачем нам визионеры"
 ---
 
 ​**Made on Earth by humans**

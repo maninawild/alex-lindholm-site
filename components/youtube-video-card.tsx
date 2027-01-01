@@ -27,27 +27,27 @@ export function YouTubeVideoCard({ video, variant = "media", locale = "en" }: Yo
   const t = translator(locale);
   const title = ru ? video.title : videoEnglish[video.youtubeId]?.title ?? video.title;
   const [isPlaying, setIsPlaying] = useState(false);
-  const isHomepage = variant === "homepage";
-  const thumbnail = isHomepage ? video.homepageThumbnail : undefined;
+  const thumbnail = variant === "homepage" ? video.homepageThumbnail ?? video.thumbnail : video.thumbnail;
   const description = ru ? video.description : videoEnglish[video.youtubeId]?.description ?? video.homepageDescription ?? video.description;
 
   return linkBrandMentions((
     <article className="overflow-hidden rounded-sm border border-ink/10 bg-bone shadow-quiet lg:grid lg:grid-cols-[minmax(0,1.28fr)_minmax(20rem,0.72fr)]">
       <div className="relative aspect-video overflow-hidden bg-ink">
-        {thumbnail && !isPlaying ? (
+        {!isPlaying ? (
           <button
             type="button"
             onClick={() => setIsPlaying(true)}
             className="group absolute inset-0 block h-full w-full text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-bone"
             aria-label={ru ? `Смотреть «${title}» на YouTube` : `Play ${title} on YouTube`}
           >
-            {/* This supplied local video cover is intentionally rendered without optimization. */}
+            {/* Keep the poster and external watch link available without loading a player. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={thumbnail.src}
               loading="lazy"
               decoding="async"
-              alt={title}
+              alt=""
+              referrerPolicy="no-referrer"
               className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]"
             />
             <span className="absolute inset-0 bg-ink/15 transition group-hover:bg-ink/25" />
@@ -58,7 +58,7 @@ export function YouTubeVideoCard({ video, variant = "media", locale = "en" }: Yo
         ) : (
           <iframe
             className="absolute inset-0 h-full w-full"
-            src={`${youtubeEmbedUrl(video.youtubeId)}?autoplay=${isHomepage ? "1" : "0"}&rel=0&modestbranding=1&playsinline=1`}
+            src={`${youtubeEmbedUrl(video.youtubeId)}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
             title={title}
             loading="lazy"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
